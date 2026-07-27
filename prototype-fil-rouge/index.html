@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Prototype Fil Rouge 502 — assistant garagiste personnel pour Benelli TRK 502 X."
+    />
+    <title>Fil Rouge 502 — Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=Saira+Condensed:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="prototype-note">
+      Prototype de direction artistique
+      <span>Fil Rouge 502</span>
+    </div>
+
+    <div class="carriage-transition" aria-hidden="true">
+      <div class="carriage-panel carriage-panel-a"></div>
+      <div class="carriage-panel carriage-panel-b"></div>
+      <div class="carriage-mark">ATELIER / 248118</div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="side-rail" aria-label="Navigation principale">
+        <div class="bike-id">
+          <div class="trk-mark">TRK<span>X</span></div>
+          <div>
+            <strong>TRK 502 X</strong>
+            <small>2020 · Rouge / noir</small>
+          </div>
+        </div>
+
+        <div class="odometer">
+          <span>01 / MOTO ACTIVE</span>
+          <strong>9 000</strong>
+          <small>km enregistrés</small>
+        </div>
+
+        <nav class="desktop-nav">
+          <button class="nav-item active" data-target="briefing">
+            <i data-lucide="activity"></i>
+            <span>Briefing</span>
+          </button>
+          <button class="nav-item" data-placeholder="Plan d’entretien">
+            <i data-lucide="route"></i>
+            <span>Plan</span>
+          </button>
+          <button class="nav-item" data-target="workshop">
+            <i data-lucide="scan-line"></i>
+            <span>Atelier</span>
+          </button>
+          <button class="nav-item" data-placeholder="Journal">
+            <i data-lucide="notebook-tabs"></i>
+            <span>Journal</span>
+          </button>
+          <button class="nav-item" data-placeholder="Dossier technique">
+            <i data-lucide="library"></i>
+            <span>Dossier</span>
+          </button>
+        </nav>
+
+        <div class="source-stamp">
+          <i data-lucide="shield-check"></i>
+          <div>
+            <span>SOURCES ACTIVES</span>
+            <strong>Manuel officiel + catalogue</strong>
+            <small>TRK 502 / 502 X · E4</small>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-stage">
+        <header class="topbar">
+          <div>
+            <span class="topbar-kicker">BENELLI / ASSISTANT PERSONNEL</span>
+            <strong class="topbar-title">Fil Rouge 502</strong>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" aria-label="Rechercher">
+              <i data-lucide="search"></i>
+            </button>
+            <button class="assistant-trigger">
+              <span class="assistant-pulse"></span>
+              Demander à l’assistant
+            </button>
+          </div>
+        </header>
+
+        <section class="screen briefing-screen active" data-screen="briefing">
+          <div class="briefing-grid">
+            <section class="briefing-main">
+              <div class="section-index">
+                <span>BRIEFING / 27 JUILLET</span>
+                <span>Données mises à jour aujourd’hui</span>
+              </div>
+
+              <div class="briefing-heading">
+                <p class="eyebrow">ÉTAT CONNU DE LA MOTO</p>
+                <h1>Rien de critique.<br /><em>Une chose à préparer.</em></h1>
+                <p class="briefing-lead">
+                  Les échéances constructeur et ton historique ne signalent
+                  aucun retard critique. La transmission mérite le prochain
+                  contrôle.
+                </p>
+              </div>
+
+              <div class="confidence-row">
+                <div>
+                  <span class="confidence-dot"></span>
+                  <strong>État exploitable</strong>
+                  <small>8 systèmes documentés sur 11</small>
+                </div>
+                <button class="text-link" data-action="show-sources">
+                  Voir ce qui manque
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+
+              <section class="priority-section" aria-labelledby="priority-title">
+                <div class="priority-label">
+                  <span>PRIORITÉ 01</span>
+                  <strong>À préparer</strong>
+                </div>
+
+                <div class="priority-copy">
+                  <p>TRANSMISSION · ENTRETIEN UTILISATEUR</p>
+                  <h2 id="priority-title">Chaîne de transmission</h2>
+                  <div class="priority-distance">
+                    <strong>500</strong>
+                    <span>km depuis<br />la dernière action</span>
+                  </div>
+                  <p class="priority-detail">
+                    Contrôler le jeu, l’alignement et l’état. Nettoyer et
+                    lubrifier, également après lavage ou pluie.
+                  </p>
+                </div>
+
+                <div class="priority-actions">
+                  <button class="primary-button" data-action="prepare">
+                    Préparer l’intervention
+                    <i data-lucide="arrow-right"></i>
+                  </button>
+                  <button class="secondary-button" data-action="explain">
+                    Pourquoi maintenant ?
+                  </button>
+                </div>
+              </section>
+
+              <section class="atelier-line" aria-label="Ligne d’atelier">
+                <div class="line-heading">
+                  <span>LA LIGNE D’ATELIER</span>
+                  <small>Du constat à l’action vérifiée</small>
+                </div>
+
+                <div class="trace-track">
+                  <svg viewBox="0 0 900 126" role="presentation">
+                    <path
+                      class="trace-shadow"
+                      d="M20 64 H188 L232 30 H420 L466 92 H650 L696 48 H880"
+                    />
+                    <path
+                      class="trace-path"
+                      d="M20 64 H188 L232 30 H420 L466 92 H650 L696 48 H880"
+                    />
+                  </svg>
+                  <button class="trace-node active" style="--x: 3%; --y: 51%">
+                    <span>01</span>
+                    <strong>Constat</strong>
+                    <small>500 km</small>
+                  </button>
+                  <button class="trace-node" style="--x: 27%; --y: 24%">
+                    <span>02</span>
+                    <strong>Système</strong>
+                    <small>Transmission</small>
+                  </button>
+                  <button class="trace-node" style="--x: 52%; --y: 73%">
+                    <span>03</span>
+                    <strong>Assemblage</strong>
+                    <small>Kit chaîne</small>
+                  </button>
+                  <button class="trace-node" style="--x: 77%; --y: 38%">
+                    <span>04</span>
+                    <strong>Plan</strong>
+                    <small>248118</small>
+                  </button>
+                  <button class="trace-node" style="--x: 96%; --y: 51%">
+                    <span>05</span>
+                    <strong>Action</strong>
+                    <small>Préparer</small>
+                  </button>
+                </div>
+
+                <button class="open-workshop" data-action="open-workshop">
+                  Suivre la ligne dans l’Atelier
+                  <i data-lucide="move-up-right"></i>
+                </button>
+              </section>
+
+              <section class="timeline-section">
+                <div class="line-heading">
+                  <span>PROCHAINES ÉCHÉANCES</span>
+                  <small>Calculées à partir de 9 000 km</small>
+                </div>
+                <div class="timeline">
+                  <div class="timeline-item current">
+                    <span>MAINTENANT</span>
+                    <strong>Pneus et roues</strong>
+                    <small>Contrôle avant utilisation</small>
+                  </div>
+                  <div class="timeline-item">
+                    <span>+ 500 KM</span>
+                    <strong>Chaîne</strong>
+                    <small>Contrôle et lubrification</small>
+                  </div>
+                  <div class="timeline-item">
+                    <span>+ 4 000 KM</span>
+                    <strong>Coupon périodique</strong>
+                    <small>Révision constructeur</small>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+            <aside class="assistant-column">
+              <div class="bike-visual">
+                <img
+                  src="/docs/references/trk-502x-red-black.png"
+                  alt="Benelli TRK 502 X rouge et noire de référence"
+                />
+                <span class="bike-coordinate">TRK-502X / E4 / 2020</span>
+              </div>
+
+              <section class="assistant-brief">
+                <div class="assistant-label">
+                  <span class="assistant-pulse"></span>
+                  <strong>ASSISTANT TRK</strong>
+                  <small>Contexte : transmission</small>
+                </div>
+
+                <p class="assistant-verdict">
+                  « La chaîne est la prochaine intervention simple à préparer.
+                  Je m’appuie sur ton kilométrage et le cycle constructeur de
+                  500 km. »
+                </p>
+
+                <div class="assistant-reasoning">
+                  <span>CE QUE JE SAIS</span>
+                  <div>
+                    <i data-lucide="check"></i>
+                    <p>
+                      Dernière action enregistrée à
+                      <strong>8 500 km</strong>
+                    </p>
+                  </div>
+                  <div>
+                    <i data-lucide="check"></i>
+                    <p>
+                      Le manuel demande un entretien tous les
+                      <strong>500 km</strong>
+                    </p>
+                  </div>
+                  <div class="inference">
+                    <i data-lucide="git-branch"></i>
+                    <p>
+                      J’en déduis qu’un contrôle est pertinent maintenant.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="source-proof">
+                  <div>
+                    <span>CONSTRUCTEUR</span>
+                    <strong>Manuel 6-22 à 6-24</strong>
+                  </div>
+                  <button class="icon-button" aria-label="Ouvrir les sources">
+                    <i data-lucide="external-link"></i>
+                  </button>
+                </div>
+
+                <button class="assistant-action" data-action="open-workshop">
+                  Montre-moi où et comment
+                  <i data-lucide="arrow-right"></i>
+                </button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen workshop-screen" data-screen="workshop">
+          <header class="workshop-header">
+            <div>
+              <button class="back-button" data-target="briefing">
+                <i data-lucide="arrow-left"></i>
+                Briefing
+              </button>
+              <p class="eyebrow">ATELIER TECHNIQUE / TRANSMISSION</p>
+              <h1>Kit chaîne <em>248118</em></h1>
+            </div>
+            <div class="workshop-status">
+              <span>Source catalogue</span>
+              <strong>5 éléments identifiés</strong>
+            </div>
+          </header>
+
+          <div class="workshop-trace" aria-label="Contexte de la Ligne d’atelier">
+            <button><span>01</span> Constat</button>
+            <i data-lucide="chevron-right"></i>
+            <button><span>02</span> Transmission</button>
+            <i data-lucide="chevron-right"></i>
+            <button class="active"><span>03</span> Kit chaîne</button>
+            <i data-lucide="chevron-right"></i>
+            <button><span>04</span> Procédure</button>
+          </div>
+
+          <div class="workshop-grid">
+            <aside class="systems-panel">
+              <div class="panel-heading">
+                <span>SYSTÈMES</span>
+                <button class="icon-button" aria-label="Rechercher un système">
+                  <i data-lucide="search"></i>
+                </button>
+              </div>
+              <button>Moteur <span>13</span></button>
+              <button class="active">Transmission <span>04</span></button>
+              <button>Freinage <span>02</span></button>
+              <button>Partie-cycle <span>09</span></button>
+              <button>Électricité <span>03</span></button>
+              <button>Carénage <span>06</span></button>
+
+              <div class="assemblies">
+                <span>ASSEMBLAGES LIÉS</span>
+                <button class="active">
+                  <small>248118</small>
+                  <strong>Kit chaîne</strong>
+                </button>
+                <button>
+                  <small>248101</small>
+                  <strong>Bras oscillant</strong>
+                </button>
+              </div>
+            </aside>
+
+            <section class="technical-stage">
+              <div class="stage-toolbar">
+                <div class="stage-tabs" role="tablist" aria-label="Vue technique">
+                  <button class="active" data-stage="diagram" role="tab">
+                    <i data-lucide="file-scan"></i>
+                    Vue éclatée
+                  </button>
+                  <button data-stage="model" role="tab">
+                    <i data-lucide="box"></i>
+                    Assemblage 3D
+                  </button>
+                </div>
+                <div class="stage-tools">
+                  <button class="icon-button" aria-label="Ajuster la vue">
+                    <i data-lucide="maximize"></i>
+                  </button>
+                  <button
+                    class="icon-button"
+                    data-action="toggle-axes"
+                    aria-label="Afficher ou masquer les axes"
+                  >
+                    <i data-lucide="axis-3d"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="stage-view active" data-stage-panel="diagram">
+                <div class="diagram-paper">
+                  <div class="diagram-meta">
+                    <span>DESSIN 248118</span>
+                    <strong>Kit chaîne — service</strong>
+                  </div>
+                  <img
+                    src="/diagrams/40-248118-kit-chaine-service.png"
+                    alt="Vue éclatée du kit chaîne de la Benelli TRK 502 X"
+                  />
+                  <div class="diagram-caption">
+                    <span>Catalogue de pièces</span>
+                    <strong>TRK 502X EFI 4T ABS E4 · 2018–2020</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-view" data-stage-panel="model">
+                <canvas id="assemblyCanvas" aria-label="Assemblage 3D du kit chaîne"></canvas>
+                <div class="axis-legend">
+                  <span class="axis-x">X</span>
+                  <span class="axis-y">Y</span>
+                  <span class="axis-z">Z</span>
+                  <small>Faire glisser pour examiner l’assemblage</small>
+                </div>
+                <div class="model-loading" id="modelLoading">
+                  <span></span>
+                  <strong>Préparation du modèle 3D</strong>
+                  <small>Chargement à la demande · 2,4 Mo</small>
+                </div>
+              </div>
+            </section>
+
+            <aside class="part-inspector">
+              <div class="inspector-kicker">
+                <span>ASSEMBLAGE SÉLECTIONNÉ</span>
+                <strong>Source catalogue</strong>
+              </div>
+              <h2>Kit chaîne</h2>
+              <p class="inspector-location">
+                <i data-lucide="map-pin"></i>
+                Côté gauche : du pignon de sortie de boîte à la couronne arrière.
+              </p>
+
+              <div class="part-list">
+                <button class="selected">
+                  <span>01</span>
+                  <strong>Kit chaîne complet</strong>
+                  <small>E4–E5 · 2018–2022</small>
+                </button>
+                <button>
+                  <span>02</span>
+                  <strong>Pignon sortie de boîte</strong>
+                  <small>Référence catalogue</small>
+                </button>
+                <button>
+                  <span>03</span>
+                  <strong>Couronne arrière Z.44</strong>
+                  <small>Référence catalogue</small>
+                </button>
+                <button>
+                  <span>04</span>
+                  <strong>Chaîne 525SX · 116</strong>
+                  <small>Référence catalogue</small>
+                </button>
+                <button>
+                  <span>05</span>
+                  <strong>Rondelle</strong>
+                  <small>Référence catalogue</small>
+                </button>
+              </div>
+
+              <div class="linked-maintenance">
+                <span>ENTRETIEN LIÉ</span>
+                <strong>Contrôler, nettoyer et lubrifier</strong>
+                <p>Tous les 500 km, après lavage ou pluie.</p>
+                <button class="primary-button" data-action="open-procedure">
+                  Ouvrir la procédure
+                  <i data-lucide="arrow-right"></i>
+                </button>
+              </div>
+
+              <button class="source-link">
+                <i data-lucide="shield-check"></i>
+                <span>
+                  <small>PROVENANCE</small>
+                  <strong>Catalogue EasyParts · dessin 248118</strong>
+                </span>
+              </button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen procedure-screen" data-screen="procedure">
+          <header class="procedure-header">
+            <button class="back-button" data-target="workshop">
+              <i data-lucide="arrow-left"></i>
+              Kit chaîne
+            </button>
+            <div class="procedure-progress">
+              <span id="progressLabel">0 / 4 étapes</span>
+              <div><span id="progressBar"></span></div>
+            </div>
+          </header>
+
+          <div class="procedure-layout">
+            <section class="procedure-copy">
+              <p class="eyebrow">INTERVENTION GUIDÉE</p>
+              <h1>Nettoyer et lubrifier la chaîne</h1>
+              <p>
+                Procédure préparée à partir du manuel 6-22 à 6-24. Les quatre
+                étapes restent disponibles hors de la conversation.
+              </p>
+
+              <div class="safety-note">
+                <i data-lucide="triangle-alert"></i>
+                <div>
+                  <strong>Avant de commencer</strong>
+                  <p>
+                    N’utilise ni vapeur, ni jet haute pression, ni solvant
+                    agressif : les joints toriques seraient endommagés.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <ol class="procedure-steps">
+              <li>
+                <button class="step-check" aria-label="Valider l’étape 1"></button>
+                <div>
+                  <span>ÉTAPE 01</span>
+                  <strong>Observer l’état de la chaîne</strong>
+                  <p>
+                    Vérifier le jeu, l’alignement et l’absence de bruit,
+                    détente excessive ou fonctionnement irrégulier.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <button class="step-check" aria-label="Valider l’étape 2"></button>
+                <div>
+                  <span>ÉTAPE 02</span>
+                  <strong>Nettoyer avec une brosse douce</strong>
+                  <p>
+                    Utiliser du pétrole et une brosse douce, sans haute
+                    pression.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <button class="step-check" aria-label="Valider l’étape 3"></button>
+                <div>
+                  <span>ÉTAPE 03</span>
+                  <strong>Essuyer soigneusement</strong>
+                  <p>Retirer les résidus avant d’appliquer le lubrifiant.</p>
+                </div>
+              </li>
+              <li>
+                <button class="step-check" aria-label="Valider l’étape 4"></button>
+                <div>
+                  <span>ÉTAPE 04</span>
+                  <strong>Lubrifier les joints toriques</strong>
+                  <p>Appliquer un lubrifiant spécial chaîne à joints toriques.</p>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="procedure-assistant">
+              <div class="assistant-label">
+                <span class="assistant-pulse"></span>
+                <strong>ASSISTANT TRK</strong>
+              </div>
+              <p>
+                « Je garde la source visible et je peux expliquer chaque étape
+                sans masquer la procédure. »
+              </p>
+              <button class="secondary-button assistant-trigger">
+                Poser une question
+              </button>
+              <button class="complete-button" id="completeProcedure" disabled>
+                Enregistrer l’intervention
+              </button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen placeholder-screen" data-screen="placeholder">
+          <button class="back-button" data-target="briefing">
+            <i data-lucide="arrow-left"></i>
+            Revenir au Briefing
+          </button>
+          <p class="eyebrow">HORS DU PARCOURS PROTOTYPE</p>
+          <h1 id="placeholderTitle">Surface non prototypée</h1>
+          <p>
+            Le prototype se concentre volontairement sur le parcours chaîne
+            avant d’étendre le système aux autres espaces.
+          </p>
+        </section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <button class="active" data-target="briefing">
+          <i data-lucide="activity"></i>
+          <span>Brief</span>
+        </button>
+        <button data-placeholder="Plan d’entretien">
+          <i data-lucide="route"></i>
+          <span>Plan</span>
+        </button>
+        <button data-target="workshop">
+          <i data-lucide="scan-line"></i>
+          <span>Atelier</span>
+        </button>
+        <button data-placeholder="Plus">
+          <i data-lucide="menu"></i>
+          <span>Plus</span>
+        </button>
+      </nav>
+    </div>
+
+    <button class="mobile-assistant assistant-trigger" aria-label="Ouvrir l’assistant">
+      <span class="assistant-pulse"></span>
+      <i data-lucide="message-square-text"></i>
+    </button>
+
+    <div class="assistant-drawer" aria-hidden="true">
+      <button class="drawer-backdrop" aria-label="Fermer l’assistant"></button>
+      <aside>
+        <header>
+          <div class="assistant-label">
+            <span class="assistant-pulse"></span>
+            <div>
+              <strong>ASSISTANT TRK</strong>
+              <small>Contexte conservé</small>
+            </div>
+          </div>
+          <button class="icon-button drawer-close" aria-label="Fermer">
+            <i data-lucide="x"></i>
+          </button>
+        </header>
+        <div class="conversation">
+          <div class="assistant-message">
+            <span>ASSISTANT</span>
+            <p>
+              La chaîne est arrivée au cycle de contrôle de 500 km. Je peux
+              ouvrir le dessin 248118, préparer la procédure ou expliquer la
+              localisation.
+            </p>
+            <div class="message-source">
+              <i data-lucide="shield-check"></i>
+              Manuel 6-22 à 6-24 · Historique à 8 500 km
+            </div>
+          </div>
+          <button data-action="open-workshop">Où se trouve le kit chaîne ?</button>
+          <button data-action="open-procedure">Prépare la procédure</button>
+        </div>
+        <form id="assistantForm">
+          <label for="assistantInput">Question sur la moto</label>
+          <div>
+            <input
+              id="assistantInput"
+              placeholder="Ex. Pourquoi tous les 500 km ?"
+              autocomplete="off"
+            />
+            <button type="submit" aria-label="Envoyer">
+              <i data-lucide="arrow-up"></i>
+            </button>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <div class="source-modal" aria-hidden="true">
+      <button class="modal-backdrop" aria-label="Fermer les sources"></button>
+      <section role="dialog" aria-modal="true" aria-labelledby="sourceTitle">
+        <header>
+          <div>
+            <p class="eyebrow">PROVENANCE DU BRIEFING</p>
+            <h2 id="sourceTitle">Ce qui est certain, et ce qui manque</h2>
+          </div>
+          <button class="icon-button modal-close" aria-label="Fermer">
+            <i data-lucide="x"></i>
+          </button>
+        </header>
+        <div class="source-grid">
+          <div>
+            <span class="source-type official">CONSTRUCTEUR</span>
+            <strong>Cycle de 500 km confirmé</strong>
+            <p>PDF 264–266 · Manuel 6-22 à 6-24</p>
+          </div>
+          <div>
+            <span class="source-type user">CARNET</span>
+            <strong>Dernière action à 8 500 km</strong>
+            <p>Donnée enregistrée par le propriétaire</p>
+          </div>
+          <div>
+            <span class="source-type inference">ASSISTANT</span>
+            <strong>Contrôle pertinent maintenant</strong>
+            <p>Déduction issue des deux sources précédentes</p>
+          </div>
+          <div>
+            <span class="source-type missing">DONNÉE MANQUANTE</span>
+            <strong>Mesure actuelle du jeu</strong>
+            <p>Aucun diagnostic de tension n’est formulé sans cette mesure.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite">
+      <i data-lucide="check"></i>
+      <span>Intervention préparée</span>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+

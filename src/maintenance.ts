@@ -264,8 +264,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     category: 'Partie-cycle',
     action: 'Contrôler',
     details: 'Contrôler pression, usure, dommages, voile et état des rayons avant chaque utilisation.',
-    intervalKm: 500,
-    condition: 'Toujours avant un long trajet et à froid pour la pression.',
+    condition: 'Avant chaque utilisation et tout long trajet ; mesurer la pression à froid.',
     criticality: 'safety',
     sourcePages: 'PDF 248–250, 259–261 · Manuel 6-6 à 6-8, 6-17 à 6-19',
     diagramIds: ['248093', '248094']
@@ -370,7 +369,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     id: 'chain-clean',
     category: 'Transmission',
     title: 'Nettoyer la chaîne sans haute pression',
-    body: 'Utiliser du pétrole et une brosse douce, essuyer puis appliquer un lubrifiant spécial chaîne à joints toriques.',
+    body: 'Utiliser le produit indiqué par le manuel (« pétrole ») et une brosse douce, essuyer puis appliquer un lubrifiant spécial chaîne à joints toriques.',
     frequency: 'Tous les 500 km, après lavage ou pluie',
     warning: 'Pas de vapeur, jet haute pression ni solvant agressif : les joints toriques seraient endommagés.',
     sourcePages: 'PDF 264–266 · Manuel 6-22 à 6-24'

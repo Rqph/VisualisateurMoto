@@ -7,70 +7,70 @@ export const manualSummary = {
     electrical: 'PDF 85, Electric System, code 92000P16000H'
   },
   dimensions: [
-    ['Overall length', '2220 mm'],
-    ['Overall width', '915 mm'],
-    ['Overall height', '1480 mm'],
-    ['Wheelbase', '1505 mm'],
-    ['Seat height', '860 mm'],
-    ['Curb weight', '235 kg for TRK502, manual page omits X value in visible crop']
+    ['Longueur hors tout', '2 220 mm'],
+    ['Largeur hors tout', '915 mm'],
+    ['Hauteur hors tout', '1 480 mm'],
+    ['Empattement', '1 505 mm'],
+    ['Hauteur de selle', '860 mm'],
+    ['Poids en ordre de marche', '235 kg pour la TRK 502 ; la valeur X n’apparaît pas dans l’extrait visible']
   ],
   engine: [
-    ['Cycle', '4-stroke'],
-    ['Cooling', 'Liquid cooled'],
-    ['Valve train', 'DOHC'],
-    ['Arrangement', 'In-line 2-cylinder'],
-    ['Displacement', '500 cm3'],
-    ['Bore x stroke', '69 x 66.8 mm'],
-    ['Compression', '11.5:1'],
-    ['Lubrication', 'Wet sump'],
-    ['Oil', 'SAE 10W/50, API SJ-JASO MA2'],
-    ['Oil quantity', '2.9 L oil change, 3.0 L with filter']
+    ['Cycle', '4 temps'],
+    ['Refroidissement', 'Liquide'],
+    ['Distribution', 'Double arbre à cames en tête'],
+    ['Architecture', 'Bicylindre en ligne'],
+    ['Cylindrée', '500 cm³'],
+    ['Alésage × course', '69 × 66,8 mm'],
+    ['Compression', '11,5:1'],
+    ['Lubrification', 'Carter humide'],
+    ['Huile', 'SAE 10W-50, API SJ / JASO MA2'],
+    ['Quantité d’huile', '2,9 L à la vidange ; 3,0 L avec filtre']
   ],
   chassis: [
-    ['Frame', 'Trellis pipes with steel plates'],
-    ['Front tire TRK502X', '110/80 ZR19 M/C 59W'],
-    ['Rear tire TRK502X', '150/70 ZR17 M/C 69W'],
-    ['Front wheel TRK502X', 'Spokes rim, 19 x 3.00'],
-    ['Rear wheel TRK502X', 'Spokes rim, 17 x 4.25'],
-    ['Front brake', 'Double semi-floating disc, 320 mm, DOT 4'],
-    ['Rear brake', 'Single disc, 260 mm, DOT 4'],
-    ['Front suspension', 'Upside-down fork, 50 mm stems, 140 mm travel'],
-    ['Rear suspension TRK502X', 'Swingarm central monoshock, 50 mm travel']
+    ['Cadre', 'Treillis tubulaire avec plaques en acier'],
+    ['Pneu avant TRK 502 X', '110/80 ZR19 M/C 59W'],
+    ['Pneu arrière TRK 502 X', '150/70 ZR17 M/C 69W'],
+    ['Roue avant TRK 502 X', 'Jante à rayons, 19 × 3,00'],
+    ['Roue arrière TRK 502 X', 'Jante à rayons, 17 × 4,25'],
+    ['Frein avant', 'Double disque semi-flottant, 320 mm, DOT 4'],
+    ['Frein arrière', 'Disque simple, 260 mm, DOT 4'],
+    ['Suspension avant', 'Fourche inversée, tubes de 50 mm, débattement 140 mm'],
+    ['Suspension arrière TRK 502 X', 'Bras oscillant, mono-amortisseur central, débattement 50 mm']
   ],
   fluids: [
-    ['Fuel', 'Premium unleaded gasoline, 91 octane or higher'],
-    ['Fuel tank', '20 L +/- 0.5 L'],
-    ['Fuel reserve', '3 L'],
-    ['Fuel consumption TRK502X', '3.8 L / 100 km'],
-    ['Coolant reservoir', '0.3 L'],
-    ['Radiator with hoses', '2.4 L'],
-    ['Tire pressure cold', 'Front 220 kPa / 32 psi, rear 250 kPa / 36 psi']
+    ['Carburant', 'Essence sans plomb, indice d’octane 91 ou supérieur'],
+    ['Réservoir', '20 L ± 0,5 L'],
+    ['Réserve', '3 L'],
+    ['Consommation TRK 502 X', '3,8 L / 100 km'],
+    ['Vase d’expansion', '0,3 L'],
+    ['Radiateur et durites', '2,4 L'],
+    ['Pression des pneus à froid', 'Avant 220 kPa / 32 psi ; arrière 250 kPa / 36 psi']
   ],
   electrical: [
-    ['System voltage', '12 V'],
-    ['Ignition system', 'ECU - TLI'],
-    ['Charging system', 'AC magneto'],
-    ['Battery', 'YTX9-BS, 12 V, 8 Ah'],
-    ['Headlight', 'H7 55 W'],
-    ['Lighting indicators', 'LED for brake/tail, turns, meter and warning lights']
+    ['Tension du système', '12 V'],
+    ['Allumage', 'ECU – TLI'],
+    ['Système de charge', 'Magnéto CA'],
+    ['Batterie', 'YTX9-BS, 12 V, 8 Ah'],
+    ['Phare', 'H7 55 W'],
+    ['Éclairage et témoins', 'LED pour stop/position, clignotants, compteur et témoins']
   ],
   fuses: [
-    ['Fuel pump', '15 A'],
-    ['Fan', '15 A'],
-    ['Headlights', '15 A'],
-    ['Ignition coil', '10 A'],
+    ['Pompe à carburant', '15 A'],
+    ['Ventilateur', '15 A'],
+    ['Phares', '15 A'],
+    ['Bobine d’allumage', '10 A'],
     ['ECU', '15 A'],
-    ['Ignition switch', '15 A'],
-    ['ABS motor', '40 A']
+    ['Contacteur à clé', '15 A'],
+    ['Moteur ABS', '40 A']
   ]
 } as const;
 
 export const systemLabels: Record<string, string> = {
   engine: 'Moteur',
-  chassis: 'Chassis',
+  chassis: 'Châssis',
   wheels: 'Roues et freinage',
   bodywork: 'Habillage',
-  electrical: 'Electrique',
+  electrical: 'Électrique',
   service: 'Service',
   misc: 'Divers'
 };

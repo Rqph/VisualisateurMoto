@@ -1,4 +1,5 @@
 import './styles.css';
+import './fil-rouge.css';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -96,39 +97,59 @@ app.innerHTML = `
   <div class="app-shell">
     <aside class="app-nav">
       <div class="brand-block">
-        <div class="mark">TRK</div>
+        <div class="mark"><span>TRK</span><small>X</small></div>
         <div>
-          <h1>Benelli TRK 502 X</h1>
-          <p>Carnet d'atelier</p>
+          <h1>TRK 502 X</h1>
+          <p>2020 · Rouge / noir</p>
         </div>
       </div>
 
       <div class="bike-identity">
-        <span class="bike-status"><span></span> Suivi actif</span>
+        <span class="bike-status"><span></span> 01 / Moto active</span>
         <strong id="navOdometer">23 480 km</strong>
         <small>TRK 502 X · 2020</small>
       </div>
 
       <nav class="primary-nav" aria-label="Navigation principale">
-        <button class="active" data-screen="garage"><i data-lucide="gauge"></i><span>Mon garage</span></button>
-        <button data-screen="maintenance"><i data-lucide="clipboard-check"></i><span>Entretien</span><em id="dueBadge">0</em></button>
-        <button data-screen="workshop"><i data-lucide="scan-line"></i><span>Vue technique</span></button>
-        <button data-screen="manual"><i data-lucide="book-open"></i><span>Manuel</span></button>
+        <button class="active" data-screen="garage"><i data-lucide="activity"></i><span>Briefing</span></button>
+        <button data-screen="maintenance"><i data-lucide="git-commit-horizontal"></i><span>Plan</span><em id="dueBadge">0</em></button>
+        <button data-screen="workshop"><i data-lucide="scan-line"></i><span>Atelier</span></button>
+        <button class="secondary-destination" data-screen="journal"><i data-lucide="notebook-tabs"></i><span>Journal</span></button>
+        <button class="secondary-destination" data-screen="manual"><i data-lucide="library-big"></i><span>Dossier</span></button>
+        <button class="mobile-more-trigger" id="mobileMoreTrigger"><i data-lucide="menu"></i><span>Plus</span></button>
       </nav>
 
       <div class="nav-footer">
-        <span>DONNÉES SOURCE</span>
-        <strong>Manuel Benelli officiel</strong>
+        <span>SOURCES ACTIVES</span>
+        <strong>Manuel officiel + catalogue</strong>
         <small>TRK 502 / 502 X · E4</small>
       </div>
     </aside>
 
     <main class="workspace">
+      <header class="command-bar">
+        <div>
+          <span>BENELLI / ASSISTANT PERSONNEL</span>
+          <strong>FIL ROUGE 502</strong>
+        </div>
+        <button class="assistant-trigger" data-assistant-open><i data-lucide="circle-dot"></i> Demander à l'assistant</button>
+      </header>
+
       <section class="app-screen active" data-screen-panel="garage">
         <header class="page-header garage-header">
-          <div>
-            <p class="eyebrow" id="garageDate">MON GARAGE</p>
-            <h2>La prochaine action, sans chercher.</h2>
+          <div class="diagnostic-copy">
+            <p class="eyebrow" id="garageDate">BRIEFING PERSONNEL</p>
+            <h2 id="diagnosticHeadline">Rien de critique.<br /><span>Une chose à préparer.</span></h2>
+            <p id="diagnosticSummary">L'assistant croise le kilométrage, le manuel constructeur et votre historique.</p>
+            <div class="diagnostic-state">
+              <span><i></i> État suivi</span>
+              <span id="diagnosticDue">1 priorité</span>
+              <span>Sources vérifiées</span>
+            </div>
+          </div>
+          <div class="garage-bike-visual" aria-label="Benelli TRK 502 X rouge et noire">
+            <span>VOTRE MOTO · RÉFÉRENCE VISUELLE</span>
+            <img src="/media/trk-502x-red-black.png" alt="Benelli TRK 502 X rouge et noire, vue de trois quarts" />
           </div>
           <button class="odometer-button" id="editOdometer">
             <span>KILOMÉTRAGE ACTUEL</span>
@@ -146,7 +167,8 @@ app.innerHTML = `
             <div class="distance-callout"><strong id="distanceValue">1 520</strong><span>km restants</span></div>
             <p class="service-summary" id="nextServiceSummary">Contrôles moteur, freinage, transmission et éléments de sécurité prescrits par le manuel.</p>
             <div class="service-actions">
-              <button class="primary-action" data-screen-jump="maintenance">Préparer l'intervention <i data-lucide="arrow-right"></i></button>
+              <button class="primary-action" data-workshop-diagram="248118">Localiser dans l'atelier <i data-lucide="arrow-right"></i></button>
+              <button class="text-action" data-screen-jump="maintenance">Voir dans le plan</button>
               <button class="text-action" id="logServiceButton">Noter comme terminée</button>
             </div>
             <div class="source-note">
@@ -161,9 +183,9 @@ app.innerHTML = `
           </section>
 
           <aside class="garage-assistant">
-            <div class="section-kicker"><span>AVANT DE PARTIR</span><em>2 MIN</em></div>
+            <div class="section-kicker"><span>ASSISTANT GARAGISTE</span><em>CONTEXTE ACTIF</em></div>
             <h3>Le tour de contrôle</h3>
-            <p>Les vérifications simples qui évitent la plupart des mauvaises surprises.</p>
+            <p id="assistantGarageInsight">Je vous aide à vérifier l'essentiel, puis à préparer l'intervention prioritaire.</p>
             <div class="pre-ride-list" id="preRideList"></div>
             <button class="check-action" id="savePreRide"><i data-lucide="check"></i> Enregistrer le contrôle</button>
             <p class="check-feedback" id="checkFeedback" aria-live="polite"></p>
@@ -171,7 +193,7 @@ app.innerHTML = `
         </div>
 
         <section class="priority-strip">
-          <div><p class="eyebrow">À SURVEILLER</p><h3>Les prochaines échéances calculées</h3></div>
+          <div><p class="eyebrow">LIGNE D'ATELIER</p><h3>Du constat à l'intervention</h3></div>
           <div class="priority-list" id="priorityList"></div>
           <button class="text-action" data-screen-jump="maintenance">Voir tout le planning <i data-lucide="arrow-right"></i></button>
         </section>
@@ -180,8 +202,8 @@ app.innerHTML = `
       <section class="app-screen maintenance-screen" data-screen-panel="maintenance">
         <header class="page-header">
           <div>
-            <p class="eyebrow">PLAN D'ENTRETIEN OFFICIEL</p>
-            <h2>Entretenir au bon moment.</h2>
+            <p class="eyebrow">PLAN D'ENTRETIEN · SOURCÉ</p>
+            <h2>Chaque échéance, clairement.</h2>
             <p>Échéances calculées d'après votre kilométrage et les périodicités du manuel.</p>
           </div>
           <button class="primary-action" id="addIntervention"><i data-lucide="plus"></i> Ajouter une intervention</button>
@@ -208,15 +230,21 @@ app.innerHTML = `
 
         <div class="stage">
           <div class="toolbar">
-            <div class="mode-switch" id="modeSwitch" aria-label="Mode d'affichage">
-              <button data-mode="bike" class="active"><i data-lucide="eye"></i><span>Moto</span></button>
-              <button data-mode="exploded"><i data-lucide="layers"></i><span>Éclaté</span></button>
-              <button data-mode="electrical"><i data-lucide="zap"></i><span>Électrique</span></button>
+            <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Mode d'affichage">
+              <button role="tab" aria-label="Dessin pièces" aria-selected="true" data-mode="diagram" class="active"><i data-lucide="panel-top"></i><span>Dessin pièces</span></button>
+              <button role="tab" aria-label="Assemblage 3D" aria-selected="false" data-mode="bike"><i data-lucide="box"></i><span>Assemblage 3D</span></button>
+              <button role="tab" aria-label="Axes 3D" aria-selected="false" data-mode="exploded"><i data-lucide="move-3d"></i><span>Axes 3D</span></button>
+              <button role="tab" aria-label="Schéma électrique" aria-selected="false" data-mode="electrical"><i data-lucide="zap"></i><span>Électrique</span></button>
             </div>
+            <span class="mode-fidelity" id="modeFidelity">Source catalogue · repères non interactifs</span>
             <label class="range-control"><span>Écartement</span><input id="explodeRange" type="range" min="0" max="1.8" value="0" step="0.01" /></label>
             <label class="toggle-control"><input id="labelToggle" type="checkbox" checked /><span>Repères</span></label>
             <button id="focusButton" class="icon-button" aria-label="Centrer la sélection" title="Centrer la sélection"><i data-lucide="crosshair"></i></button>
             <button id="resetButton" class="icon-button" aria-label="Réinitialiser la caméra" title="Réinitialiser la caméra"><i data-lucide="rotate-ccw"></i></button>
+          </div>
+          <div class="diagram-stage active" id="diagramStage">
+            <div class="diagram-stage-meta"><span id="stageDiagramId">DESSIN —</span><strong id="stageDiagramTitle">Vue éclatée</strong></div>
+            <img id="stageDiagramImage" alt="Dessin de pièces constructeur sélectionné" />
           </div>
           <div id="viewport" class="viewport"></div>
           <div class="viewport-status" id="viewportStatus">Chargement des données...</div>
@@ -237,11 +265,24 @@ app.innerHTML = `
         </aside>
       </section>
 
+      <section class="app-screen journal-screen" data-screen-panel="journal">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">JOURNAL DE LA MOTO</p>
+            <h2>La mémoire de chaque intervention.</h2>
+            <p>Historique local, kilométrage, notes et opérations enregistrées sur votre TRK 502 X.</p>
+          </div>
+          <button class="primary-action" id="journalAddIntervention"><i data-lucide="plus"></i> Ajouter une intervention</button>
+        </header>
+        <div class="journal-summary" id="journalSummary"></div>
+        <div class="journal-timeline" id="journalTimeline"></div>
+      </section>
+
       <section class="app-screen manual-screen" data-screen-panel="manual">
         <header class="page-header">
           <div>
-            <p class="eyebrow">MANUEL BENELLI · TRK 502 / 502 X</p>
-            <h2>Les informations utiles, sans feuilleter 100 pages.</h2>
+            <p class="eyebrow">DOSSIER TECHNIQUE · TRK 502 / 502 X</p>
+            <h2>Le manuel, rendu exploitable.</h2>
             <p>Conseils, valeurs, fluides et tableaux repris du manuel utilisateur français.</p>
           </div>
           <a class="manual-download" href="/Benelli%20TRK%20502%20X%20Parts/TRK502%20TRK502X%20Owners%20Manual%20-%20FR.pdf" target="_blank"><i data-lucide="file-text"></i> Ouvrir le PDF</a>
@@ -278,6 +319,40 @@ app.innerHTML = `
       </section>
     </main>
 
+    <button class="floating-assistant" data-assistant-open aria-label="Ouvrir l'assistant"><i data-lucide="message-square-text"></i></button>
+
+    <div class="assistant-scrim" id="assistantScrim"></div>
+    <aside class="assistant-drawer" id="assistantDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="assistantTitle">
+      <header>
+        <div><span>ASSISTANT TRK</span><small>Contexte conservé</small></div>
+        <button id="assistantClose" aria-label="Fermer l'assistant"><i data-lucide="x"></i></button>
+      </header>
+      <div class="assistant-body">
+        <p class="eyebrow">BRIEFING ASSISTANT</p>
+        <h2 id="assistantTitle">Je garde le fil de votre moto.</h2>
+        <p id="assistantMessage">Je croise le manuel, votre kilométrage et les données catalogue pour vous proposer la prochaine action utile.</p>
+        <div class="assistant-provenance">
+          <span><i data-lucide="shield-check"></i> Manuel constructeur</span>
+          <span><i data-lucide="history"></i> Historique local</span>
+        </div>
+        <div class="assistant-prompts">
+          <button data-assistant-action="chain">Où se trouve le kit chaîne ? <i data-lucide="arrow-up-right"></i></button>
+          <button data-assistant-action="plan">Que dois-je entretenir bientôt ? <i data-lucide="arrow-up-right"></i></button>
+          <button data-assistant-action="manual">Montre-moi les conseils du manuel <i data-lucide="arrow-up-right"></i></button>
+        </div>
+      </div>
+      <form class="assistant-question" id="assistantQuestion">
+        <label for="assistantInput">QUESTION SUR LA MOTO</label>
+        <div><input id="assistantInput" placeholder="Ex. Pourquoi tous les 500 km ?" /><button aria-label="Envoyer"><i data-lucide="arrow-up"></i></button></div>
+      </form>
+    </aside>
+
+    <div class="mobile-more-sheet" id="mobileMoreSheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Navigation complémentaire">
+      <div><span>PLUS</span><button id="mobileMoreClose" aria-label="Fermer"><i data-lucide="x"></i></button></div>
+      <button data-more-screen="journal"><i data-lucide="notebook-tabs"></i><span><strong>Journal</strong><small>Interventions et notes</small></span></button>
+      <button data-more-screen="manual"><i data-lucide="library-big"></i><span><strong>Dossier technique</strong><small>Manuel, tableaux et valeurs</small></span></button>
+    </div>
+
     <dialog class="app-dialog" id="odometerDialog">
       <form method="dialog">
         <button class="dialog-close" value="cancel" aria-label="Fermer"><i data-lucide="x"></i></button>
@@ -312,6 +387,10 @@ const labelToggle = document.querySelector<HTMLInputElement>('#labelToggle')!;
 const selectedTitle = document.querySelector<HTMLHeadingElement>('#selectedTitle')!;
 const selectedMeta = document.querySelector<HTMLDivElement>('#selectedMeta')!;
 const diagramImage = document.querySelector<HTMLImageElement>('#diagramImage')!;
+const diagramStage = document.querySelector<HTMLDivElement>('#diagramStage')!;
+const stageDiagramImage = document.querySelector<HTMLImageElement>('#stageDiagramImage')!;
+const stageDiagramId = document.querySelector<HTMLSpanElement>('#stageDiagramId')!;
+const stageDiagramTitle = document.querySelector<HTMLElement>('#stageDiagramTitle')!;
 const partsCount = document.querySelector<HTMLSpanElement>('#partsCount')!;
 const partsList = document.querySelector<HTMLDivElement>('#partsList')!;
 const sourceLink = document.querySelector<HTMLAnchorElement>('#sourceLink')!;
@@ -335,10 +414,16 @@ const serviceSelect = document.querySelector<HTMLSelectElement>('#serviceSelect'
 const serviceDate = document.querySelector<HTMLInputElement>('#serviceDate')!;
 const serviceOdometer = document.querySelector<HTMLInputElement>('#serviceOdometer')!;
 const serviceNote = document.querySelector<HTMLTextAreaElement>('#serviceNote')!;
+const assistantDrawer = document.querySelector<HTMLElement>('#assistantDrawer')!;
+const assistantScrim = document.querySelector<HTMLDivElement>('#assistantScrim')!;
+const mobileMoreSheet = document.querySelector<HTMLDivElement>('#mobileMoreSheet')!;
+const journalTimeline = document.querySelector<HTMLDivElement>('#journalTimeline')!;
+const journalSummary = document.querySelector<HTMLDivElement>('#journalSummary')!;
+const modeFidelity = document.querySelector<HTMLSpanElement>('#modeFidelity')!;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#171a1f');
-scene.fog = new THREE.Fog('#171a1f', 4.5, 9.5);
+scene.background = new THREE.Color('#0d1110');
+scene.fog = new THREE.Fog('#0d1110', 4.5, 9.5);
 
 const camera = new THREE.PerspectiveCamera(48, 1, 0.05, 100);
 camera.position.set(2.6, 1.45, 2.9);
@@ -353,7 +438,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.target.set(0, 0.72, 0);
 controls.maxDistance = 7;
-controls.minDistance = 1.25;
+controls.minDistance = 0.55;
 
 const raycaster = new THREE.Raycaster();
 const gltfLoader = new GLTFLoader();
@@ -441,7 +526,7 @@ const bikeAssemblyIds = new Set([
 let views: PartView[] = [];
 let selectedView: PartView | null = null;
 let activeSystem = 'all';
-let activeMode = 'bike';
+let activeMode = 'diagram';
 let explodeAmount = 0;
 let hovered: AssemblyRecord | null = null;
 let selectedPartNumber: string | null = null;
@@ -501,7 +586,9 @@ async function loadData() {
   renderAssemblyList();
   selectView(views[0]);
   updateExplosion();
-  setMode('bike');
+  const chainView = views.find((view) => view.diagramId === '248118');
+  if (chainView) selectView(chainView);
+  setMode('diagram');
 }
 
 function buildLights() {
@@ -541,7 +628,7 @@ function buildBaseMotorcycle() {
   const rubber = new THREE.MeshStandardMaterial({ color: '#0c0d0e', roughness: 0.68, metalness: 0.05 });
   const metal = new THREE.MeshStandardMaterial({ color: '#8b949e', roughness: 0.38, metalness: 0.72 });
   const darkMetal = new THREE.MeshStandardMaterial({ color: '#2b3036', roughness: 0.45, metalness: 0.55 });
-  const bodyGreen = new THREE.MeshStandardMaterial({ color: '#2f9e44', roughness: 0.5, metalness: 0.12 });
+  const bodyGreen = new THREE.MeshStandardMaterial({ color: '#c51d2b', roughness: 0.5, metalness: 0.12 });
   const bodyWhite = new THREE.MeshStandardMaterial({ color: '#e9ecef', roughness: 0.42, metalness: 0.08 });
   const accentRed = new THREE.MeshStandardMaterial({ color: '#c92a2a', roughness: 0.46, metalness: 0.1 });
   const engineMat = new THREE.MeshStandardMaterial({ color: '#b6b0a5', roughness: 0.36, metalness: 0.62 });
@@ -1242,6 +1329,7 @@ function renderAssemblyList() {
       }
     });
   });
+  assemblyList.querySelector<HTMLButtonElement>('.assembly-row.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 
 function selectView(view: PartView, partNumber: string | null = null) {
@@ -1263,6 +1351,9 @@ function updateInspector() {
     <span>${selectedView.parts.length} pieces</span>
   `;
   diagramImage.src = selectedView.imagePath;
+  stageDiagramImage.src = selectedView.imagePath;
+  stageDiagramId.textContent = `DESSIN ${selectedView.diagramId}`;
+  stageDiagramTitle.textContent = selectedView.title;
   sourceLink.href = selectedView.sourceUrl;
   partsCount.textContent = `${selectedView.parts.length} piece${selectedView.parts.length > 1 ? 's' : ''}`;
   partsList.innerHTML = selectedView.parts
@@ -1346,12 +1437,25 @@ function updateExplosion() {
 
 function setMode(mode: string) {
   activeMode = mode;
+  const diagramActive = mode === 'diagram';
+  diagramStage.classList.toggle('active', diagramActive);
+  document.querySelector('.stage')?.classList.toggle('diagram-active', diagramActive);
+  modeFidelity.textContent = diagramActive
+    ? 'Source catalogue · repères non interactifs'
+    : mode === 'electrical'
+      ? 'Schéma indicatif · confirmer avec le manuel'
+      : 'Représentation locale indicative · géométrie non certifiée';
   document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((button) => {
-    button.classList.toggle('active', button.dataset.mode === mode);
+    const selected = button.dataset.mode === mode;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-selected', `${selected}`);
   });
 
-  if (mode === 'bike') {
+  if (mode === 'bike' || mode === 'diagram') {
     explodeRange.value = '0';
+  }
+  if ((mode === 'bike' || mode === 'exploded') && selectedView) {
+    window.setTimeout(focusSelected, 120);
   }
   if (mode === 'exploded' && Number(explodeRange.value) < 0.75) {
     explodeRange.value = '1.05';
@@ -1366,8 +1470,8 @@ function setMode(mode: string) {
   wiringObjects.forEach((object) => {
     object.visible = mode === 'electrical';
   });
-  mechanicalConnections.visible = mode === 'bike';
-  referenceMotorcycle.visible = mode !== 'exploded';
+  mechanicalConnections.visible = false;
+  referenceMotorcycle.visible = false;
   updateExplosion();
   updateAssemblyMaterials();
 }
@@ -1379,7 +1483,7 @@ function focusSelected() {
   const target = new THREE.Vector3();
   record.group.getWorldPosition(target);
   controls.target.copy(target);
-  camera.position.copy(target).add(new THREE.Vector3(1.25, 0.85, 1.45));
+  camera.position.copy(target).add(new THREE.Vector3(0.72, 0.5, 0.82));
 }
 
 function resetCamera() {
@@ -1602,6 +1706,7 @@ function initializeGarageAssistant() {
     openServiceDialog(computeMaintenance()[0]?.id);
   });
   document.querySelector<HTMLButtonElement>('#addIntervention')!.addEventListener('click', () => openServiceDialog());
+  document.querySelector<HTMLButtonElement>('#journalAddIntervention')!.addEventListener('click', () => openServiceDialog());
   document.querySelector<HTMLButtonElement>('#saveService')!.addEventListener('click', (event) => {
     event.preventDefault();
     const maintenanceId = serviceSelect.value;
@@ -1634,22 +1739,120 @@ function initializeGarageAssistant() {
 
   maintenanceSearch.addEventListener('input', renderMaintenance);
   document.querySelectorAll<HTMLButtonElement>('[data-maintenance-filter]').forEach((button) => {
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-selected', `${button.classList.contains('active')}`);
     button.addEventListener('click', () => {
       maintenanceFilter = button.dataset.maintenanceFilter ?? 'upcoming';
       document.querySelectorAll<HTMLButtonElement>('[data-maintenance-filter]').forEach((candidate) => {
-        candidate.classList.toggle('active', candidate === button);
+        const selected = candidate === button;
+        candidate.classList.toggle('active', selected);
+        candidate.setAttribute('aria-selected', `${selected}`);
       });
       renderMaintenance();
     });
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-manual-section]').forEach((button) => {
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-selected', `${button.classList.contains('active')}`);
     button.addEventListener('click', () => {
       const section = button.dataset.manualSection;
-      document.querySelectorAll<HTMLButtonElement>('[data-manual-section]').forEach((candidate) => candidate.classList.toggle('active', candidate === button));
+      document.querySelectorAll<HTMLButtonElement>('[data-manual-section]').forEach((candidate) => {
+        const selected = candidate === button;
+        candidate.classList.toggle('active', selected);
+        candidate.setAttribute('aria-selected', `${selected}`);
+      });
       document.querySelectorAll<HTMLElement>('[data-manual-panel]').forEach((panel) => panel.classList.toggle('active', panel.dataset.manualPanel === section));
     });
   });
+
+  let assistantOrigin: HTMLElement | null = null;
+  const closeAssistant = () => {
+    assistantDrawer.classList.remove('open');
+    assistantScrim.classList.remove('open');
+    assistantDrawer.setAttribute('aria-hidden', 'true');
+    assistantOrigin?.focus();
+  };
+  const openAssistant = (origin?: HTMLElement) => {
+    assistantOrigin = origin ?? null;
+    assistantDrawer.classList.add('open');
+    assistantScrim.classList.add('open');
+    assistantDrawer.setAttribute('aria-hidden', 'false');
+    window.setTimeout(() => document.querySelector<HTMLButtonElement>('#assistantClose')?.focus(), 0);
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-assistant-open]').forEach((button) => button.addEventListener('click', () => openAssistant(button)));
+  document.querySelector<HTMLButtonElement>('#assistantClose')!.addEventListener('click', closeAssistant);
+  assistantScrim.addEventListener('click', closeAssistant);
+  assistantDrawer.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeAssistant();
+    if (event.key !== 'Tab') return;
+    const focusable = [...assistantDrawer.querySelectorAll<HTMLElement>('button, input, [href], [tabindex]:not([tabindex="-1"])')].filter(
+      (element) => !element.hasAttribute('disabled')
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  const closeMore = () => {
+    mobileMoreSheet.classList.remove('open');
+    mobileMoreSheet.setAttribute('aria-hidden', 'true');
+  };
+  document.querySelector<HTMLButtonElement>('#mobileMoreTrigger')!.addEventListener('click', () => {
+    mobileMoreSheet.classList.add('open');
+    mobileMoreSheet.setAttribute('aria-hidden', 'false');
+  });
+  document.querySelector<HTMLButtonElement>('#mobileMoreClose')!.addEventListener('click', closeMore);
+  document.querySelectorAll<HTMLButtonElement>('[data-more-screen]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelector<HTMLButtonElement>(`[data-screen="${button.dataset.moreScreen}"]`)?.click();
+      closeMore();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-assistant-action]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const action = button.dataset.assistantAction;
+      closeAssistant();
+      if (action === 'chain') openWorkshopDiagram('248118');
+      if (action === 'plan') document.querySelector<HTMLButtonElement>('[data-screen="maintenance"]')?.click();
+      if (action === 'manual') document.querySelector<HTMLButtonElement>('[data-screen="manual"]')?.click();
+    });
+  });
+
+  document.querySelector<HTMLFormElement>('#assistantQuestion')!.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = document.querySelector<HTMLInputElement>('#assistantInput')!;
+    const question = input.value.trim();
+    if (!question) return;
+    document.querySelector('#assistantMessage')!.textContent =
+      `Question notée : « ${question} ». Je peux déjà vous conduire vers le plan, le manuel ou l'atelier avec le contexte disponible localement.`;
+    input.value = '';
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-workshop-diagram]').forEach((button) => {
+    button.addEventListener('click', () => openWorkshopDiagram(button.dataset.workshopDiagram ?? '248118'));
+  });
+}
+
+function openWorkshopDiagram(diagramId: string) {
+  document.querySelector<HTMLButtonElement>('[data-screen="workshop"]')?.click();
+  const openDiagram = () => {
+    const diagram = views.find((view) => view.diagramId === diagramId);
+    if (diagram) {
+      selectView(diagram);
+      setMode('diagram');
+    }
+  };
+  if (views.length) openDiagram();
+  else window.setTimeout(openDiagram, 500);
 }
 
 function setupNavigation() {
@@ -1700,11 +1903,18 @@ function renderGarage() {
   const todayLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
     .format(new Date())
     .toLocaleUpperCase('fr-FR');
-  document.querySelector('#garageDate')!.textContent = `MON GARAGE · ${todayLabel}`;
+  document.querySelector('#garageDate')!.textContent = `BRIEFING · ${todayLabel}`;
   document.querySelector('#navOdometer')!.textContent = `${odometerText} km`;
   document.querySelector('#headerOdometer')!.textContent = odometerText;
   const dueCount = computed.filter((item) => item.remainingKm !== null && item.remainingKm <= 500).length;
   document.querySelector('#dueBadge')!.textContent = `${dueCount}`;
+  document.querySelector('#diagnosticDue')!.textContent = `${dueCount} priorité${dueCount > 1 ? 's' : ''}`;
+
+  const urgent = computed.filter((item) => item.status === 'overdue' || item.status === 'due');
+  const diagnosticHeadline = document.querySelector<HTMLElement>('#diagnosticHeadline')!;
+  diagnosticHeadline.innerHTML = urgent.length
+    ? `${urgent.length} action${urgent.length > 1 ? 's' : ''} à traiter.<br /><span>Je vous guide.</span>`
+    : `Rien de critique.<br /><span>${dueCount ? `${dueCount} chose${dueCount > 1 ? 's' : ''} à préparer.` : 'La moto est suivie.'}</span>`;
 
   if (next) {
     document.querySelector('#nextStatus')!.textContent = statusLabel(next.status);
@@ -1714,6 +1924,17 @@ function renderGarage() {
     document.querySelector('#distanceValue')!.textContent = next.remainingKm === null ? '—' : formatNumber(Math.abs(next.remainingKm));
     document.querySelector('.distance-callout span')!.textContent = next.remainingKm !== null && next.remainingKm < 0 ? 'km de retard' : 'km restants';
     document.querySelector('#nextServiceSummary')!.textContent = next.details;
+    document.querySelector('#diagnosticSummary')!.textContent =
+      `Le prochain point identifié concerne ${next.title.toLocaleLowerCase('fr-FR')} — ${formatDue(next).toLocaleLowerCase('fr-FR')}.`;
+    document.querySelector('#assistantGarageInsight')!.textContent =
+      `Le manuel indique ${formatInterval(next)}. Votre kilométrage place cette opération ${formatDue(next).toLocaleLowerCase('fr-FR')}.`;
+    document.querySelector('#assistantMessage')!.textContent =
+      `Votre prochaine priorité est « ${next.title} » (${formatDue(next).toLocaleLowerCase('fr-FR')}). Je peux la localiser, expliquer la source ou préparer l'intervention.`;
+    const workshopAction = document.querySelector<HTMLButtonElement>('[data-workshop-diagram]')!;
+    const linkedDiagram = next.diagramIds[0];
+    workshopAction.dataset.workshopDiagram = linkedDiagram ?? '';
+    workshopAction.disabled = !linkedDiagram;
+    workshopAction.title = linkedDiagram ? `Ouvrir le dessin ${linkedDiagram}` : 'Aucun dessin directement associé';
   }
 
   const roadbookItems = computed.filter((item) => item.nextKm !== null).slice(0, 4);
@@ -1739,7 +1960,45 @@ function renderGarage() {
     .join('');
 
   document.querySelectorAll<HTMLButtonElement>('[data-open-service]').forEach((button) => button.addEventListener('click', () => openServiceDialog(button.dataset.openService)));
+  renderJournal();
   createIcons({ icons });
+}
+
+function renderJournal() {
+  const events = [...garageState.events].sort((a, b) => b.date.localeCompare(a.date));
+  const last = events[0];
+  journalSummary.innerHTML = `
+    <span><strong>${events.length}</strong> interventions enregistrées</span>
+    <span><strong>${formatNumber(garageState.odometer)}</strong> km suivis</span>
+    <span><strong>${last ? escapeHtml(new Date(`${last.date}T12:00:00`).toLocaleDateString('fr-FR')) : '—'}</strong> dernière entrée</span>
+  `;
+  journalTimeline.innerHTML = events.length
+    ? events
+        .map((event, index) => {
+          const item = maintenanceSchedule.find((candidate) => candidate.id === event.maintenanceId);
+          return `
+            <article>
+              <div class="journal-node"><span>${String(index + 1).padStart(2, '0')}</span><i></i></div>
+              <time>${escapeHtml(new Date(`${event.date}T12:00:00`).toLocaleDateString('fr-FR'))}</time>
+              <div>
+                <p>${escapeHtml(item?.category ?? 'Entretien')} · ${formatNumber(event.odometer)} km</p>
+                <h3>${escapeHtml(item?.title ?? 'Intervention')}</h3>
+                <span>${escapeHtml(event.note || 'Intervention enregistrée sans note complémentaire.')}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('')
+    : `
+      <div class="journal-empty">
+        <span>01</span>
+        <p class="eyebrow">MÉMOIRE À INITIALISER</p>
+        <h3>Ajoutez la dernière intervention connue.</h3>
+        <p>Le planning pourra alors calculer les prochaines échéances à partir de votre historique réel.</p>
+        <button class="primary-action" id="journalEmptyAdd">Ajouter une intervention</button>
+      </div>
+    `;
+  document.querySelector<HTMLButtonElement>('#journalEmptyAdd')?.addEventListener('click', () => openServiceDialog());
 }
 
 function renderMaintenance() {
@@ -1806,9 +2065,7 @@ function renderMaintenance() {
   document.querySelectorAll<HTMLButtonElement>('[data-open-service]').forEach((button) => button.addEventListener('click', () => openServiceDialog(button.dataset.openService)));
   document.querySelectorAll<HTMLButtonElement>('[data-view-diagram]').forEach((button) => {
     button.addEventListener('click', () => {
-      document.querySelector<HTMLButtonElement>('[data-screen="workshop"]')?.click();
-      const diagram = views.find((view) => view.diagramId === button.dataset.viewDiagram);
-      if (diagram) selectView(diagram);
+      openWorkshopDiagram(button.dataset.viewDiagram ?? '');
     });
   });
   createIcons({ icons });
