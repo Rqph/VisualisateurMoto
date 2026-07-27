@@ -93,6 +93,10 @@ if (!app) {
   throw new Error('Missing app root');
 }
 
+function publicAsset(path: string) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+}
+
 app.innerHTML = `
   <div class="app-shell">
     <aside class="app-nav">
@@ -149,7 +153,7 @@ app.innerHTML = `
           </div>
           <div class="garage-bike-visual" aria-label="Benelli TRK 502 X rouge et noire">
             <span>VOTRE MOTO · RÉFÉRENCE VISUELLE</span>
-            <img src="/media/trk-502x-red-black.png" alt="Benelli TRK 502 X rouge et noire, vue de trois quarts" />
+            <img src="${publicAsset('media/trk-502x-red-black.png')}" alt="Benelli TRK 502 X rouge et noire, vue de trois quarts" />
           </div>
           <button class="odometer-button" id="editOdometer">
             <span>KILOMÉTRAGE ACTUEL</span>
@@ -285,7 +289,7 @@ app.innerHTML = `
             <h2>Le manuel, rendu exploitable.</h2>
             <p>Conseils, valeurs, fluides et tableaux repris du manuel utilisateur français.</p>
           </div>
-          <a class="manual-download" href="/Benelli%20TRK%20502%20X%20Parts/TRK502%20TRK502X%20Owners%20Manual%20-%20FR.pdf" target="_blank"><i data-lucide="file-text"></i> Ouvrir le PDF</a>
+          <a class="manual-download" href="${publicAsset('Benelli%20TRK%20502%20X%20Parts/TRK502%20TRK502X%20Owners%20Manual%20-%20FR.pdf')}" target="_blank"><i data-lucide="file-text"></i> Ouvrir le PDF</a>
         </header>
         <nav class="manual-index" aria-label="Sections du manuel">
           <button class="active" data-manual-section="advice">Conseils d'entretien</button>
@@ -313,7 +317,7 @@ app.innerHTML = `
           </section>
           <section class="manual-view" data-manual-panel="electrical">
             <div class="manual-intro"><p class="eyebrow">ÉLECTRICITÉ</p><h3>Fusibles, batterie et schéma électrique.</h3></div>
-            <div class="wiring-layout"><div class="manual-grid" id="electricalManualGrid"></div><img src="/manual/electrical-system.png" alt="Schéma électrique TRK 502 X" /></div>
+            <div class="wiring-layout"><div class="manual-grid" id="electricalManualGrid"></div><img src="${publicAsset('manual/electrical-system.png')}" alt="Schéma électrique TRK 502 X" /></div>
           </section>
         </div>
       </section>
@@ -567,7 +571,7 @@ function normalizeTitle(value: string) {
 }
 
 async function loadData() {
-  const response = await fetch('/data/parts.json');
+  const response = await fetch(publicAsset('data/parts.json'));
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
   }
@@ -896,7 +900,7 @@ function ensureImportedCadModel(view: PartView) {
   importedCadLoadState.set(view.diagramId, 'loading');
 
   gltfLoader.load(
-    asset.path,
+    publicAsset(asset.path),
     (gltf) => {
       const wrapper = new THREE.Group();
       wrapper.name = `${view.diagramId} imported Zoo CAD`;
@@ -1350,8 +1354,8 @@ function updateInspector() {
     <span>${escapeHtml(systemLabels[selectedView.system] ?? selectedView.system)}</span>
     <span>${selectedView.parts.length} pieces</span>
   `;
-  diagramImage.src = selectedView.imagePath;
-  stageDiagramImage.src = selectedView.imagePath;
+  diagramImage.src = publicAsset(selectedView.imagePath);
+  stageDiagramImage.src = publicAsset(selectedView.imagePath);
   stageDiagramId.textContent = `DESSIN ${selectedView.diagramId}`;
   stageDiagramTitle.textContent = selectedView.title;
   sourceLink.href = selectedView.sourceUrl;
