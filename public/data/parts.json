@@ -1,0 +1,5177 @@
+{
+  "model": "Benelli TRK 502X EFI 4T ABS E4 2018-2020",
+  "source": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Moteur-Set-joints-cylindre-m34402-d248079",
+  "generatedAt": "2026-07-07T12:56:27.366Z",
+  "views": [
+    {
+      "index": 1,
+      "diagramId": "248079",
+      "title": "Moteur - Set joints cylindre",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Moteur-Set-joints-cylindre-m34402-d248079",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248079.png",
+      "imagePath": "/diagrams/01-248079-moteur-set-joints-cylindre.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Complete Engine (Trk502x)",
+          "url": "https://www.easyparts.fr/Complete-Engine-(Trk502x)-p33883542"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "diagramId": "248080",
+      "title": "Arbre à cames - Courroie transmission",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Arbre-%C3%A0-cames-Courroie-transmission-m34402-d248080",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248080.png",
+      "imagePath": "/diagrams/02-248080-arbre-a-cames-courroie-transmission.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Coil",
+          "url": "https://www.easyparts.fr/Coil-p33868522"
+        },
+        {
+          "number": "2",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33868400"
+        },
+        {
+          "number": "3",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33868401"
+        },
+        {
+          "number": "4",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33873038"
+        },
+        {
+          "number": "5",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33868402"
+        },
+        {
+          "number": "7",
+          "name": "Spring Washer",
+          "url": "https://www.easyparts.fr/Spring-Washer-p33868403"
+        },
+        {
+          "number": "8",
+          "name": "Bracket",
+          "url": "https://www.easyparts.fr/Bracket-p33873039"
+        },
+        {
+          "number": "9",
+          "name": "Camshaft Cover",
+          "url": "https://www.easyparts.fr/Camshaft-Cover-p33868404"
+        },
+        {
+          "number": "10",
+          "name": "Timing Cover Gasket",
+          "url": "https://www.easyparts.fr/Timing-Cover-Gasket-p33871100"
+        },
+        {
+          "number": "11",
+          "name": "Intake Camshaft",
+          "url": "https://www.easyparts.fr/Intake-Camshaft-p33873042"
+        },
+        {
+          "number": "12",
+          "name": "Pin (3x6)",
+          "url": "https://www.easyparts.fr/Pin-(3x6)-p33871101"
+        },
+        {
+          "number": "13",
+          "name": "Gear. Intake Camshaft",
+          "url": "https://www.easyparts.fr/Gear.-Intake-Camshaft-p33873043"
+        },
+        {
+          "number": "14",
+          "name": "Screw (M7)",
+          "url": "https://www.easyparts.fr/Screw-(M7)-p33871102"
+        },
+        {
+          "number": "15",
+          "name": "Gear. Exhaust Camshaft",
+          "url": "https://www.easyparts.fr/Gear.-Exhaust-Camshaft-p33908872"
+        },
+        {
+          "number": "16",
+          "name": "Exhaust Camshaft",
+          "url": "https://www.easyparts.fr/Exhaust-Camshaft-p33873044"
+        },
+        {
+          "number": "17",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33871145"
+        },
+        {
+          "number": "18",
+          "name": "Chain Tensioner",
+          "url": "https://www.easyparts.fr/Chain-Tensioner-p33871103"
+        },
+        {
+          "number": "19",
+          "name": "Lower Chain Sliding Shoe",
+          "url": "https://www.easyparts.fr/Lower-Chain-Sliding-Shoe-p33873046"
+        },
+        {
+          "number": "20",
+          "name": "Chain Distribution",
+          "url": "https://www.easyparts.fr/Chain-Distribution-p33873047"
+        },
+        {
+          "number": "21",
+          "name": "Chain Sliding Shoe",
+          "url": "https://www.easyparts.fr/Chain-Sliding-Shoe-p33873048"
+        },
+        {
+          "number": "22",
+          "name": "Upper Chain Sliding Shoe",
+          "url": "https://www.easyparts.fr/Upper-Chain-Sliding-Shoe-p33871107"
+        },
+        {
+          "number": "23",
+          "name": "Gasket",
+          "url": "https://www.easyparts.fr/Gasket-p33871108"
+        },
+        {
+          "number": "24",
+          "name": "Bougie NGK CR8EB avec resistance",
+          "url": "https://www.easyparts.fr/Bougie-NGK-CR8EB-avec-resistance-p16503345"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "diagramId": "248081",
+      "title": "Culasse",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Culasse-m34402-d248081",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248081.png",
+      "imagePath": "/diagrams/03-248081-culasse.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Bush (M20)",
+          "url": "https://www.easyparts.fr/Bush-(M20)-p33870860"
+        },
+        {
+          "number": "2",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33958106"
+        },
+        {
+          "number": "3",
+          "name": "Bush (6x14)",
+          "url": "https://www.easyparts.fr/Bush-(6x14)-p33868270"
+        },
+        {
+          "number": "4",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33873541"
+        },
+        {
+          "number": "5",
+          "name": "Rubber Pad Valve",
+          "url": "https://www.easyparts.fr/Rubber-Pad-Valve-p33868272"
+        },
+        {
+          "number": "6",
+          "name": "Cylinder Head",
+          "url": "https://www.easyparts.fr/Cylinder-Head-p33915474"
+        },
+        {
+          "number": "7",
+          "name": "Stud Bolt",
+          "url": "https://www.easyparts.fr/Stud-Bolt-p33870861"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33883157"
+        },
+        {
+          "number": "9",
+          "name": "Thermostat Belleville",
+          "url": "https://www.easyparts.fr/Thermostat-Belleville-p33883500"
+        },
+        {
+          "number": "10",
+          "name": "Thermostat",
+          "url": "https://www.easyparts.fr/Thermostat-p33868276"
+        },
+        {
+          "number": "11",
+          "name": "Dowel",
+          "url": "https://www.easyparts.fr/Dowel-p33868277"
+        },
+        {
+          "number": "12",
+          "name": "Head Gasket",
+          "url": "https://www.easyparts.fr/Head-Gasket-p33868278"
+        },
+        {
+          "number": "13",
+          "name": "Water Temperature Sensor",
+          "url": "https://www.easyparts.fr/Water-Temperature-Sensor-p33868279"
+        },
+        {
+          "number": "14",
+          "name": "Insert",
+          "url": "https://www.easyparts.fr/Insert-p33868280"
+        },
+        {
+          "number": "15",
+          "name": "Stop Washer",
+          "url": "https://www.easyparts.fr/Stop-Washer-p33868281"
+        },
+        {
+          "number": "16",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33870864"
+        },
+        {
+          "number": "17",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33868283"
+        },
+        {
+          "number": "18",
+          "name": "Intake Duct",
+          "url": "https://www.easyparts.fr/Intake-Duct-p33873543"
+        },
+        {
+          "number": "19",
+          "name": "Valve Spring",
+          "url": "https://www.easyparts.fr/Valve-Spring-p33873544"
+        },
+        {
+          "number": "20",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33868286"
+        },
+        {
+          "number": "21",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33878436"
+        },
+        {
+          "number": "22",
+          "name": "Screw (M6x50)",
+          "url": "https://www.easyparts.fr/Screw-(M6x50)-p33868287"
+        },
+        {
+          "number": "23",
+          "name": "Cap",
+          "url": "https://www.easyparts.fr/Cap-p33870867"
+        },
+        {
+          "number": "24",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33868289"
+        },
+        {
+          "number": "25",
+          "name": "Valve Lifter Bucket",
+          "url": "https://www.easyparts.fr/Valve-Lifter-Bucket-p33870868"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (1.625 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(1.625-Mm)-p33870884"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (1.675 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(1.675-Mm)-p33870885"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (1.725 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(1.725-Mm)-p33870886"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (1.775 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(1.775-Mm)-p33870887"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (1.825 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(1.825-Mm)-p33870888"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (1.875 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(1.875-Mm)-p33870889"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (1.925 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(1.925-Mm)-p33870876"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (1.95 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(1.95-Mm)-p33870877"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (2.050 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(2.050-Mm)-p33870879"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (2.075 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(2.075-Mm)-p33870892"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (2.175 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(2.175-Mm)-p33870894"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (2.225 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(2.225-Mm)-p33870895"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad (2.275 Mm)",
+          "url": "https://www.easyparts.fr/Valve-Pad-(2.275-Mm)-p33870896"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 1,600",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-1%2C600-p33870869"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 1,650",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-1%2C650-p33870870"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 1,700",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-1%2C700-p33870871"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 1,750",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-1%2C750-p33870872"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 1,800",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-1%2C800-p33870873"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 1,850",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-1%2C850-p33870874"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 1,900",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-1%2C900-p33870875"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 1,975",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-1%2C975-p33914833"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 2,000",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-2%2C000-p33870878"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 2,025",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-2%2C025-p33914834"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 2,100",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-2%2C100-p33870880"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 2,125",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-2%2C125-p33914835"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 2,150",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-2%2C150-p33870881"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 2,200",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-2%2C200-p33870882"
+        },
+        {
+          "number": "26",
+          "name": "Valve Pad Mm. 2,250",
+          "url": "https://www.easyparts.fr/Valve-Pad-Mm.-2%2C250-p33870883"
+        },
+        {
+          "number": "27",
+          "name": "Rubber Pad Valve",
+          "url": "https://www.easyparts.fr/Rubber-Pad-Valve-p33873565"
+        },
+        {
+          "number": "28",
+          "name": "Upper Retainer",
+          "url": "https://www.easyparts.fr/Upper-Retainer-p33883163"
+        },
+        {
+          "number": "29",
+          "name": "Valve External Spring",
+          "url": "https://www.easyparts.fr/Valve-External-Spring-p33883164"
+        },
+        {
+          "number": "30",
+          "name": "Lower Retainer",
+          "url": "https://www.easyparts.fr/Lower-Retainer-p33914836"
+        },
+        {
+          "number": "31",
+          "name": "Exhaust Valve",
+          "url": "https://www.easyparts.fr/Exhaust-Valve-p33868311"
+        },
+        {
+          "number": "32",
+          "name": "Intake Valve",
+          "url": "https://www.easyparts.fr/Intake-Valve-p33873564"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "diagramId": "248082",
+      "title": "Crank Gear Assembly",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Crank-Gear-Assembly-m34402-d248082",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248082.png",
+      "imagePath": "/diagrams/04-248082-crank-gear-assembly.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Nut (M12x1.25)",
+          "url": "https://www.easyparts.fr/Nut-(M12x1.25)-p33876595"
+        },
+        {
+          "number": "2",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33876697"
+        },
+        {
+          "number": "3",
+          "name": "Crankshaft",
+          "url": "https://www.easyparts.fr/Crankshaft-p33872907"
+        },
+        {
+          "number": "4",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33872908"
+        },
+        {
+          "number": "5",
+          "name": "Gear",
+          "url": "https://www.easyparts.fr/Gear-p33872909"
+        },
+        {
+          "number": "6",
+          "name": "Crankshaft Gear",
+          "url": "https://www.easyparts.fr/Crankshaft-Gear-p33872910"
+        },
+        {
+          "number": "7",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33871406"
+        },
+        {
+          "number": "8",
+          "name": "Half-Bearing Blue",
+          "url": "https://www.easyparts.fr/Half-Bearing-Blue-p33872911"
+        },
+        {
+          "number": "8",
+          "name": "Half-Bearing Green",
+          "url": "https://www.easyparts.fr/Half-Bearing-Green-p33872912"
+        },
+        {
+          "number": "9",
+          "name": "Nut",
+          "url": "https://www.easyparts.fr/Nut-p33872914"
+        },
+        {
+          "number": "10",
+          "name": "Nut",
+          "url": "https://www.easyparts.fr/Nut-p33877932"
+        },
+        {
+          "number": "11",
+          "name": "Balance Shaft Gear",
+          "url": "https://www.easyparts.fr/Balance-Shaft-Gear-p33872915"
+        },
+        {
+          "number": "12",
+          "name": "Balance Shaft Gear",
+          "url": "https://www.easyparts.fr/Balance-Shaft-Gear-p33872916"
+        },
+        {
+          "number": "13",
+          "name": "Bearing Lock",
+          "url": "https://www.easyparts.fr/Bearing-Lock-p33868070"
+        },
+        {
+          "number": "14",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33868069"
+        },
+        {
+          "number": "15",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33871408"
+        },
+        {
+          "number": "16",
+          "name": "Balance Shaft",
+          "url": "https://www.easyparts.fr/Balance-Shaft-p33872917"
+        },
+        {
+          "number": "17",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33871409"
+        },
+        {
+          "number": "18",
+          "name": "Circlip Piston Pin",
+          "url": "https://www.easyparts.fr/Circlip-Piston-Pin-p33868230"
+        },
+        {
+          "number": "19",
+          "name": "Piston",
+          "url": "https://www.easyparts.fr/Piston-p33872918"
+        },
+        {
+          "number": "20",
+          "name": "Piston Rings Set",
+          "url": "https://www.easyparts.fr/Piston-Rings-Set-p33872919"
+        },
+        {
+          "number": "21",
+          "name": "Piston Pin",
+          "url": "https://www.easyparts.fr/Piston-Pin-p33872920"
+        },
+        {
+          "number": "22",
+          "name": "Screw (M8)",
+          "url": "https://www.easyparts.fr/Screw-(M8)-p33872921"
+        },
+        {
+          "number": "23",
+          "name": "Connecting Rod",
+          "url": "https://www.easyparts.fr/Connecting-Rod-p33877933"
+        },
+        {
+          "number": "24",
+          "name": "Bush Of Guide",
+          "url": "https://www.easyparts.fr/Bush-Of-Guide-p33872923"
+        },
+        {
+          "number": "25",
+          "name": "Woodruff Key",
+          "url": "https://www.easyparts.fr/Woodruff-Key-p33868240"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "diagramId": "248083",
+      "title": "Allumage - Entraîneur de démarreur - Stator",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Allumage-Entra%C3%AEneur-de-d%C3%A9marreur-Stator-m34402-d248083",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248083.png",
+      "imagePath": "/diagrams/05-248083-allumage-entraineur-de-demarreur-stator.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Démarreur électrique BENELLI TRK 502 4T E4 2016-2019",
+          "url": "https://www.easyparts.fr/D%C3%A9marreur-%C3%A9lectrique-BENELLI-TRK-502-4T-E4-2016-2019-p33871127"
+        },
+        {
+          "number": "2",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33871128"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M6x40)",
+          "url": "https://www.easyparts.fr/Screw-(M6x40)-p33871129"
+        },
+        {
+          "number": "4",
+          "name": "Spindle Kick Starter",
+          "url": "https://www.easyparts.fr/Spindle-Kick-Starter-p33871137"
+        },
+        {
+          "number": "5",
+          "name": "Double Gear",
+          "url": "https://www.easyparts.fr/Double-Gear-p33871131"
+        },
+        {
+          "number": "6",
+          "name": "Gear Starter Idle",
+          "url": "https://www.easyparts.fr/Gear-Starter-Idle-p33871132"
+        },
+        {
+          "number": "7",
+          "name": "Flywheel Rotor",
+          "url": "https://www.easyparts.fr/Flywheel-Rotor-p33871133"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M8x16)",
+          "url": "https://www.easyparts.fr/Screw-(M8x16)-p33868314"
+        },
+        {
+          "number": "9",
+          "name": "Magneto Flywheel",
+          "url": "https://www.easyparts.fr/Magneto-Flywheel-p33871134"
+        },
+        {
+          "number": "10",
+          "name": "Free Wheel Complete",
+          "url": "https://www.easyparts.fr/Free-Wheel-Complete-p33871135"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "diagramId": "248084",
+      "title": "Half Crankcases",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Half-Crankcases-m34402-d248084",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248084.png",
+      "imagePath": "/diagrams/06-248084-half-crankcases.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Crankcase Set",
+          "url": "https://www.easyparts.fr/Crankcase-Set-p33883451"
+        },
+        {
+          "number": "2",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33869121"
+        },
+        {
+          "number": "3",
+          "name": "Neutral Sensor",
+          "url": "https://www.easyparts.fr/Neutral-Sensor-p33869122"
+        },
+        {
+          "number": "4",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33873019"
+        },
+        {
+          "number": "5",
+          "name": "Cap",
+          "url": "https://www.easyparts.fr/Cap-p33877377"
+        },
+        {
+          "number": "6",
+          "name": "Oil Seal Selector Shaft",
+          "url": "https://www.easyparts.fr/Oil-Seal-Selector-Shaft-p33868347"
+        },
+        {
+          "number": "7",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33869124"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33873022"
+        },
+        {
+          "number": "9",
+          "name": "Screw (M6x14)",
+          "url": "https://www.easyparts.fr/Screw-(M6x14)-p33877773"
+        },
+        {
+          "number": "10",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33869126"
+        },
+        {
+          "number": "11",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33869127"
+        },
+        {
+          "number": "12",
+          "name": "Special Screw",
+          "url": "https://www.easyparts.fr/Special-Screw-p33877331"
+        },
+        {
+          "number": "13",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33879231"
+        },
+        {
+          "number": "14",
+          "name": "Insert",
+          "url": "https://www.easyparts.fr/Insert-p33869130"
+        },
+        {
+          "number": "15",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33873024"
+        },
+        {
+          "number": "16",
+          "name": "Special Screw",
+          "url": "https://www.easyparts.fr/Special-Screw-p33873025"
+        },
+        {
+          "number": "17",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33907775"
+        },
+        {
+          "number": "18",
+          "name": "Centring Bush (2 Pieces)",
+          "url": "https://www.easyparts.fr/Centring-Bush-(2-Pieces)-p33869134"
+        },
+        {
+          "number": "19",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33873026"
+        },
+        {
+          "number": "20",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33873027"
+        },
+        {
+          "number": "21",
+          "name": "Water Union",
+          "url": "https://www.easyparts.fr/Water-Union-p33883452"
+        },
+        {
+          "number": "22",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33883157"
+        },
+        {
+          "number": "23",
+          "name": "Filtre à huile BENELLI BN 302-600 4T E3-E4 2014-2019",
+          "url": "https://www.easyparts.fr/Filtre-%C3%A0-huile-BENELLI-BN-302-600-4T-E3-E4-2014-2019-p33868914"
+        },
+        {
+          "number": "24",
+          "name": "Union",
+          "url": "https://www.easyparts.fr/Union-p33869138"
+        },
+        {
+          "number": "25",
+          "name": "Oil Over Presure Valve",
+          "url": "https://www.easyparts.fr/Oil-Over-Presure-Valve-p33869139"
+        },
+        {
+          "number": "26",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33869140"
+        },
+        {
+          "number": "27",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33873029"
+        },
+        {
+          "number": "28",
+          "name": "Water Oil Exchanger",
+          "url": "https://www.easyparts.fr/Water-Oil-Exchanger-p33873030"
+        },
+        {
+          "number": "29",
+          "name": "Screw (M6x16)",
+          "url": "https://www.easyparts.fr/Screw-(M6x16)-p33873054"
+        },
+        {
+          "number": "30",
+          "name": "Flange",
+          "url": "https://www.easyparts.fr/Flange-p33869147"
+        },
+        {
+          "number": "31",
+          "name": "Gasket",
+          "url": "https://www.easyparts.fr/Gasket-p33869148"
+        },
+        {
+          "number": "32",
+          "name": "Chain Sliding Shoe",
+          "url": "https://www.easyparts.fr/Chain-Sliding-Shoe-p33869149"
+        },
+        {
+          "number": "33",
+          "name": "Special Screw",
+          "url": "https://www.easyparts.fr/Special-Screw-p33877332"
+        },
+        {
+          "number": "34",
+          "name": "Screw (M10x100)",
+          "url": "https://www.easyparts.fr/Screw-(M10x100)-p33876695"
+        },
+        {
+          "number": "35",
+          "name": "Union",
+          "url": "https://www.easyparts.fr/Union-p33873031"
+        },
+        {
+          "number": "36",
+          "name": "Screw (M8x115)",
+          "url": "https://www.easyparts.fr/Screw-(M8x115)-p33877333"
+        },
+        {
+          "number": "37",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33873032"
+        },
+        {
+          "number": "38",
+          "name": "Screw (M8x75)",
+          "url": "https://www.easyparts.fr/Screw-(M8x75)-p33877334"
+        },
+        {
+          "number": "39",
+          "name": "Screw (M8x45)",
+          "url": "https://www.easyparts.fr/Screw-(M8x45)-p33877335"
+        },
+        {
+          "number": "40",
+          "name": "Screw (M6x40)",
+          "url": "https://www.easyparts.fr/Screw-(M6x40)-p33871129"
+        },
+        {
+          "number": "41",
+          "name": "Screw (M8x85)",
+          "url": "https://www.easyparts.fr/Screw-(M8x85)-p33873033"
+        },
+        {
+          "number": "42",
+          "name": "Screw (M10x60)",
+          "url": "https://www.easyparts.fr/Screw-(M10x60)-p33873034"
+        },
+        {
+          "number": "43",
+          "name": "Dowel",
+          "url": "https://www.easyparts.fr/Dowel-p33877336"
+        },
+        {
+          "number": "44",
+          "name": "Insert",
+          "url": "https://www.easyparts.fr/Insert-p33873035"
+        },
+        {
+          "number": "45",
+          "name": "Centring Bush",
+          "url": "https://www.easyparts.fr/Centring-Bush-p33873036"
+        },
+        {
+          "number": "46",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33873037"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "diagramId": "248085",
+      "title": "L.h. Engine Cover",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-L.h.-Engine-Cover-m34402-d248085",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248085.png",
+      "imagePath": "/diagrams/07-248085-l-h-engine-cover.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33868259"
+        },
+        {
+          "number": "2",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33869158"
+        },
+        {
+          "number": "3",
+          "name": "Threaded Cap",
+          "url": "https://www.easyparts.fr/Threaded-Cap-p33869159"
+        },
+        {
+          "number": "4",
+          "name": "Magnetic Cap",
+          "url": "https://www.easyparts.fr/Magnetic-Cap-p33883483"
+        },
+        {
+          "number": "5",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33869161"
+        },
+        {
+          "number": "6",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33870864"
+        },
+        {
+          "number": "7",
+          "name": "Phase Sensor",
+          "url": "https://www.easyparts.fr/Phase-Sensor-p33869162"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33871145"
+        },
+        {
+          "number": "9",
+          "name": "Generator Cover",
+          "url": "https://www.easyparts.fr/Generator-Cover-p33869164"
+        },
+        {
+          "number": "10",
+          "name": "Sprocket Cover",
+          "url": "https://www.easyparts.fr/Sprocket-Cover-p33883484"
+        },
+        {
+          "number": "11",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33873539"
+        },
+        {
+          "number": "12",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33870917"
+        },
+        {
+          "number": "13",
+          "name": "Flywheelcover Gasket",
+          "url": "https://www.easyparts.fr/Flywheelcover-Gasket-p33869168"
+        },
+        {
+          "number": "14",
+          "name": "Screw (M6x32)",
+          "url": "https://www.easyparts.fr/Screw-(M6x32)-p33870918"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M6x30)",
+          "url": "https://www.easyparts.fr/Screw-(M6x30)-p33869192"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "diagramId": "248086",
+      "title": "R.h. Engine Covers",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-R.h.-Engine-Covers-m34402-d248086",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248086.png",
+      "imagePath": "/diagrams/08-248086-r-h-engine-covers.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33871145"
+        },
+        {
+          "number": "2",
+          "name": "Oil Level Sight Glass",
+          "url": "https://www.easyparts.fr/Oil-Level-Sight-Glass-p33868255"
+        },
+        {
+          "number": "3",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33872930"
+        },
+        {
+          "number": "4",
+          "name": "Clutch Cover",
+          "url": "https://www.easyparts.fr/Clutch-Cover-p33883482"
+        },
+        {
+          "number": "5",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33868170"
+        },
+        {
+          "number": "6",
+          "name": "Oil Seal",
+          "url": "https://www.easyparts.fr/Oil-Seal-p33868265"
+        },
+        {
+          "number": "7",
+          "name": "Bearing Needle",
+          "url": "https://www.easyparts.fr/Bearing-Needle-p33868264"
+        },
+        {
+          "number": "8",
+          "name": "Clutch Cover Gasket",
+          "url": "https://www.easyparts.fr/Clutch-Cover-Gasket-p33872932"
+        },
+        {
+          "number": "9",
+          "name": "Bush Of Guide",
+          "url": "https://www.easyparts.fr/Bush-Of-Guide-p33872933"
+        },
+        {
+          "number": "10",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33907242"
+        },
+        {
+          "number": "11",
+          "name": "Clutch Control Shaft",
+          "url": "https://www.easyparts.fr/Clutch-Control-Shaft-p33872935"
+        },
+        {
+          "number": "12",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33872936"
+        },
+        {
+          "number": "13",
+          "name": "O-Ring (18x3.5)",
+          "url": "https://www.easyparts.fr/O-Ring-(18x3.5)-p33868262"
+        },
+        {
+          "number": "14",
+          "name": "Oil Load Plug",
+          "url": "https://www.easyparts.fr/Oil-Load-Plug-p33872937"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M6x28)",
+          "url": "https://www.easyparts.fr/Screw-(M6x28)-p33872938"
+        },
+        {
+          "number": "16",
+          "name": "Sticker Benelli",
+          "url": "https://www.easyparts.fr/Sticker-Benelli-p33876725"
+        },
+        {
+          "number": "17",
+          "name": "Oil Sump",
+          "url": "https://www.easyparts.fr/Oil-Sump-p33876728"
+        },
+        {
+          "number": "18",
+          "name": "Screw (M6x30)",
+          "url": "https://www.easyparts.fr/Screw-(M6x30)-p33872940"
+        },
+        {
+          "number": "19",
+          "name": "Oil Sump Gasket",
+          "url": "https://www.easyparts.fr/Oil-Sump-Gasket-p33872941"
+        },
+        {
+          "number": "20",
+          "name": "Magnetic Cap",
+          "url": "https://www.easyparts.fr/Magnetic-Cap-p33869542"
+        },
+        {
+          "number": "21",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33882853"
+        },
+        {
+          "number": "22",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33882852"
+        },
+        {
+          "number": "23",
+          "name": "Joint torique vidange BENELLI motos 302-502-752-899-1130 4T",
+          "url": "https://www.easyparts.fr/Joint-torique-vidange-BENELLI-motos-302-502-752-899-1130-4T-p33868915"
+        },
+        {
+          "number": "24",
+          "name": "Magnetic Cap",
+          "url": "https://www.easyparts.fr/Magnetic-Cap-p33869542"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "diagramId": "248087",
+      "title": "Pompe à eau",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Pompe-%C3%A0-eau-m34402-d248087",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248087.png",
+      "imagePath": "/diagrams/09-248087-pompe-a-eau.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Water Pump Fan",
+          "url": "https://www.easyparts.fr/Water-Pump-Fan-p33872988"
+        },
+        {
+          "number": "2",
+          "name": "Mechanical Seal",
+          "url": "https://www.easyparts.fr/Mechanical-Seal-p33869180"
+        },
+        {
+          "number": "3",
+          "name": "Oil Seal",
+          "url": "https://www.easyparts.fr/Oil-Seal-p33869186"
+        },
+        {
+          "number": "4",
+          "name": "Water Pump Cover (Black)",
+          "url": "https://www.easyparts.fr/Water-Pump-Cover-(Black)-p33883976"
+        },
+        {
+          "number": "5",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33869181"
+        },
+        {
+          "number": "6",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33869189"
+        },
+        {
+          "number": "7",
+          "name": "Circlip",
+          "url": "https://www.easyparts.fr/Circlip-p33869185"
+        },
+        {
+          "number": "8",
+          "name": "Waterpump Shaft",
+          "url": "https://www.easyparts.fr/Waterpump-Shaft-p33870905"
+        },
+        {
+          "number": "9",
+          "name": "Screw (M6x40)",
+          "url": "https://www.easyparts.fr/Screw-(M6x40)-p33871129"
+        },
+        {
+          "number": "10",
+          "name": "Complete Water Pump",
+          "url": "https://www.easyparts.fr/Complete-Water-Pump-p33870907"
+        },
+        {
+          "number": "11",
+          "name": "Union L",
+          "url": "https://www.easyparts.fr/Union-L-p33870908"
+        },
+        {
+          "number": "12",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33883157"
+        },
+        {
+          "number": "13",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33872991"
+        },
+        {
+          "number": "14",
+          "name": "Water Pump Body",
+          "url": "https://www.easyparts.fr/Water-Pump-Body-p33870909"
+        },
+        {
+          "number": "15",
+          "name": "Seal Ring",
+          "url": "https://www.easyparts.fr/Seal-Ring-p33870910"
+        },
+        {
+          "number": "16",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33907264"
+        },
+        {
+          "number": "17",
+          "name": "Circlip",
+          "url": "https://www.easyparts.fr/Circlip-p33883159"
+        },
+        {
+          "number": "18",
+          "name": "Hose",
+          "url": "https://www.easyparts.fr/Hose-p33872993"
+        },
+        {
+          "number": "19",
+          "name": "Clamp",
+          "url": "https://www.easyparts.fr/Clamp-p33869188"
+        },
+        {
+          "number": "20",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33872994"
+        },
+        {
+          "number": "21",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33883160"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "diagramId": "248088",
+      "title": "Embrayage",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Embrayage-m34402-d248088",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248088.png",
+      "imagePath": "/diagrams/10-248088-embrayage.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Bush Of Guide",
+          "url": "https://www.easyparts.fr/Bush-Of-Guide-p33873055"
+        },
+        {
+          "number": "2",
+          "name": "Clutch Housing",
+          "url": "https://www.easyparts.fr/Clutch-Housing-p33873056"
+        },
+        {
+          "number": "3",
+          "name": "Bearing, Needle",
+          "url": "https://www.easyparts.fr/Bearing%2C-Needle-p33873057"
+        },
+        {
+          "number": "4",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33873058"
+        },
+        {
+          "number": "5",
+          "name": "Oil Pump Sprocket",
+          "url": "https://www.easyparts.fr/Oil-Pump-Sprocket-p33873059"
+        },
+        {
+          "number": "6",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33873060"
+        },
+        {
+          "number": "7",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33873061"
+        },
+        {
+          "number": "8",
+          "name": "Disc Pressure Plate",
+          "url": "https://www.easyparts.fr/Disc-Pressure-Plate-p33883197"
+        },
+        {
+          "number": "9",
+          "name": "Driven Clutch Plate",
+          "url": "https://www.easyparts.fr/Driven-Clutch-Plate-p33873063"
+        },
+        {
+          "number": "10",
+          "name": "Steel Clutch Plate",
+          "url": "https://www.easyparts.fr/Steel-Clutch-Plate-p33873064"
+        },
+        {
+          "number": "11",
+          "name": "Clutch Drum",
+          "url": "https://www.easyparts.fr/Clutch-Drum-p33873062"
+        },
+        {
+          "number": "12",
+          "name": "Clutch Spring",
+          "url": "https://www.easyparts.fr/Clutch-Spring-p33873066"
+        },
+        {
+          "number": "13",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33873067"
+        },
+        {
+          "number": "14",
+          "name": "Complete Clutch",
+          "url": "https://www.easyparts.fr/Complete-Clutch-p33877052"
+        },
+        {
+          "number": "15",
+          "name": "Spring Washer",
+          "url": "https://www.easyparts.fr/Spring-Washer-p33873069"
+        },
+        {
+          "number": "16",
+          "name": "Driven Clutch Plate Sp. 9",
+          "url": "https://www.easyparts.fr/Driven-Clutch-Plate-Sp.-9-p33873070"
+        },
+        {
+          "number": "17",
+          "name": "Gasket",
+          "url": "https://www.easyparts.fr/Gasket-p33873071"
+        },
+        {
+          "number": "18",
+          "name": "Flange",
+          "url": "https://www.easyparts.fr/Flange-p33873072"
+        },
+        {
+          "number": "19",
+          "name": "Nut Crown",
+          "url": "https://www.easyparts.fr/Nut-Crown-p33873073"
+        },
+        {
+          "number": "20",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33870926"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "diagramId": "248089",
+      "title": "Gear-box",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Gear-box-m34402-d248089",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248089.png",
+      "imagePath": "/diagrams/11-248089-gear-box.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Selector Shaft",
+          "url": "https://www.easyparts.fr/Selector-Shaft-p33870920"
+        },
+        {
+          "number": "2",
+          "name": "Gear Stop Spring",
+          "url": "https://www.easyparts.fr/Gear-Stop-Spring-p33870921"
+        },
+        {
+          "number": "3",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33872844"
+        },
+        {
+          "number": "4",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33872845"
+        },
+        {
+          "number": "5",
+          "name": "Snap Ring",
+          "url": "https://www.easyparts.fr/Snap-Ring-p33872846"
+        },
+        {
+          "number": "6",
+          "name": "Shim",
+          "url": "https://www.easyparts.fr/Shim-p33868043"
+        },
+        {
+          "number": "7",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33868044"
+        },
+        {
+          "number": "8",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33868045"
+        },
+        {
+          "number": "9",
+          "name": "Shift Cam",
+          "url": "https://www.easyparts.fr/Shift-Cam-p33868046"
+        },
+        {
+          "number": "10",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33868047"
+        },
+        {
+          "number": "11",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33868048"
+        },
+        {
+          "number": "12",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33868049"
+        },
+        {
+          "number": "13",
+          "name": "Screw (M6x14)",
+          "url": "https://www.easyparts.fr/Screw-(M6x14)-p33870922"
+        },
+        {
+          "number": "14",
+          "name": "Gearbox Drum",
+          "url": "https://www.easyparts.fr/Gearbox-Drum-p33868051"
+        },
+        {
+          "number": "15",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33868052"
+        },
+        {
+          "number": "16",
+          "name": "Screw (M6x15)",
+          "url": "https://www.easyparts.fr/Screw-(M6x15)-p33870923"
+        },
+        {
+          "number": "17",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33874699"
+        },
+        {
+          "number": "18",
+          "name": "Gear Stopper",
+          "url": "https://www.easyparts.fr/Gear-Stopper-p33872847"
+        },
+        {
+          "number": "19",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33868056"
+        },
+        {
+          "number": "20",
+          "name": "Spring Rocker",
+          "url": "https://www.easyparts.fr/Spring-Rocker-p33872848"
+        },
+        {
+          "number": "21",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33868058"
+        },
+        {
+          "number": "22",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33868059"
+        },
+        {
+          "number": "23",
+          "name": "5th, 6th Gear Selector Fork",
+          "url": "https://www.easyparts.fr/5th%2C-6th-Gear-Selector-Fork-p33868062"
+        },
+        {
+          "number": "24",
+          "name": "5th, 6th Gear Selector Fork",
+          "url": "https://www.easyparts.fr/5th%2C-6th-Gear-Selector-Fork-p33868061"
+        },
+        {
+          "number": "25",
+          "name": "1st, 4th-2nd, 3rd Gear Selector Fork",
+          "url": "https://www.easyparts.fr/1st%2C-4th-2nd%2C-3rd-Gear-Selector-Fork-p33868060"
+        },
+        {
+          "number": "26",
+          "name": "Nut",
+          "url": "https://www.easyparts.fr/Nut-p33868063"
+        },
+        {
+          "number": "27",
+          "name": "Rondelle",
+          "url": "https://www.easyparts.fr/Rondelle-p33868064"
+        },
+        {
+          "number": "28",
+          "name": "Pignon sortie boite",
+          "url": "https://www.easyparts.fr/Pignon-sortie-boite-p33868065"
+        },
+        {
+          "number": "29",
+          "name": "Oil Seal",
+          "url": "https://www.easyparts.fr/Oil-Seal-p33868066"
+        },
+        {
+          "number": "30",
+          "name": "Broached Bush",
+          "url": "https://www.easyparts.fr/Broached-Bush-p33868067"
+        },
+        {
+          "number": "31",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33872849"
+        },
+        {
+          "number": "32",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33868069"
+        },
+        {
+          "number": "33",
+          "name": "Bearing Lock",
+          "url": "https://www.easyparts.fr/Bearing-Lock-p33868070"
+        },
+        {
+          "number": "34",
+          "name": "Complete Main Shaft",
+          "url": "https://www.easyparts.fr/Complete-Main-Shaft-p33870925"
+        },
+        {
+          "number": "35",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33908871"
+        },
+        {
+          "number": "36",
+          "name": "Snap Ring",
+          "url": "https://www.easyparts.fr/Snap-Ring-p33868073"
+        },
+        {
+          "number": "37",
+          "name": "Shim",
+          "url": "https://www.easyparts.fr/Shim-p33868074"
+        },
+        {
+          "number": "38",
+          "name": "Snap Ring",
+          "url": "https://www.easyparts.fr/Snap-Ring-p33868075"
+        },
+        {
+          "number": "39",
+          "name": "Washer-Crown",
+          "url": "https://www.easyparts.fr/Washer-Crown-p33868076"
+        },
+        {
+          "number": "40",
+          "name": "Washer-Crown",
+          "url": "https://www.easyparts.fr/Washer-Crown-p33868077"
+        },
+        {
+          "number": "41",
+          "name": "Washer-Crown",
+          "url": "https://www.easyparts.fr/Washer-Crown-p33868078"
+        },
+        {
+          "number": "42",
+          "name": "Washer-Crown",
+          "url": "https://www.easyparts.fr/Washer-Crown-p33868079"
+        },
+        {
+          "number": "43",
+          "name": "Washer-Crown",
+          "url": "https://www.easyparts.fr/Washer-Crown-p33868080"
+        },
+        {
+          "number": "44",
+          "name": "Gasket",
+          "url": "https://www.easyparts.fr/Gasket-p33868081"
+        },
+        {
+          "number": "45",
+          "name": "Complete Main Shaft",
+          "url": "https://www.easyparts.fr/Complete-Main-Shaft-p33870927"
+        },
+        {
+          "number": "46",
+          "name": "Shim",
+          "url": "https://www.easyparts.fr/Shim-p33868083"
+        },
+        {
+          "number": "47",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33868085"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "diagramId": "248090",
+      "title": "Corps de papillon",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Corps-de-papillon-m34402-d248090",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248090.png",
+      "imagePath": "/diagrams/12-248090-corps-de-papillon.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Nut (M7)",
+          "url": "https://www.easyparts.fr/Nut-(M7)-p33873074"
+        },
+        {
+          "number": "2",
+          "name": "Shim",
+          "url": "https://www.easyparts.fr/Shim-p33873075"
+        },
+        {
+          "number": "3",
+          "name": "Flange",
+          "url": "https://www.easyparts.fr/Flange-p33873076"
+        },
+        {
+          "number": "4",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33873077"
+        },
+        {
+          "number": "5",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33873078"
+        },
+        {
+          "number": "6",
+          "name": "Oil Seal",
+          "url": "https://www.easyparts.fr/Oil-Seal-p33873079"
+        },
+        {
+          "number": "7",
+          "name": "Shaft",
+          "url": "https://www.easyparts.fr/Shaft-p33873080"
+        },
+        {
+          "number": "8",
+          "name": "Flange Throttle",
+          "url": "https://www.easyparts.fr/Flange-Throttle-p33873081"
+        },
+        {
+          "number": "9",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33873082"
+        },
+        {
+          "number": "10",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33873078"
+        },
+        {
+          "number": "11",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33873084"
+        },
+        {
+          "number": "12",
+          "name": "Screw (M5x10)",
+          "url": "https://www.easyparts.fr/Screw-(M5x10)-p33873085"
+        },
+        {
+          "number": "13",
+          "name": "Bracket",
+          "url": "https://www.easyparts.fr/Bracket-p33877337"
+        },
+        {
+          "number": "14",
+          "name": "Steering Ring Nut",
+          "url": "https://www.easyparts.fr/Steering-Ring-Nut-p33868100"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M5x25)",
+          "url": "https://www.easyparts.fr/Screw-(M5x25)-p33868094"
+        },
+        {
+          "number": "16",
+          "name": "Insert",
+          "url": "https://www.easyparts.fr/Insert-p33873087"
+        },
+        {
+          "number": "17",
+          "name": "Cap",
+          "url": "https://www.easyparts.fr/Cap-p33873088"
+        },
+        {
+          "number": "18",
+          "name": "Injector",
+          "url": "https://www.easyparts.fr/Injector-p33873089"
+        },
+        {
+          "number": "19",
+          "name": "Bracket",
+          "url": "https://www.easyparts.fr/Bracket-p33873090"
+        },
+        {
+          "number": "20",
+          "name": "Map Sensor",
+          "url": "https://www.easyparts.fr/Map-Sensor-p33873091"
+        },
+        {
+          "number": "21",
+          "name": "Screw (M4x10)",
+          "url": "https://www.easyparts.fr/Screw-(M4x10)-p33873092"
+        },
+        {
+          "number": "22",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33873093"
+        },
+        {
+          "number": "23",
+          "name": "Hose Guide Spring",
+          "url": "https://www.easyparts.fr/Hose-Guide-Spring-p33873094"
+        },
+        {
+          "number": "24",
+          "name": "Insert",
+          "url": "https://www.easyparts.fr/Insert-p33873095"
+        },
+        {
+          "number": "25",
+          "name": "Seal Ring",
+          "url": "https://www.easyparts.fr/Seal-Ring-p33873096"
+        },
+        {
+          "number": "26",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33873097"
+        },
+        {
+          "number": "27",
+          "name": "Screw (M3x8)",
+          "url": "https://www.easyparts.fr/Screw-(M3x8)-p33873098"
+        },
+        {
+          "number": "28",
+          "name": "Bearing Needle",
+          "url": "https://www.easyparts.fr/Bearing-Needle-p33873099"
+        },
+        {
+          "number": "29",
+          "name": "Circlip",
+          "url": "https://www.easyparts.fr/Circlip-p33873100"
+        },
+        {
+          "number": "30",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33868092"
+        },
+        {
+          "number": "31",
+          "name": "Screw (M4x12)",
+          "url": "https://www.easyparts.fr/Screw-(M4x12)-p33883199"
+        },
+        {
+          "number": "32",
+          "name": "Potentiometer",
+          "url": "https://www.easyparts.fr/Potentiometer-p33868091"
+        },
+        {
+          "number": "33",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33877338"
+        },
+        {
+          "number": "34",
+          "name": "Screw (M4x10)",
+          "url": "https://www.easyparts.fr/Screw-(M4x10)-p33877339"
+        },
+        {
+          "number": "35",
+          "name": "Screw (M5x14)",
+          "url": "https://www.easyparts.fr/Screw-(M5x14)-p33873103"
+        },
+        {
+          "number": "36",
+          "name": "Throttle Body",
+          "url": "https://www.easyparts.fr/Throttle-Body-p33873104"
+        },
+        {
+          "number": "37",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33873105"
+        },
+        {
+          "number": "38",
+          "name": "Clamp",
+          "url": "https://www.easyparts.fr/Clamp-p33873106"
+        },
+        {
+          "number": "39",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33873107"
+        },
+        {
+          "number": "40",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33873108"
+        },
+        {
+          "number": "41",
+          "name": "Special Plate",
+          "url": "https://www.easyparts.fr/Special-Plate-p33868095"
+        },
+        {
+          "number": "42",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33868719"
+        },
+        {
+          "number": "43",
+          "name": "Stepper Motor",
+          "url": "https://www.easyparts.fr/Stepper-Motor-p33873109"
+        },
+        {
+          "number": "44",
+          "name": "Special Washer",
+          "url": "https://www.easyparts.fr/Special-Washer-p33873110"
+        },
+        {
+          "number": "45",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33873111"
+        },
+        {
+          "number": "46",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33873112"
+        },
+        {
+          "number": "47",
+          "name": "Timing System",
+          "url": "https://www.easyparts.fr/Timing-System-p33873113"
+        },
+        {
+          "number": "48",
+          "name": "Vibration Damper Pad",
+          "url": "https://www.easyparts.fr/Vibration-Damper-Pad-p33873114"
+        },
+        {
+          "number": "49",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33873115"
+        },
+        {
+          "number": "50",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33873116"
+        },
+        {
+          "number": "51",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33877341"
+        },
+        {
+          "number": "52",
+          "name": "Throttle Body Complete",
+          "url": "https://www.easyparts.fr/Throttle-Body-Complete-p33907269"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "diagramId": "248091",
+      "title": "Lubrification",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Lubrification-m34402-d248091",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248091.png",
+      "imagePath": "/diagrams/13-248091-lubrification.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Oil Pump Chain",
+          "url": "https://www.easyparts.fr/Oil-Pump-Chain-p33872890"
+        },
+        {
+          "number": "2",
+          "name": "Complete Oil Pump",
+          "url": "https://www.easyparts.fr/Complete-Oil-Pump-p33872172"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M5x10)",
+          "url": "https://www.easyparts.fr/Screw-(M5x10)-p33872891"
+        },
+        {
+          "number": "4",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33872892"
+        },
+        {
+          "number": "5",
+          "name": "Oil Pump Sprocket",
+          "url": "https://www.easyparts.fr/Oil-Pump-Sprocket-p33872893"
+        },
+        {
+          "number": "6",
+          "name": "Oil Pump Cover",
+          "url": "https://www.easyparts.fr/Oil-Pump-Cover-p33872894"
+        },
+        {
+          "number": "7",
+          "name": "Oil Pump Shaft",
+          "url": "https://www.easyparts.fr/Oil-Pump-Shaft-p33872895"
+        },
+        {
+          "number": "8",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33872896"
+        },
+        {
+          "number": "9",
+          "name": "Screw (M6x30)",
+          "url": "https://www.easyparts.fr/Screw-(M6x30)-p33868250"
+        },
+        {
+          "number": "10",
+          "name": "Outer Rotor",
+          "url": "https://www.easyparts.fr/Outer-Rotor-p33872897"
+        },
+        {
+          "number": "11",
+          "name": "Inner Rotor",
+          "url": "https://www.easyparts.fr/Inner-Rotor-p33872898"
+        },
+        {
+          "number": "12",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33872899"
+        },
+        {
+          "number": "13",
+          "name": "Oil Pump Body",
+          "url": "https://www.easyparts.fr/Oil-Pump-Body-p33872900"
+        },
+        {
+          "number": "14",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33868170"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M6x32)",
+          "url": "https://www.easyparts.fr/Screw-(M6x32)-p33877835"
+        },
+        {
+          "number": "16",
+          "name": "Quick-Coupling Union",
+          "url": "https://www.easyparts.fr/Quick-Coupling-Union-p33907432"
+        },
+        {
+          "number": "17",
+          "name": "Intake Filter",
+          "url": "https://www.easyparts.fr/Intake-Filter-p33872902"
+        },
+        {
+          "number": "18",
+          "name": "Threaded Cap",
+          "url": "https://www.easyparts.fr/Threaded-Cap-p33889194"
+        },
+        {
+          "number": "19",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33872903"
+        },
+        {
+          "number": "20",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33872904"
+        },
+        {
+          "number": "21",
+          "name": "Screw (M6x40)",
+          "url": "https://www.easyparts.fr/Screw-(M6x40)-p33877193"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "diagramId": "248092",
+      "title": "Fourche",
+      "system": "wheels",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Fourche-m34402-d248092",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248092.png",
+      "imagePath": "/diagrams/14-248092-fourche.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Lh.Fork Leg Assy (Rad.Black)",
+          "url": "https://www.easyparts.fr/Lh.Fork-Leg-Assy-(Rad.Black)-p33882790"
+        },
+        {
+          "number": "2",
+          "name": "Rh.Fork Leg Assy (Rad.Black)",
+          "url": "https://www.easyparts.fr/Rh.Fork-Leg-Assy-(Rad.Black)-p33882791"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M8x25)",
+          "url": "https://www.easyparts.fr/Screw-(M8x25)-p33868324"
+        },
+        {
+          "number": "4",
+          "name": "Special Screw",
+          "url": "https://www.easyparts.fr/Special-Screw-p33958125"
+        },
+        {
+          "number": "6",
+          "name": "Lower Bracket",
+          "url": "https://www.easyparts.fr/Lower-Bracket-p33876939"
+        },
+        {
+          "number": "7",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33868327"
+        },
+        {
+          "number": "8",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33876049"
+        },
+        {
+          "number": "9",
+          "name": "Handlebar Fixing Pin",
+          "url": "https://www.easyparts.fr/Handlebar-Fixing-Pin-p33955026"
+        },
+        {
+          "number": "10",
+          "name": "Nut (M10)",
+          "url": "https://www.easyparts.fr/Nut-(M10)-p33868332"
+        },
+        {
+          "number": "11",
+          "name": "Upper Steering Head Base",
+          "url": "https://www.easyparts.fr/Upper-Steering-Head-Base-p33882793"
+        },
+        {
+          "number": "12",
+          "name": "Steering Ring Nut Pin",
+          "url": "https://www.easyparts.fr/Steering-Ring-Nut-Pin-p33868334"
+        },
+        {
+          "number": "13",
+          "name": "Steering Ring Nut",
+          "url": "https://www.easyparts.fr/Steering-Ring-Nut-p33868335"
+        },
+        {
+          "number": "14",
+          "name": "Ring Protection Dust",
+          "url": "https://www.easyparts.fr/Ring-Protection-Dust-p33868336"
+        },
+        {
+          "number": "15",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33868337"
+        },
+        {
+          "number": "16",
+          "name": "Lower Steering Plate",
+          "url": "https://www.easyparts.fr/Lower-Steering-Plate-p33958126"
+        },
+        {
+          "number": "17",
+          "name": "Circlip",
+          "url": "https://www.easyparts.fr/Circlip-p33872149"
+        },
+        {
+          "number": "18",
+          "name": "Screw (Tcei M8x25)",
+          "url": "https://www.easyparts.fr/Screw-(Tcei-M8x25)-p33872460"
+        },
+        {
+          "number": "19",
+          "name": "Rear Whell Sensor Abs",
+          "url": "https://www.easyparts.fr/Rear-Whell-Sensor-Abs-p33872746"
+        },
+        {
+          "number": "20",
+          "name": "Screw (M6x8)",
+          "url": "https://www.easyparts.fr/Screw-(M6x8)-p33868439"
+        },
+        {
+          "number": "21",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33868418"
+        },
+        {
+          "number": "22",
+          "name": "Screw M6 ? 12-8.8-Zg",
+          "url": "https://www.easyparts.fr/Screw-M6-12-8.8-Zg-p33868119"
+        },
+        {
+          "number": "24",
+          "name": "Screw M6x30",
+          "url": "https://www.easyparts.fr/Screw-M6x30-p33872645"
+        },
+        {
+          "number": "25",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33869716"
+        },
+        {
+          "number": "26",
+          "name": "Cover",
+          "url": "https://www.easyparts.fr/Cover-p33882795"
+        },
+        {
+          "number": "27",
+          "name": "Spring Guide",
+          "url": "https://www.easyparts.fr/Spring-Guide-p33883457"
+        },
+        {
+          "number": "28",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33872756"
+        },
+        {
+          "number": "29",
+          "name": "Seal,Dust",
+          "url": "https://www.easyparts.fr/Seal%2CDust-p33872742"
+        },
+        {
+          "number": "30",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33883543"
+        },
+        {
+          "number": "31",
+          "name": "Clip",
+          "url": "https://www.easyparts.fr/Clip-p33872757"
+        },
+        {
+          "number": "32",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33883459"
+        },
+        {
+          "number": "33",
+          "name": "Front Fork Cap",
+          "url": "https://www.easyparts.fr/Front-Fork-Cap-p33882796"
+        },
+        {
+          "number": "34",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33872762"
+        },
+        {
+          "number": "35",
+          "name": "Upper Bush",
+          "url": "https://www.easyparts.fr/Upper-Bush-p33872763"
+        },
+        {
+          "number": "36",
+          "name": "Lower Bush",
+          "url": "https://www.easyparts.fr/Lower-Bush-p33872764"
+        },
+        {
+          "number": "37",
+          "name": "Lower Valve",
+          "url": "https://www.easyparts.fr/Lower-Valve-p33872765"
+        },
+        {
+          "number": "38",
+          "name": "O-Ring",
+          "url": "https://www.easyparts.fr/O-Ring-p33872760"
+        },
+        {
+          "number": "39",
+          "name": "Oil Seal Ø50x63x11",
+          "url": "https://www.easyparts.fr/Oil-Seal-%C3%9850x63x11-p33872747"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "diagramId": "248093",
+      "title": "Roue avant - Jante",
+      "system": "wheels",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Roue-avant-Jante-m34402-d248093",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248093.png",
+      "imagePath": "/diagrams/15-248093-roue-avant-jante.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Screw (M8x20)",
+          "url": "https://www.easyparts.fr/Screw-(M8x20)-p33868105"
+        },
+        {
+          "number": "2",
+          "name": "Front Brake Disc",
+          "url": "https://www.easyparts.fr/Front-Brake-Disc-p33875401"
+        },
+        {
+          "number": "3",
+          "name": "L.H. Spacer",
+          "url": "https://www.easyparts.fr/L.H.-Spacer-p33872926"
+        },
+        {
+          "number": "4",
+          "name": "Flap",
+          "url": "https://www.easyparts.fr/Flap-p33873606"
+        },
+        {
+          "number": "5",
+          "name": "Front Wheel Rim (Black)",
+          "url": "https://www.easyparts.fr/Front-Wheel-Rim-(Black)-p33875403"
+        },
+        {
+          "number": "6",
+          "name": "Front Wheel Spindle",
+          "url": "https://www.easyparts.fr/Front-Wheel-Spindle-p33872927"
+        },
+        {
+          "number": "7",
+          "name": "Phase Sensor Abs - Rear Wheel",
+          "url": "https://www.easyparts.fr/Phase-Sensor-Abs-Rear-Wheel-p33875405"
+        },
+        {
+          "number": "8",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33907265"
+        },
+        {
+          "number": "10",
+          "name": "Air Tube",
+          "url": "https://www.easyparts.fr/Air-Tube-p33875406"
+        },
+        {
+          "number": "11",
+          "name": "Front Tyre (110/80-R19)",
+          "url": "https://www.easyparts.fr/Front-Tyre-(110-80-R19)-p33875404"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "diagramId": "248094",
+      "title": "Roue arrière - Jante - Mâchoire de frein arrière",
+      "system": "wheels",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Roue-arri%C3%A8re-Jante-M%C3%A2choire-de-frein-arri%C3%A8re-m34402-d248094",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248094.png",
+      "imagePath": "/diagrams/16-248094-roue-arriere-jante-machoire-de-frein-arriere.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Rear Wheel Pin",
+          "url": "https://www.easyparts.fr/Rear-Wheel-Pin-p33872968"
+        },
+        {
+          "number": "2",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33873457"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33877935"
+        },
+        {
+          "number": "4",
+          "name": "Rear Brake Disc",
+          "url": "https://www.easyparts.fr/Rear-Brake-Disc-p33873458"
+        },
+        {
+          "number": "5",
+          "name": "Nut",
+          "url": "https://www.easyparts.fr/Nut-p33872975"
+        },
+        {
+          "number": "6",
+          "name": "Rear Wheel Rim (Black)",
+          "url": "https://www.easyparts.fr/Rear-Wheel-Rim-(Black)-p33873459"
+        },
+        {
+          "number": "7",
+          "name": "Flap",
+          "url": "https://www.easyparts.fr/Flap-p33873460"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M10x1.25x30)",
+          "url": "https://www.easyparts.fr/Screw-(M10x1.25x30)-p33872694"
+        },
+        {
+          "number": "9",
+          "name": "Rear Sprocket Flange",
+          "url": "https://www.easyparts.fr/Rear-Sprocket-Flange-p33873461"
+        },
+        {
+          "number": "10",
+          "name": "Couronne arrière Z.44",
+          "url": "https://www.easyparts.fr/Couronne-arri%C3%A8re-Z.44-p33873456"
+        },
+        {
+          "number": "11",
+          "name": "Nut (M10)",
+          "url": "https://www.easyparts.fr/Nut-(M10)-p33868332"
+        },
+        {
+          "number": "12",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33873462"
+        },
+        {
+          "number": "13",
+          "name": "Chaîne de transmission 525SX-1X116",
+          "url": "https://www.easyparts.fr/Cha%C3%AEne-de-transmission-525SX-1X116-p33874276"
+        },
+        {
+          "number": "14",
+          "name": "Complete Rear Tire (150/70r17)",
+          "url": "https://www.easyparts.fr/Complete-Rear-Tire-(150-70r17)-p33876512"
+        },
+        {
+          "number": "15",
+          "name": "Caliper Holder Plate",
+          "url": "https://www.easyparts.fr/Caliper-Holder-Plate-p33882745"
+        },
+        {
+          "number": "16",
+          "name": "Screw (Tcei M8x25)",
+          "url": "https://www.easyparts.fr/Screw-(Tcei-M8x25)-p33872460"
+        },
+        {
+          "number": "17",
+          "name": "Air Tube",
+          "url": "https://www.easyparts.fr/Air-Tube-p33873463"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "diagramId": "248095",
+      "title": "Echappement",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Echappement-m34402-d248095",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248095.png",
+      "imagePath": "/diagrams/17-248095-echappement.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Exhaust Gasket",
+          "url": "https://www.easyparts.fr/Exhaust-Gasket-p33872418"
+        },
+        {
+          "number": "2",
+          "name": "Nut (M8)",
+          "url": "https://www.easyparts.fr/Nut-(M8)-p33872412"
+        },
+        {
+          "number": "3",
+          "name": "Pipe Exhaust",
+          "url": "https://www.easyparts.fr/Pipe-Exhaust-p33882705"
+        },
+        {
+          "number": "4",
+          "name": "Support Exhaust",
+          "url": "https://www.easyparts.fr/Support-Exhaust-p33882706"
+        },
+        {
+          "number": "5",
+          "name": "Silencer",
+          "url": "https://www.easyparts.fr/Silencer-p33882707"
+        },
+        {
+          "number": "6",
+          "name": "Lambda Sensor",
+          "url": "https://www.easyparts.fr/Lambda-Sensor-p33873117"
+        },
+        {
+          "number": "7",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33882708"
+        },
+        {
+          "number": "8",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33873122"
+        },
+        {
+          "number": "9",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33882709"
+        },
+        {
+          "number": "10",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33882710"
+        },
+        {
+          "number": "11",
+          "name": "Screw (Tcei M8x25)",
+          "url": "https://www.easyparts.fr/Screw-(Tcei-M8x25)-p33872460"
+        },
+        {
+          "number": "12",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33873498"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "diagramId": "248096",
+      "title": "Filtre à air",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Filtre-%C3%A0-air-m34402-d248096",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248096.png",
+      "imagePath": "/diagrams/18-248096-filtre-a-air.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33872773"
+        },
+        {
+          "number": "2",
+          "name": "Air Temperature Sensor",
+          "url": "https://www.easyparts.fr/Air-Temperature-Sensor-p33872772"
+        },
+        {
+          "number": "3",
+          "name": "Complete Air Filter Box",
+          "url": "https://www.easyparts.fr/Complete-Air-Filter-Box-p33882716"
+        },
+        {
+          "number": "4",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33882717"
+        },
+        {
+          "number": "5",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33882718"
+        },
+        {
+          "number": "6",
+          "name": "Valve",
+          "url": "https://www.easyparts.fr/Valve-p33877908"
+        },
+        {
+          "number": "7",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33882720"
+        },
+        {
+          "number": "8",
+          "name": "Filter Canister",
+          "url": "https://www.easyparts.fr/Filter-Canister-p33872776"
+        },
+        {
+          "number": "9",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33882721"
+        },
+        {
+          "number": "10",
+          "name": "Valve",
+          "url": "https://www.easyparts.fr/Valve-p33872781"
+        },
+        {
+          "number": "11",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33882722"
+        },
+        {
+          "number": "12",
+          "name": "Spring Hose Clamp",
+          "url": "https://www.easyparts.fr/Spring-Hose-Clamp-p33874260"
+        },
+        {
+          "number": "13",
+          "name": "Hose",
+          "url": "https://www.easyparts.fr/Hose-p33876748"
+        },
+        {
+          "number": "14",
+          "name": "Clip F18.5?10?1",
+          "url": "https://www.easyparts.fr/Clip-F18.5101-p33884823"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M6x8)",
+          "url": "https://www.easyparts.fr/Screw-(M6x8)-p33868439"
+        },
+        {
+          "number": "16",
+          "name": "Plate Clamp10",
+          "url": "https://www.easyparts.fr/Plate-Clamp10-p33884793"
+        },
+        {
+          "number": "17",
+          "name": "Elément filtre à air BENELLI TRK 502/ 502X 4T E4-E5 2017-2022",
+          "url": "https://www.easyparts.fr/El%C3%A9ment-filtre-%C3%A0-air-BENELLI-TRK-502-502X-4T-E4-E5-2017-2022-p33868919"
+        },
+        {
+          "number": "18",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33868494"
+        },
+        {
+          "number": "19",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33872446"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "diagramId": "248097",
+      "title": "Réservoir de carburant - Réservoir d'huile - Radiateur",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-R%C3%A9servoir-de-carburant-R%C3%A9servoir-dhuile-Radiateur-m34402-d248097",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248097.png",
+      "imagePath": "/diagrams/19-248097-reservoir-de-carburant-reservoir-d-huile-radiateur.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Screw (M6x14)",
+          "url": "https://www.easyparts.fr/Screw-(M6x14)-p33868840"
+        },
+        {
+          "number": "2",
+          "name": "Support Fuel Tank Cap",
+          "url": "https://www.easyparts.fr/Support-Fuel-Tank-Cap-p33877796"
+        },
+        {
+          "number": "3",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33868143"
+        },
+        {
+          "number": "4",
+          "name": "Sticker (Benelli Black)",
+          "url": "https://www.easyparts.fr/Sticker-(Benelli-Black)-p33874270"
+        },
+        {
+          "number": "4",
+          "name": "Sticker (Benelli White)",
+          "url": "https://www.easyparts.fr/Sticker-(Benelli-White)-p33868123"
+        },
+        {
+          "number": "5",
+          "name": "Fuel Tank",
+          "url": "https://www.easyparts.fr/Fuel-Tank-p33882824"
+        },
+        {
+          "number": "6",
+          "name": "Screw (M6x35)",
+          "url": "https://www.easyparts.fr/Screw-(M6x35)-p33868126"
+        },
+        {
+          "number": "7",
+          "name": "Fuel Tank Mounting Plate",
+          "url": "https://www.easyparts.fr/Fuel-Tank-Mounting-Plate-p33868127"
+        },
+        {
+          "number": "8",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33882825"
+        },
+        {
+          "number": "9",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33872522"
+        },
+        {
+          "number": "10",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33868130"
+        },
+        {
+          "number": "11",
+          "name": "Vibration Damper Pad",
+          "url": "https://www.easyparts.fr/Vibration-Damper-Pad-p33888722"
+        },
+        {
+          "number": "12",
+          "name": "Fuel Pump",
+          "url": "https://www.easyparts.fr/Fuel-Pump-p33882826"
+        },
+        {
+          "number": "13",
+          "name": "Screw (M5x20)",
+          "url": "https://www.easyparts.fr/Screw-(M5x20)-p33874253"
+        },
+        {
+          "number": "15",
+          "name": "Filtre à essence BENELLI motos 125-500-600-752 4T",
+          "url": "https://www.easyparts.fr/Filtre-%C3%A0-essence-BENELLI-motos-125-500-600-752-4T-p33868918"
+        },
+        {
+          "number": "16",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33872799"
+        },
+        {
+          "number": "17",
+          "name": "Fuel Level Sensor",
+          "url": "https://www.easyparts.fr/Fuel-Level-Sensor-p33882828"
+        },
+        {
+          "number": "18",
+          "name": "Gasket Fuel Level Sensor",
+          "url": "https://www.easyparts.fr/Gasket-Fuel-Level-Sensor-p33872798"
+        },
+        {
+          "number": "19",
+          "name": "Screw (M6x8)",
+          "url": "https://www.easyparts.fr/Screw-(M6x8)-p33868439"
+        },
+        {
+          "number": "20",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33882829"
+        },
+        {
+          "number": "21",
+          "name": "Rubber Bush",
+          "url": "https://www.easyparts.fr/Rubber-Bush-p33877153"
+        },
+        {
+          "number": "22",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33872529"
+        },
+        {
+          "number": "23",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33868499"
+        },
+        {
+          "number": "24",
+          "name": "Screw M6x25",
+          "url": "https://www.easyparts.fr/Screw-M6x25-p33877129"
+        },
+        {
+          "number": "25",
+          "name": "Fuel Pipe",
+          "url": "https://www.easyparts.fr/Fuel-Pipe-p33882830"
+        },
+        {
+          "number": "26",
+          "name": "Holder Filter",
+          "url": "https://www.easyparts.fr/Holder-Filter-p33868146"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "diagramId": "248098",
+      "title": "Face avant - Rétroviseur",
+      "system": "bodywork",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Face-avant-R%C3%A9troviseur-m34402-d248098",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248098.png",
+      "imagePath": "/diagrams/20-248098-face-avant-retroviseur.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Front Fairing",
+          "url": "https://www.easyparts.fr/Front-Fairing-p33883657"
+        },
+        {
+          "number": "2",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872445"
+        },
+        {
+          "number": "3",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33914580"
+        },
+        {
+          "number": "4",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33869579"
+        },
+        {
+          "number": "5",
+          "name": "Screw (M5x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x12)-p33872431"
+        },
+        {
+          "number": "6",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872432"
+        },
+        {
+          "number": "7",
+          "name": "Air Manifold L.H.",
+          "url": "https://www.easyparts.fr/Air-Manifold-L.H.-p33881526"
+        },
+        {
+          "number": "8",
+          "name": "R.H. Air Manifold",
+          "url": "https://www.easyparts.fr/R.H.-Air-Manifold-p33881527"
+        },
+        {
+          "number": "9",
+          "name": "Screw (St4.2x13)",
+          "url": "https://www.easyparts.fr/Screw-(St4.2x13)-p33935593"
+        },
+        {
+          "number": "10",
+          "name": "L.H. Net",
+          "url": "https://www.easyparts.fr/L.H.-Net-p33881528"
+        },
+        {
+          "number": "11",
+          "name": "R.H.Net",
+          "url": "https://www.easyparts.fr/R.H.Net-p33881529"
+        },
+        {
+          "number": "12",
+          "name": "L.H. Body Panel (White Wf)",
+          "url": "https://www.easyparts.fr/L.H.-Body-Panel-(White-Wf)-p33883447"
+        },
+        {
+          "number": "13",
+          "name": "R.H. Body Panel (White)",
+          "url": "https://www.easyparts.fr/R.H.-Body-Panel-(White)-p33883659"
+        },
+        {
+          "number": "13",
+          "name": "R.H. Body Panel (White) Without Sticker",
+          "url": "https://www.easyparts.fr/R.H.-Body-Panel-(White)-Without-Sticker-p33883448"
+        },
+        {
+          "number": "14",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33881534"
+        },
+        {
+          "number": "15",
+          "name": "Clignotant avant gauche BENELLI TRK 502 2016-2024",
+          "url": "https://www.easyparts.fr/Clignotant-avant-gauche-BENELLI-TRK-502-2016-2024-p33874828"
+        },
+        {
+          "number": "16",
+          "name": "Clignotant avant droit BENELLI TRK 502 2016-2024",
+          "url": "https://www.easyparts.fr/Clignotant-avant-droit-BENELLI-TRK-502-2016-2024-p33874829"
+        },
+        {
+          "number": "17",
+          "name": "L.H. Air Intake",
+          "url": "https://www.easyparts.fr/L.H.-Air-Intake-p33881535"
+        },
+        {
+          "number": "18",
+          "name": "R.H. Air Intake",
+          "url": "https://www.easyparts.fr/R.H.-Air-Intake-p33881536"
+        },
+        {
+          "number": "19",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33872753"
+        },
+        {
+          "number": "20",
+          "name": "Sticker Front Left White",
+          "url": "https://www.easyparts.fr/Sticker-Front-Left-White-p33883660"
+        },
+        {
+          "number": "21",
+          "name": "Sticker Front Right White",
+          "url": "https://www.easyparts.fr/Sticker-Front-Right-White-p33883661"
+        },
+        {
+          "number": "22",
+          "name": "L..H. Fairings Sticker",
+          "url": "https://www.easyparts.fr/L..H.-Fairings-Sticker-p33883540"
+        },
+        {
+          "number": "23",
+          "name": "R.H. Fairings Sticker",
+          "url": "https://www.easyparts.fr/R.H.-Fairings-Sticker-p33883541"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "diagramId": "248099",
+      "title": "Main Fairings",
+      "system": "bodywork",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Main-Fairings-m34402-d248099",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248099.png",
+      "imagePath": "/diagrams/21-248099-main-fairings.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Central Fuel Tank Cap",
+          "url": "https://www.easyparts.fr/Central-Fuel-Tank-Cap-p33882871"
+        },
+        {
+          "number": "2",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872445"
+        },
+        {
+          "number": "3",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33914580"
+        },
+        {
+          "number": "4",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33869579"
+        },
+        {
+          "number": "5",
+          "name": "Screw (M6x15.2)",
+          "url": "https://www.easyparts.fr/Screw-(M6x15.2)-p33868422"
+        },
+        {
+          "number": "6",
+          "name": "Screw (M5x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x12)-p33872431"
+        },
+        {
+          "number": "7",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872432"
+        },
+        {
+          "number": "8",
+          "name": "L.H. Fuel Tank Cap (White)",
+          "url": "https://www.easyparts.fr/L.H.-Fuel-Tank-Cap-(White)-p33883489"
+        },
+        {
+          "number": "8",
+          "name": "L.H. Fuel Tank Cap (White)",
+          "url": "https://www.easyparts.fr/L.H.-Fuel-Tank-Cap-(White)-p33883490"
+        },
+        {
+          "number": "9",
+          "name": "R.H. Fuel Tank Cap (White)",
+          "url": "https://www.easyparts.fr/R.H.-Fuel-Tank-Cap-(White)-p33883491"
+        },
+        {
+          "number": "9",
+          "name": "R.H. Fuel Tank Cap (White)",
+          "url": "https://www.easyparts.fr/R.H.-Fuel-Tank-Cap-(White)-p33883492"
+        },
+        {
+          "number": "11",
+          "name": "R.H. Panel",
+          "url": "https://www.easyparts.fr/R.H.-Panel-p33882877"
+        },
+        {
+          "number": "12",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33872753"
+        },
+        {
+          "number": "13",
+          "name": "Cover L.H.",
+          "url": "https://www.easyparts.fr/Cover-L.H.-p33882878"
+        },
+        {
+          "number": "14",
+          "name": "Cover R.H.",
+          "url": "https://www.easyparts.fr/Cover-R.H.-p33882879"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M6x14)",
+          "url": "https://www.easyparts.fr/Screw-(M6x14)-p33868840"
+        },
+        {
+          "number": "16",
+          "name": "Washer Nylon",
+          "url": "https://www.easyparts.fr/Washer-Nylon-p33872661"
+        },
+        {
+          "number": "17",
+          "name": "Sticker (Benelli Black)",
+          "url": "https://www.easyparts.fr/Sticker-(Benelli-Black)-p33874270"
+        },
+        {
+          "number": "17",
+          "name": "Sticker (Benelli White)",
+          "url": "https://www.easyparts.fr/Sticker-(Benelli-White)-p33868123"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "diagramId": "248100",
+      "title": "Carénage latéral",
+      "system": "bodywork",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Car%C3%A9nage-lat%C3%A9ral-m34402-d248100",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248100.png",
+      "imagePath": "/diagrams/22-248100-carenage-lateral.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Radiator Protection",
+          "url": "https://www.easyparts.fr/Radiator-Protection-p33882811"
+        },
+        {
+          "number": "2",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33872753"
+        },
+        {
+          "number": "3",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872432"
+        },
+        {
+          "number": "4",
+          "name": "Bracket",
+          "url": "https://www.easyparts.fr/Bracket-p33882812"
+        },
+        {
+          "number": "5",
+          "name": "Manifold",
+          "url": "https://www.easyparts.fr/Manifold-p33882813"
+        },
+        {
+          "number": "6",
+          "name": "L.H. Bracket",
+          "url": "https://www.easyparts.fr/L.H.-Bracket-p33882814"
+        },
+        {
+          "number": "7",
+          "name": "R.H. Bracket",
+          "url": "https://www.easyparts.fr/R.H.-Bracket-p33882815"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M6x14)",
+          "url": "https://www.easyparts.fr/Screw-(M6x14)-p33868415"
+        },
+        {
+          "number": "9",
+          "name": "Convogliatore Sinistro",
+          "url": "https://www.easyparts.fr/Convogliatore-Sinistro-p33907270"
+        },
+        {
+          "number": "10",
+          "name": "R.H. Air Manifold",
+          "url": "https://www.easyparts.fr/R.H.-Air-Manifold-p33914585"
+        },
+        {
+          "number": "11",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872445"
+        },
+        {
+          "number": "12",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33914580"
+        },
+        {
+          "number": "13",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33869579"
+        },
+        {
+          "number": "14",
+          "name": "L.H. Body Panel (Grey)",
+          "url": "https://www.easyparts.fr/L.H.-Body-Panel-(Grey)-p33882818"
+        },
+        {
+          "number": "15",
+          "name": "R.H. Body Panel (Grey)",
+          "url": "https://www.easyparts.fr/R.H.-Body-Panel-(Grey)-p33882819"
+        },
+        {
+          "number": "16",
+          "name": "L.H. Outer Upper Fairing (White)",
+          "url": "https://www.easyparts.fr/L.H.-Outer-Upper-Fairing-(White)-p33883650"
+        },
+        {
+          "number": "16",
+          "name": "L.H. Outer Upper Fairing (White)",
+          "url": "https://www.easyparts.fr/L.H.-Outer-Upper-Fairing-(White)-p33883651"
+        },
+        {
+          "number": "17",
+          "name": "R.H. Outer Upper Fairing (White)",
+          "url": "https://www.easyparts.fr/R.H.-Outer-Upper-Fairing-(White)-p33883652"
+        },
+        {
+          "number": "17",
+          "name": "R.H. Outer Upper Fairing (White)",
+          "url": "https://www.easyparts.fr/R.H.-Outer-Upper-Fairing-(White)-p33883653"
+        },
+        {
+          "number": "18",
+          "name": "Screw (M5x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x12)-p33872431"
+        },
+        {
+          "number": "19",
+          "name": "R.H. Sticker Trk",
+          "url": "https://www.easyparts.fr/R.H.-Sticker-Trk-p33883654"
+        },
+        {
+          "number": "20",
+          "name": "L.H. Sticker Trk",
+          "url": "https://www.easyparts.fr/L.H.-Sticker-Trk-p33883655"
+        },
+        {
+          "number": "21",
+          "name": "502x Sticker",
+          "url": "https://www.easyparts.fr/502x-Sticker-p33883656"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "diagramId": "248101",
+      "title": "Bras oscillant",
+      "system": "chassis",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Bras-oscillant-m34402-d248101",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248101.png",
+      "imagePath": "/diagrams/23-248101-bras-oscillant.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Swingarm",
+          "url": "https://www.easyparts.fr/Swingarm-p33883555"
+        },
+        {
+          "number": "2",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33882801"
+        },
+        {
+          "number": "3",
+          "name": "Oil Seal",
+          "url": "https://www.easyparts.fr/Oil-Seal-p33874460"
+        },
+        {
+          "number": "4",
+          "name": "Circlip",
+          "url": "https://www.easyparts.fr/Circlip-p33883072"
+        },
+        {
+          "number": "5",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33874462"
+        },
+        {
+          "number": "6",
+          "name": "Bearing",
+          "url": "https://www.easyparts.fr/Bearing-p33883073"
+        },
+        {
+          "number": "7",
+          "name": "Central Spacer",
+          "url": "https://www.easyparts.fr/Central-Spacer-p33882802"
+        },
+        {
+          "number": "8",
+          "name": "Swingarm Pivot",
+          "url": "https://www.easyparts.fr/Swingarm-Pivot-p33882803"
+        },
+        {
+          "number": "9",
+          "name": "Nut",
+          "url": "https://www.easyparts.fr/Nut-p33872975"
+        },
+        {
+          "number": "10",
+          "name": "Lower Chain Sliding Shoe",
+          "url": "https://www.easyparts.fr/Lower-Chain-Sliding-Shoe-p33874467"
+        },
+        {
+          "number": "11",
+          "name": "Screw (M6x15.2)",
+          "url": "https://www.easyparts.fr/Screw-(M6x15.2)-p33868422"
+        },
+        {
+          "number": "12",
+          "name": "Bush Of Guide",
+          "url": "https://www.easyparts.fr/Bush-Of-Guide-p33873248"
+        },
+        {
+          "number": "13",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872451"
+        },
+        {
+          "number": "14",
+          "name": "Screw (M6x14)",
+          "url": "https://www.easyparts.fr/Screw-(M6x14)-p33868840"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M6x8)",
+          "url": "https://www.easyparts.fr/Screw-(M6x8)-p33868439"
+        },
+        {
+          "number": "16",
+          "name": "Sensor Abs Rear Wheel",
+          "url": "https://www.easyparts.fr/Sensor-Abs-Rear-Wheel-p33872986"
+        },
+        {
+          "number": "17",
+          "name": "Chain Adjuster Sliding Shoe",
+          "url": "https://www.easyparts.fr/Chain-Adjuster-Sliding-Shoe-p33873251"
+        },
+        {
+          "number": "18",
+          "name": "Screw (M8)",
+          "url": "https://www.easyparts.fr/Screw-(M8)-p33889217"
+        },
+        {
+          "number": "19",
+          "name": "Nut (M8)",
+          "url": "https://www.easyparts.fr/Nut-(M8)-p33872412"
+        },
+        {
+          "number": "20",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33907240"
+        },
+        {
+          "number": "21",
+          "name": "Rear Mudguard",
+          "url": "https://www.easyparts.fr/Rear-Mudguard-p33882804"
+        },
+        {
+          "number": "22",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33881090"
+        },
+        {
+          "number": "23",
+          "name": "Rear Shock Absorber",
+          "url": "https://www.easyparts.fr/Rear-Shock-Absorber-p33907431"
+        },
+        {
+          "number": "24",
+          "name": "Screw (M12x75)",
+          "url": "https://www.easyparts.fr/Screw-(M12x75)-p33883442"
+        },
+        {
+          "number": "25",
+          "name": "Nut (M12x1.25)",
+          "url": "https://www.easyparts.fr/Nut-(M12x1.25)-p33868489"
+        },
+        {
+          "number": "26",
+          "name": "Screw (M12x65)",
+          "url": "https://www.easyparts.fr/Screw-(M12x65)-p33879298"
+        },
+        {
+          "number": "27",
+          "name": "Vibration Damper Pad",
+          "url": "https://www.easyparts.fr/Vibration-Damper-Pad-p33877317"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "diagramId": "248102",
+      "title": "Front/rear Brake",
+      "system": "wheels",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Front-rear-Brake-m34402-d248102",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248102.png",
+      "imagePath": "/diagrams/24-248102-front-rear-brake.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Special Screw",
+          "url": "https://www.easyparts.fr/Special-Screw-p33872868"
+        },
+        {
+          "number": "2",
+          "name": "Fairlead",
+          "url": "https://www.easyparts.fr/Fairlead-p33872837"
+        },
+        {
+          "number": "3",
+          "name": "Rear Brake Line",
+          "url": "https://www.easyparts.fr/Rear-Brake-Line-p33882894"
+        },
+        {
+          "number": "4",
+          "name": "Rear Brake Caliper Line - Abs Control Un",
+          "url": "https://www.easyparts.fr/Rear-Brake-Caliper-Line-Abs-Control-Un-p33882895"
+        },
+        {
+          "number": "5",
+          "name": "Rear Brake Pump",
+          "url": "https://www.easyparts.fr/Rear-Brake-Pump-p33882896"
+        },
+        {
+          "number": "6",
+          "name": "Rear Brake Caliper",
+          "url": "https://www.easyparts.fr/Rear-Brake-Caliper-p33882897"
+        },
+        {
+          "number": "7",
+          "name": "Plaquettes frein arrière BENELLI Leoncino 500 2016-2023",
+          "url": "https://www.easyparts.fr/Plaquettes-frein-arri%C3%A8re-BENELLI-Leoncino-500-2016-2023-p33872859"
+        },
+        {
+          "number": "8",
+          "name": "Rear Hydrostop",
+          "url": "https://www.easyparts.fr/Rear-Hydrostop-p33872860"
+        },
+        {
+          "number": "9",
+          "name": "Rondella Di Tenuta",
+          "url": "https://www.easyparts.fr/Rondella-Di-Tenuta-p33915252"
+        },
+        {
+          "number": "10",
+          "name": "Front Brake Pump Tube - Abs Control Unit",
+          "url": "https://www.easyparts.fr/Front-Brake-Pump-Tube-Abs-Control-Unit-p33882898"
+        },
+        {
+          "number": "11",
+          "name": "Front Brake Tube",
+          "url": "https://www.easyparts.fr/Front-Brake-Tube-p33882899"
+        },
+        {
+          "number": "12",
+          "name": "Front Brake Tube",
+          "url": "https://www.easyparts.fr/Front-Brake-Tube-p33882900"
+        },
+        {
+          "number": "13",
+          "name": "Front Brake Pump Complet",
+          "url": "https://www.easyparts.fr/Front-Brake-Pump-Complet-p33875413"
+        },
+        {
+          "number": "14",
+          "name": "L.H. Brake Caliper (Radial)",
+          "url": "https://www.easyparts.fr/L.H.-Brake-Caliper-(Radial)-p33882902"
+        },
+        {
+          "number": "15",
+          "name": "R.H. Brake Caliper (Radial)",
+          "url": "https://www.easyparts.fr/R.H.-Brake-Caliper-(Radial)-p33882903"
+        },
+        {
+          "number": "16",
+          "name": "Hydraulic Unit Abs",
+          "url": "https://www.easyparts.fr/Hydraulic-Unit-Abs-p33875416"
+        },
+        {
+          "number": "17",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33868494"
+        },
+        {
+          "number": "18",
+          "name": "Brake Pads One Pair (Fr.)",
+          "url": "https://www.easyparts.fr/Brake-Pads-One-Pair-(Fr.)-p33915257"
+        },
+        {
+          "number": "19",
+          "name": "Brake Hose Banjo Bolt",
+          "url": "https://www.easyparts.fr/Brake-Hose-Banjo-Bolt-p33875417"
+        },
+        {
+          "number": "20",
+          "name": "Elastic Washer",
+          "url": "https://www.easyparts.fr/Elastic-Washer-p33872882"
+        },
+        {
+          "number": "21",
+          "name": "Screw (Tcei M8x25)",
+          "url": "https://www.easyparts.fr/Screw-(Tcei-M8x25)-p33872460"
+        },
+        {
+          "number": "22",
+          "name": "Brake Hose Banjo Bolt",
+          "url": "https://www.easyparts.fr/Brake-Hose-Banjo-Bolt-p33877293"
+        },
+        {
+          "number": "23",
+          "name": "Special Screw",
+          "url": "https://www.easyparts.fr/Special-Screw-p33872873"
+        },
+        {
+          "number": "24",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33872854"
+        },
+        {
+          "number": "25",
+          "name": "Front Brake Control Lever",
+          "url": "https://www.easyparts.fr/Front-Brake-Control-Lever-p33873724"
+        },
+        {
+          "number": "26",
+          "name": "Nut (M6)",
+          "url": "https://www.easyparts.fr/Nut-(M6)-p33872498"
+        },
+        {
+          "number": "27",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33877500"
+        },
+        {
+          "number": "28",
+          "name": "Stop Switch",
+          "url": "https://www.easyparts.fr/Stop-Switch-p33872878"
+        },
+        {
+          "number": "29",
+          "name": "Bracket",
+          "url": "https://www.easyparts.fr/Bracket-p33872879"
+        },
+        {
+          "number": "30",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33872753"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "diagramId": "248103",
+      "title": "Radiateur - Pompe à eau",
+      "system": "engine",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Radiateur-Pompe-%C3%A0-eau-m34402-d248103",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248103.png",
+      "imagePath": "/diagrams/25-248103-radiateur-pompe-a-eau.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872528"
+        },
+        {
+          "number": "2",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33872643"
+        },
+        {
+          "number": "3",
+          "name": "Electric Fan",
+          "url": "https://www.easyparts.fr/Electric-Fan-p33882865"
+        },
+        {
+          "number": "4",
+          "name": "Complete Water Radiator",
+          "url": "https://www.easyparts.fr/Complete-Water-Radiator-p33882866"
+        },
+        {
+          "number": "5",
+          "name": "Hose",
+          "url": "https://www.easyparts.fr/Hose-p33878726"
+        },
+        {
+          "number": "6",
+          "name": "Hose",
+          "url": "https://www.easyparts.fr/Hose-p33882867"
+        },
+        {
+          "number": "7",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33882868"
+        },
+        {
+          "number": "8",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33875268"
+        },
+        {
+          "number": "9",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33882869"
+        },
+        {
+          "number": "11",
+          "name": "Water Tank Cap",
+          "url": "https://www.easyparts.fr/Water-Tank-Cap-p33877504"
+        },
+        {
+          "number": "12",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33877517"
+        },
+        {
+          "number": "13",
+          "name": "Water Tank",
+          "url": "https://www.easyparts.fr/Water-Tank-p33877505"
+        },
+        {
+          "number": "14",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33868494"
+        },
+        {
+          "number": "15",
+          "name": "Clamp",
+          "url": "https://www.easyparts.fr/Clamp-p33873190"
+        },
+        {
+          "number": "16",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33882870"
+        },
+        {
+          "number": "17",
+          "name": "Intake Tube",
+          "url": "https://www.easyparts.fr/Intake-Tube-p33871742"
+        },
+        {
+          "number": "18",
+          "name": "Vibration Damper Pad",
+          "url": "https://www.easyparts.fr/Vibration-Damper-Pad-p33872470"
+        },
+        {
+          "number": "19",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33908496"
+        },
+        {
+          "number": "20",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33869579"
+        },
+        {
+          "number": "21",
+          "name": "Spring Washer",
+          "url": "https://www.easyparts.fr/Spring-Washer-p33868403"
+        },
+        {
+          "number": "22",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33879132"
+        },
+        {
+          "number": "23",
+          "name": "Clamp",
+          "url": "https://www.easyparts.fr/Clamp-p33873203"
+        },
+        {
+          "number": "24",
+          "name": "Tube",
+          "url": "https://www.easyparts.fr/Tube-p33873204"
+        },
+        {
+          "number": "25",
+          "name": "Hose",
+          "url": "https://www.easyparts.fr/Hose-p33873205"
+        },
+        {
+          "number": "26",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33873206"
+        },
+        {
+          "number": "27",
+          "name": "Hose",
+          "url": "https://www.easyparts.fr/Hose-p33873196"
+        },
+        {
+          "number": "28",
+          "name": "Hose",
+          "url": "https://www.easyparts.fr/Hose-p33873197"
+        },
+        {
+          "number": "29",
+          "name": "Radiator Cap",
+          "url": "https://www.easyparts.fr/Radiator-Cap-p33873207"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "diagramId": "248104",
+      "title": "Châssis",
+      "system": "chassis",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Ch%C3%A2ssis-m34402-d248104",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248104.png",
+      "imagePath": "/diagrams/26-248104-chassis.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Frame",
+          "url": "https://www.easyparts.fr/Frame-p33882765"
+        },
+        {
+          "number": "2",
+          "name": "Screw (M10x1.25x50)",
+          "url": "https://www.easyparts.fr/Screw-(M10x1.25x50)-p33882766"
+        },
+        {
+          "number": "3",
+          "name": "Nut (M10)",
+          "url": "https://www.easyparts.fr/Nut-(M10)-p33868332"
+        },
+        {
+          "number": "4",
+          "name": "Screw (M10x75)",
+          "url": "https://www.easyparts.fr/Screw-(M10x75)-p33872486"
+        },
+        {
+          "number": "5",
+          "name": "Kit Protezione Motore Sx E Dx Trk (X)",
+          "url": "https://www.easyparts.fr/Kit-Protezione-Motore-Sx-E-Dx-Trk-(X)-p33883179"
+        },
+        {
+          "number": "6",
+          "name": "Screw (M8x20)",
+          "url": "https://www.easyparts.fr/Screw-(M8x20)-p33882768"
+        },
+        {
+          "number": "7",
+          "name": "Screw (M8x60)",
+          "url": "https://www.easyparts.fr/Screw-(M8x60)-p33879227"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M10x130)",
+          "url": "https://www.easyparts.fr/Screw-(M10x130)-p33882769"
+        },
+        {
+          "number": "9",
+          "name": "Rubber Bushing",
+          "url": "https://www.easyparts.fr/Rubber-Bushing-p33873438"
+        },
+        {
+          "number": "10",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33882770"
+        },
+        {
+          "number": "11",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33882771"
+        },
+        {
+          "number": "12",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33882772"
+        },
+        {
+          "number": "13",
+          "name": "Nut (M6)",
+          "url": "https://www.easyparts.fr/Nut-(M6)-p33872498"
+        },
+        {
+          "number": "14",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33873448"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M6x8)",
+          "url": "https://www.easyparts.fr/Screw-(M6x8)-p33868439"
+        },
+        {
+          "number": "16",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33882773"
+        },
+        {
+          "number": "17",
+          "name": "L.H. Bracket",
+          "url": "https://www.easyparts.fr/L.H.-Bracket-p33882774"
+        },
+        {
+          "number": "18",
+          "name": "R.H. Bracket",
+          "url": "https://www.easyparts.fr/R.H.-Bracket-p33882775"
+        },
+        {
+          "number": "19",
+          "name": "Plate Homologation",
+          "url": "https://www.easyparts.fr/Plate-Homologation-p33882776"
+        },
+        {
+          "number": "20",
+          "name": "Rivet (3.2x7)",
+          "url": "https://www.easyparts.fr/Rivet-(3.2x7)-p33874330"
+        },
+        {
+          "number": "21",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33873666"
+        },
+        {
+          "number": "22",
+          "name": "Front Frame",
+          "url": "https://www.easyparts.fr/Front-Frame-p33882777"
+        },
+        {
+          "number": "23",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872642"
+        },
+        {
+          "number": "24",
+          "name": "Screw (Tcei M8x16)",
+          "url": "https://www.easyparts.fr/Screw-(Tcei-M8x16)-p33873193"
+        },
+        {
+          "number": "25",
+          "name": "Bracket",
+          "url": "https://www.easyparts.fr/Bracket-p33882778"
+        },
+        {
+          "number": "26",
+          "name": "Screw (M10x20)",
+          "url": "https://www.easyparts.fr/Screw-(M10x20)-p33872482"
+        },
+        {
+          "number": "27",
+          "name": "Windshield Support",
+          "url": "https://www.easyparts.fr/Windshield-Support-p33882779"
+        },
+        {
+          "number": "28",
+          "name": "Screw (M8x20)",
+          "url": "https://www.easyparts.fr/Screw-(M8x20)-p33874847"
+        },
+        {
+          "number": "29",
+          "name": "Elastic Washer",
+          "url": "https://www.easyparts.fr/Elastic-Washer-p33872882"
+        },
+        {
+          "number": "30",
+          "name": "Screw (M8x16)",
+          "url": "https://www.easyparts.fr/Screw-(M8x16)-p33872419"
+        },
+        {
+          "number": "31",
+          "name": "Screw (M6x35)",
+          "url": "https://www.easyparts.fr/Screw-(M6x35)-p33872487"
+        },
+        {
+          "number": "32",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33882808"
+        },
+        {
+          "number": "33",
+          "name": "Screw (M10x17)",
+          "url": "https://www.easyparts.fr/Screw-(M10x17)-p33882780"
+        },
+        {
+          "number": "34",
+          "name": "L.H. Frame Cover",
+          "url": "https://www.easyparts.fr/L.H.-Frame-Cover-p33882781"
+        },
+        {
+          "number": "35",
+          "name": "R.H. Frame Cover",
+          "url": "https://www.easyparts.fr/R.H.-Frame-Cover-p33882782"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "diagramId": "248105",
+      "title": "Front Footpeg",
+      "system": "chassis",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Front-Footpeg-m34402-d248105",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248105.png",
+      "imagePath": "/diagrams/27-248105-front-footpeg.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Rear L.H. Foot Peg Holder",
+          "url": "https://www.easyparts.fr/Rear-L.H.-Foot-Peg-Holder-p33882726"
+        },
+        {
+          "number": "2",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33883546"
+        },
+        {
+          "number": "3",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33882727"
+        },
+        {
+          "number": "4",
+          "name": "Lh. Front Foot Peg",
+          "url": "https://www.easyparts.fr/Lh.-Front-Foot-Peg-p33883547"
+        },
+        {
+          "number": "5",
+          "name": "Skidproof",
+          "url": "https://www.easyparts.fr/Skidproof-p33883548"
+        },
+        {
+          "number": "6",
+          "name": "Nut (M5)",
+          "url": "https://www.easyparts.fr/Nut-(M5)-p33874436"
+        },
+        {
+          "number": "7",
+          "name": "Snap Ring",
+          "url": "https://www.easyparts.fr/Snap-Ring-p33872501"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M8x20)",
+          "url": "https://www.easyparts.fr/Screw-(M8x20)-p33868105"
+        },
+        {
+          "number": "9",
+          "name": "Rear R.H. Foot Peg Holder",
+          "url": "https://www.easyparts.fr/Rear-R.H.-Foot-Peg-Holder-p33882729"
+        },
+        {
+          "number": "10",
+          "name": "Rh. Front Foot Peg",
+          "url": "https://www.easyparts.fr/Rh.-Front-Foot-Peg-p33883549"
+        },
+        {
+          "number": "11",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33873216"
+        },
+        {
+          "number": "12",
+          "name": "Split Pin",
+          "url": "https://www.easyparts.fr/Split-Pin-p33872493"
+        },
+        {
+          "number": "13",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33877917"
+        },
+        {
+          "number": "14",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33873171"
+        },
+        {
+          "number": "16",
+          "name": "Brake Control Pedal",
+          "url": "https://www.easyparts.fr/Brake-Control-Pedal-p33882731"
+        },
+        {
+          "number": "17",
+          "name": "Screw (M6x35)",
+          "url": "https://www.easyparts.fr/Screw-(M6x35)-p33883151"
+        },
+        {
+          "number": "18",
+          "name": "Nut (M6)",
+          "url": "https://www.easyparts.fr/Nut-(M6)-p33868136"
+        },
+        {
+          "number": "19",
+          "name": "Screw M6x25",
+          "url": "https://www.easyparts.fr/Screw-M6x25-p33877129"
+        },
+        {
+          "number": "20",
+          "name": "Brake Control Pedal",
+          "url": "https://www.easyparts.fr/Brake-Control-Pedal-p33882733"
+        },
+        {
+          "number": "22",
+          "name": "Ball Joint",
+          "url": "https://www.easyparts.fr/Ball-Joint-p33871433"
+        },
+        {
+          "number": "23",
+          "name": "Nut (M6)",
+          "url": "https://www.easyparts.fr/Nut-(M6)-p33871436"
+        },
+        {
+          "number": "24",
+          "name": "Adjuster Rod",
+          "url": "https://www.easyparts.fr/Adjuster-Rod-p33882734"
+        },
+        {
+          "number": "25",
+          "name": "Screw (M6x22)",
+          "url": "https://www.easyparts.fr/Screw-(M6x22)-p33882735"
+        },
+        {
+          "number": "26",
+          "name": "Return Spring",
+          "url": "https://www.easyparts.fr/Return-Spring-p33882736"
+        },
+        {
+          "number": "27",
+          "name": "Threaded Pin",
+          "url": "https://www.easyparts.fr/Threaded-Pin-p33872827"
+        },
+        {
+          "number": "28",
+          "name": "Gearchange Pedal",
+          "url": "https://www.easyparts.fr/Gearchange-Pedal-p33882737"
+        },
+        {
+          "number": "29",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872451"
+        },
+        {
+          "number": "31",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33868499"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "diagramId": "248106",
+      "title": "Rear Food Peg",
+      "system": "chassis",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Rear-Food-Peg-m34402-d248106",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248106.png",
+      "imagePath": "/diagrams/28-248106-rear-food-peg.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Split Pin",
+          "url": "https://www.easyparts.fr/Split-Pin-p33872493"
+        },
+        {
+          "number": "2",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33873216"
+        },
+        {
+          "number": "3",
+          "name": "Right Footrest Rubber Pad",
+          "url": "https://www.easyparts.fr/Right-Footrest-Rubber-Pad-p33873158"
+        },
+        {
+          "number": "5",
+          "name": "R.H. Rear Foot Peg",
+          "url": "https://www.easyparts.fr/R.H.-Rear-Foot-Peg-p33877919"
+        },
+        {
+          "number": "6",
+          "name": "Rear Rh Foot Peg Holder",
+          "url": "https://www.easyparts.fr/Rear-Rh-Foot-Peg-Holder-p33882809"
+        },
+        {
+          "number": "7",
+          "name": "Snap Ring",
+          "url": "https://www.easyparts.fr/Snap-Ring-p33872501"
+        },
+        {
+          "number": "8",
+          "name": "L.H. Foot Peg Rubber Cover",
+          "url": "https://www.easyparts.fr/L.H.-Foot-Peg-Rubber-Cover-p33872505"
+        },
+        {
+          "number": "9",
+          "name": "Left Footrest Rubber Pad",
+          "url": "https://www.easyparts.fr/Left-Footrest-Rubber-Pad-p33873173"
+        },
+        {
+          "number": "10",
+          "name": "Screw M4x10",
+          "url": "https://www.easyparts.fr/Screw-M4x10-p33872507"
+        },
+        {
+          "number": "11",
+          "name": "Rear Lh Foot Peg Holder",
+          "url": "https://www.easyparts.fr/Rear-Lh-Foot-Peg-Holder-p33872173"
+        },
+        {
+          "number": "12",
+          "name": "Screw (Tcei M8x16)",
+          "url": "https://www.easyparts.fr/Screw-(Tcei-M8x16)-p33873193"
+        },
+        {
+          "number": "13",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33875420"
+        },
+        {
+          "number": "14",
+          "name": "Rear Footrest Left",
+          "url": "https://www.easyparts.fr/Rear-Footrest-Left-p33872506"
+        },
+        {
+          "number": "15",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33882810"
+        },
+        {
+          "number": "16",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33872504"
+        },
+        {
+          "number": "17",
+          "name": "Ball",
+          "url": "https://www.easyparts.fr/Ball-p33872503"
+        },
+        {
+          "number": "18",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33872502"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "diagramId": "248107",
+      "title": "Béquille centrale",
+      "system": "chassis",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-B%C3%A9quille-centrale-m34402-d248107",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248107.png",
+      "imagePath": "/diagrams/29-248107-bequille-centrale.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Side Stand",
+          "url": "https://www.easyparts.fr/Side-Stand-p33877541"
+        },
+        {
+          "number": "2",
+          "name": "Special Screw",
+          "url": "https://www.easyparts.fr/Special-Screw-p33872838"
+        },
+        {
+          "number": "3",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33872839"
+        },
+        {
+          "number": "4",
+          "name": "Outer Spring",
+          "url": "https://www.easyparts.fr/Outer-Spring-p33872079"
+        },
+        {
+          "number": "5",
+          "name": "Screw (M6x8)",
+          "url": "https://www.easyparts.fr/Screw-(M6x8)-p33868439"
+        },
+        {
+          "number": "6",
+          "name": "Screw (M10x40)",
+          "url": "https://www.easyparts.fr/Screw-(M10x40)-p33958098"
+        },
+        {
+          "number": "7",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33879132"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M5x0.8x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x0.8x12)-p33868846"
+        },
+        {
+          "number": "9",
+          "name": "Switch. Side Stand Warning",
+          "url": "https://www.easyparts.fr/Switch.-Side-Stand-Warning-p33882699"
+        },
+        {
+          "number": "10",
+          "name": "Side Stand Support Plate",
+          "url": "https://www.easyparts.fr/Side-Stand-Support-Plate-p33872841"
+        },
+        {
+          "number": "11",
+          "name": "Nut (M12)",
+          "url": "https://www.easyparts.fr/Nut-(M12)-p33873429"
+        },
+        {
+          "number": "12",
+          "name": "Screw (M10x60)",
+          "url": "https://www.easyparts.fr/Screw-(M10x60)-p33873230"
+        },
+        {
+          "number": "13",
+          "name": "Spring Washer",
+          "url": "https://www.easyparts.fr/Spring-Washer-p33872843"
+        },
+        {
+          "number": "14",
+          "name": "Inner Spring",
+          "url": "https://www.easyparts.fr/Inner-Spring-p33872078"
+        },
+        {
+          "number": "15",
+          "name": "Main Stand",
+          "url": "https://www.easyparts.fr/Main-Stand-p33882700"
+        },
+        {
+          "number": "16",
+          "name": "Spring",
+          "url": "https://www.easyparts.fr/Spring-p33882701"
+        },
+        {
+          "number": "17",
+          "name": "Nut Self Locking M6",
+          "url": "https://www.easyparts.fr/Nut-Self-Locking-M6-p33882702"
+        },
+        {
+          "number": "18",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33871115"
+        },
+        {
+          "number": "19",
+          "name": "Screw (M10x30)",
+          "url": "https://www.easyparts.fr/Screw-(M10x30)-p33883334"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "diagramId": "248108",
+      "title": "Handlebar And Ctrl.",
+      "system": "bodywork",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Handlebar-And-Ctrl.-m34402-d248108",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248108.png",
+      "imagePath": "/diagrams/30-248108-handlebar-and-ctrl.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Throttle Control",
+          "url": "https://www.easyparts.fr/Throttle-Control-p33883501"
+        },
+        {
+          "number": "2",
+          "name": "Right Grip",
+          "url": "https://www.easyparts.fr/Right-Grip-p33871690"
+        },
+        {
+          "number": "3",
+          "name": "Abs Switch",
+          "url": "https://www.easyparts.fr/Abs-Switch-p33883550"
+        },
+        {
+          "number": "4",
+          "name": "Tube Guide",
+          "url": "https://www.easyparts.fr/Tube-Guide-p33873008"
+        },
+        {
+          "number": "5",
+          "name": "R.H.Lights Switch",
+          "url": "https://www.easyparts.fr/R.H.Lights-Switch-p33873001"
+        },
+        {
+          "number": "6",
+          "name": "Hand Grip Terminal",
+          "url": "https://www.easyparts.fr/Hand-Grip-Terminal-p33871693"
+        },
+        {
+          "number": "7",
+          "name": "Handlebar",
+          "url": "https://www.easyparts.fr/Handlebar-p33878560"
+        },
+        {
+          "number": "8",
+          "name": "L.H. Lights Switch",
+          "url": "https://www.easyparts.fr/L.H.-Lights-Switch-p33883551"
+        },
+        {
+          "number": "9",
+          "name": "Left Grip",
+          "url": "https://www.easyparts.fr/Left-Grip-p33877467"
+        },
+        {
+          "number": "10",
+          "name": "Clutch Control",
+          "url": "https://www.easyparts.fr/Clutch-Control-p33875395"
+        },
+        {
+          "number": "11",
+          "name": "Clutch Cable",
+          "url": "https://www.easyparts.fr/Clutch-Cable-p33882750"
+        },
+        {
+          "number": "12",
+          "name": "Cable Opening Throttle",
+          "url": "https://www.easyparts.fr/Cable-Opening-Throttle-p33883350"
+        },
+        {
+          "number": "13",
+          "name": "Cable Throttle Closing",
+          "url": "https://www.easyparts.fr/Cable-Throttle-Closing-p33883351"
+        },
+        {
+          "number": "14",
+          "name": "L.H. Rear-View Mirror",
+          "url": "https://www.easyparts.fr/L.H.-Rear-View-Mirror-p33877738"
+        },
+        {
+          "number": "15",
+          "name": "R.H. Rear-View Mirror",
+          "url": "https://www.easyparts.fr/R.H.-Rear-View-Mirror-p33877739"
+        },
+        {
+          "number": "16",
+          "name": "Screw (M6x40)",
+          "url": "https://www.easyparts.fr/Screw-(M6x40)-p33878395"
+        },
+        {
+          "number": "17",
+          "name": "Handle Grip Cap",
+          "url": "https://www.easyparts.fr/Handle-Grip-Cap-p33883502"
+        },
+        {
+          "number": "18",
+          "name": "Rubber Hose Clamp",
+          "url": "https://www.easyparts.fr/Rubber-Hose-Clamp-p33873735"
+        },
+        {
+          "number": "19",
+          "name": "Handle Grip Cap",
+          "url": "https://www.easyparts.fr/Handle-Grip-Cap-p33872670"
+        },
+        {
+          "number": "20",
+          "name": "Hand Grip Terminal",
+          "url": "https://www.easyparts.fr/Hand-Grip-Terminal-p33882756"
+        },
+        {
+          "number": "21",
+          "name": "Clutch Control Lever",
+          "url": "https://www.easyparts.fr/Clutch-Control-Lever-p33935633"
+        },
+        {
+          "number": "22",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872451"
+        },
+        {
+          "number": "23",
+          "name": "Screw",
+          "url": "https://www.easyparts.fr/Screw-p33873014"
+        },
+        {
+          "number": "24",
+          "name": "Clutch Switch",
+          "url": "https://www.easyparts.fr/Clutch-Switch-p33875398"
+        },
+        {
+          "number": "25",
+          "name": "Nut (M6)",
+          "url": "https://www.easyparts.fr/Nut-(M6)-p33876513"
+        },
+        {
+          "number": "26",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33872753"
+        },
+        {
+          "number": "27",
+          "name": "Special Nut",
+          "url": "https://www.easyparts.fr/Special-Nut-p33873011"
+        },
+        {
+          "number": "28",
+          "name": "Special Screw",
+          "url": "https://www.easyparts.fr/Special-Screw-p33873012"
+        },
+        {
+          "number": "30",
+          "name": "L.H. Hand Guard",
+          "url": "https://www.easyparts.fr/L.H.-Hand-Guard-p33883503"
+        },
+        {
+          "number": "31",
+          "name": "L.H. Holder Bracket",
+          "url": "https://www.easyparts.fr/L.H.-Holder-Bracket-p33883504"
+        },
+        {
+          "number": "32",
+          "name": "Bush",
+          "url": "https://www.easyparts.fr/Bush-p33882762"
+        },
+        {
+          "number": "33",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872432"
+        },
+        {
+          "number": "34",
+          "name": "R.H. Hand Guard",
+          "url": "https://www.easyparts.fr/R.H.-Hand-Guard-p33883505"
+        },
+        {
+          "number": "35",
+          "name": "R.H. Holder Bracket",
+          "url": "https://www.easyparts.fr/R.H.-Holder-Bracket-p33883506"
+        },
+        {
+          "number": "36",
+          "name": "Bracket",
+          "url": "https://www.easyparts.fr/Bracket-p33873016"
+        },
+        {
+          "number": "37",
+          "name": "Clutch Control",
+          "url": "https://www.easyparts.fr/Clutch-Control-p33875400"
+        },
+        {
+          "number": "38",
+          "name": "Clutch Control",
+          "url": "https://www.easyparts.fr/Clutch-Control-p33873734"
+        },
+        {
+          "number": "39",
+          "name": "Clutch Control Lever",
+          "url": "https://www.easyparts.fr/Clutch-Control-Lever-p33873736"
+        },
+        {
+          "number": "40",
+          "name": "Clutch Switch",
+          "url": "https://www.easyparts.fr/Clutch-Switch-p33873013"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "diagramId": "248109",
+      "title": "Heandlight Fairing",
+      "system": "bodywork",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Heandlight-Fairing-m34402-d248109",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248109.png",
+      "imagePath": "/diagrams/31-248109-heandlight-fairing.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Mobile Headlight Fairing",
+          "url": "https://www.easyparts.fr/Mobile-Headlight-Fairing-p33881537"
+        },
+        {
+          "number": "2",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872445"
+        },
+        {
+          "number": "3",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33872452"
+        },
+        {
+          "number": "4",
+          "name": "Vibration Damping",
+          "url": "https://www.easyparts.fr/Vibration-Damping-p33873804"
+        },
+        {
+          "number": "7",
+          "name": "L.H. Headlight Fairing",
+          "url": "https://www.easyparts.fr/L.H.-Headlight-Fairing-p33881538"
+        },
+        {
+          "number": "8",
+          "name": "R.H. Headlight Fairing",
+          "url": "https://www.easyparts.fr/R.H.-Headlight-Fairing-p33881539"
+        },
+        {
+          "number": "9",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872432"
+        },
+        {
+          "number": "10",
+          "name": "Windshield",
+          "url": "https://www.easyparts.fr/Windshield-p33881540"
+        },
+        {
+          "number": "11",
+          "name": "Screw (M5x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x12)-p33872431"
+        },
+        {
+          "number": "12",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33872753"
+        },
+        {
+          "number": "13",
+          "name": "Fixed Headlight Fairing",
+          "url": "https://www.easyparts.fr/Fixed-Headlight-Fairing-p33883449"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "diagramId": "248110",
+      "title": "Tail Guard",
+      "system": "bodywork",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Tail-Guard-m34402-d248110",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248110.png",
+      "imagePath": "/diagrams/32-248110-tail-guard.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "L.H. Panel",
+          "url": "https://www.easyparts.fr/L.H.-Panel-p33881552"
+        },
+        {
+          "number": "2",
+          "name": "Upper Fairing",
+          "url": "https://www.easyparts.fr/Upper-Fairing-p33882738"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M5x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x12)-p33872431"
+        },
+        {
+          "number": "4",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872432"
+        },
+        {
+          "number": "5",
+          "name": "Vibration Damper Pad",
+          "url": "https://www.easyparts.fr/Vibration-Damper-Pad-p33872470"
+        },
+        {
+          "number": "6",
+          "name": "L.H. Tail Guard Fairing",
+          "url": "https://www.easyparts.fr/L.H.-Tail-Guard-Fairing-p33883662"
+        },
+        {
+          "number": "6",
+          "name": "L.H. Tail Guard Fairing",
+          "url": "https://www.easyparts.fr/L.H.-Tail-Guard-Fairing-p33883460"
+        },
+        {
+          "number": "7",
+          "name": "R.H. Tail Guard Fairing",
+          "url": "https://www.easyparts.fr/R.H.-Tail-Guard-Fairing-p33883663"
+        },
+        {
+          "number": "7",
+          "name": "R.H. Tail Guard Fairing",
+          "url": "https://www.easyparts.fr/R.H.-Tail-Guard-Fairing-p33883461"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872445"
+        },
+        {
+          "number": "9",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33914580"
+        },
+        {
+          "number": "10",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33869579"
+        },
+        {
+          "number": "11",
+          "name": "L.H. Lower Body Panel",
+          "url": "https://www.easyparts.fr/L.H.-Lower-Body-Panel-p33881557"
+        },
+        {
+          "number": "12",
+          "name": "R.H. Lower Body Panel",
+          "url": "https://www.easyparts.fr/R.H.-Lower-Body-Panel-p33881558"
+        },
+        {
+          "number": "13",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33881534"
+        },
+        {
+          "number": "14",
+          "name": "Clignotant arrière gauche BENELLI TRK 502 2016-2024",
+          "url": "https://www.easyparts.fr/Clignotant-arri%C3%A8re-gauche-BENELLI-TRK-502-2016-2024-p33881559"
+        },
+        {
+          "number": "15",
+          "name": "Clignotant arrière droit BENELLI TRK 502 2016-2024",
+          "url": "https://www.easyparts.fr/Clignotant-arri%C3%A8re-droit-BENELLI-TRK-502-2016-2024-p33881560"
+        },
+        {
+          "number": "16",
+          "name": "Cover, Central",
+          "url": "https://www.easyparts.fr/Cover%2C-Central-p33883464"
+        },
+        {
+          "number": "17",
+          "name": "Rear Central Fairing",
+          "url": "https://www.easyparts.fr/Rear-Central-Fairing-p33883463"
+        },
+        {
+          "number": "18",
+          "name": "R.H. Sticker",
+          "url": "https://www.easyparts.fr/R.H.-Sticker-p33883664"
+        },
+        {
+          "number": "19",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33868418"
+        },
+        {
+          "number": "20",
+          "name": "L.H. Sticker",
+          "url": "https://www.easyparts.fr/L.H.-Sticker-p33883665"
+        },
+        {
+          "number": "21",
+          "name": "Front Seat Assy",
+          "url": "https://www.easyparts.fr/Front-Seat-Assy-p33883467"
+        },
+        {
+          "number": "21",
+          "name": "Seat",
+          "url": "https://www.easyparts.fr/Seat-p33883468"
+        },
+        {
+          "number": "22",
+          "name": "Rear Seat",
+          "url": "https://www.easyparts.fr/Rear-Seat-p33883469"
+        },
+        {
+          "number": "23",
+          "name": "Screw (Tef M6x14)",
+          "url": "https://www.easyparts.fr/Screw-(Tef-M6x14)-p33868427"
+        },
+        {
+          "number": "24",
+          "name": "L.H. Protection",
+          "url": "https://www.easyparts.fr/L.H.-Protection-p33881566"
+        },
+        {
+          "number": "25",
+          "name": "R.H. Protection",
+          "url": "https://www.easyparts.fr/R.H.-Protection-p33881567"
+        },
+        {
+          "number": "26",
+          "name": "Upper Fairing",
+          "url": "https://www.easyparts.fr/Upper-Fairing-p33883470"
+        },
+        {
+          "number": "27",
+          "name": "L.H. Frame Cover",
+          "url": "https://www.easyparts.fr/L.H.-Frame-Cover-p33881569"
+        },
+        {
+          "number": "28",
+          "name": "R.H. Frame Cover",
+          "url": "https://www.easyparts.fr/R.H.-Frame-Cover-p33881570"
+        },
+        {
+          "number": "29",
+          "name": "Sticker",
+          "url": "https://www.easyparts.fr/Sticker-p33883562"
+        },
+        {
+          "number": "30",
+          "name": "Screw (M6x22)",
+          "url": "https://www.easyparts.fr/Screw-(M6x22)-p33882735"
+        },
+        {
+          "number": "31",
+          "name": "Screw (M6x20)",
+          "url": "https://www.easyparts.fr/Screw-(M6x20)-p33877935"
+        },
+        {
+          "number": "32",
+          "name": "Spacer",
+          "url": "https://www.easyparts.fr/Spacer-p33881090"
+        },
+        {
+          "number": "33",
+          "name": "Engine Protection",
+          "url": "https://www.easyparts.fr/Engine-Protection-p33882783"
+        },
+        {
+          "number": "34",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33882784"
+        },
+        {
+          "number": "35",
+          "name": "Quik Fastening (M6)",
+          "url": "https://www.easyparts.fr/Quik-Fastening-(M6)-p33868423"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "diagramId": "248111",
+      "title": "Eclairage plaque immatriculation",
+      "system": "bodywork",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Eclairage-plaque-immatriculation-m34402-d248111",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248111.png",
+      "imagePath": "/diagrams/33-248111-eclairage-plaque-immatriculation.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Upper Fairing",
+          "url": "https://www.easyparts.fr/Upper-Fairing-p33936270"
+        },
+        {
+          "number": "2",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872432"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M6x8)",
+          "url": "https://www.easyparts.fr/Screw-(M6x8)-p33868439"
+        },
+        {
+          "number": "4",
+          "name": "Insert St4.2",
+          "url": "https://www.easyparts.fr/Insert-St4.2-p33874973"
+        },
+        {
+          "number": "5",
+          "name": "Screw (M5x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x12)-p33872431"
+        },
+        {
+          "number": "6",
+          "name": "Screw (M6x40)",
+          "url": "https://www.easyparts.fr/Screw-(M6x40)-p33877135"
+        },
+        {
+          "number": "7",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33882860"
+        },
+        {
+          "number": "8",
+          "name": "Number Plate Holder",
+          "url": "https://www.easyparts.fr/Number-Plate-Holder-p33882861"
+        },
+        {
+          "number": "9",
+          "name": "Vibration Damper Pad",
+          "url": "https://www.easyparts.fr/Vibration-Damper-Pad-p33872473"
+        },
+        {
+          "number": "10",
+          "name": "Reflector",
+          "url": "https://www.easyparts.fr/Reflector-p33872462"
+        },
+        {
+          "number": "11",
+          "name": "Reflector Bracket",
+          "url": "https://www.easyparts.fr/Reflector-Bracket-p33882862"
+        },
+        {
+          "number": "12",
+          "name": "Cover",
+          "url": "https://www.easyparts.fr/Cover-p33882863"
+        },
+        {
+          "number": "13",
+          "name": "Screw (M6x8)",
+          "url": "https://www.easyparts.fr/Screw-(M6x8)-p33868439"
+        },
+        {
+          "number": "15",
+          "name": "Rear Mudguard",
+          "url": "https://www.easyparts.fr/Rear-Mudguard-p33882864"
+        },
+        {
+          "number": "16",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872445"
+        },
+        {
+          "number": "17",
+          "name": "Screw (M6x14)",
+          "url": "https://www.easyparts.fr/Screw-(M6x14)-p33868840"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "diagramId": "248112",
+      "title": "Head-lights And Instr.",
+      "system": "bodywork",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Head-lights-And-Instr.-m34402-d248112",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248112.png",
+      "imagePath": "/diagrams/34-248112-head-lights-and-instr.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Complete Instrument Panel",
+          "url": "https://www.easyparts.fr/Complete-Instrument-Panel-p33883450"
+        },
+        {
+          "number": "2",
+          "name": "Screw (M5x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x12)-p33872431"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M5x16)",
+          "url": "https://www.easyparts.fr/Screw-(M5x16)-p33872753"
+        },
+        {
+          "number": "4",
+          "name": "Screw Hose Clamp",
+          "url": "https://www.easyparts.fr/Screw-Hose-Clamp-p33914580"
+        },
+        {
+          "number": "5",
+          "name": "Instrumentation Plate",
+          "url": "https://www.easyparts.fr/Instrumentation-Plate-p33874702"
+        },
+        {
+          "number": "6",
+          "name": "Quik Fastening",
+          "url": "https://www.easyparts.fr/Quik-Fastening-p33872432"
+        },
+        {
+          "number": "7",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33869579"
+        },
+        {
+          "number": "8",
+          "name": "Front Headlight",
+          "url": "https://www.easyparts.fr/Front-Headlight-p33874703"
+        },
+        {
+          "number": "9",
+          "name": "Feu arrière BENELLI TRK 502 2016-2024",
+          "url": "https://www.easyparts.fr/Feu-arri%C3%A8re-BENELLI-TRK-502-2016-2024-p33874704"
+        },
+        {
+          "number": "10",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33872528"
+        },
+        {
+          "number": "11",
+          "name": "Bulb (12v55w-H7)",
+          "url": "https://www.easyparts.fr/Bulb-(12v55w-H7)-p33878517"
+        },
+        {
+          "number": "12",
+          "name": "Nut (M6)",
+          "url": "https://www.easyparts.fr/Nut-(M6)-p33868136"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "diagramId": "248113",
+      "title": "Garde boue",
+      "system": "wheels",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Garde-boue-m34402-d248113",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248113.png",
+      "imagePath": "/diagrams/35-248113-garde-boue.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Front Mudguard (Black)",
+          "url": "https://www.easyparts.fr/Front-Mudguard-(Black)-p33883552"
+        },
+        {
+          "number": "2",
+          "name": "Sticker (Abs)",
+          "url": "https://www.easyparts.fr/Sticker-(Abs)-p33883553"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M5x0.8x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x0.8x12)-p33868846"
+        },
+        {
+          "number": "4",
+          "name": "Mudguard Support Plate",
+          "url": "https://www.easyparts.fr/Mudguard-Support-Plate-p33882887"
+        },
+        {
+          "number": "5",
+          "name": "Screw (M5x0.8x14)",
+          "url": "https://www.easyparts.fr/Screw-(M5x0.8x14)-p33907239"
+        },
+        {
+          "number": "6",
+          "name": "Screw (M5x12)",
+          "url": "https://www.easyparts.fr/Screw-(M5x12)-p33868437"
+        },
+        {
+          "number": "7",
+          "name": "Elastic Washer",
+          "url": "https://www.easyparts.fr/Elastic-Washer-p33882888"
+        },
+        {
+          "number": "8",
+          "name": "Washer",
+          "url": "https://www.easyparts.fr/Washer-p33874199"
+        },
+        {
+          "number": "9",
+          "name": "Quik Fastening (M5)",
+          "url": "https://www.easyparts.fr/Quik-Fastening-(M5)-p33868396"
+        },
+        {
+          "number": "10",
+          "name": "Inferior Mudguard",
+          "url": "https://www.easyparts.fr/Inferior-Mudguard-p33882889"
+        },
+        {
+          "number": "11",
+          "name": "Washer Nylon",
+          "url": "https://www.easyparts.fr/Washer-Nylon-p33872661"
+        },
+        {
+          "number": "12",
+          "name": "Bush T",
+          "url": "https://www.easyparts.fr/Bush-T-p33874196"
+        },
+        {
+          "number": "13",
+          "name": "Nut (M5)",
+          "url": "https://www.easyparts.fr/Nut-(M5)-p33875199"
+        },
+        {
+          "number": "14",
+          "name": "Reflector",
+          "url": "https://www.easyparts.fr/Reflector-p33874435"
+        },
+        {
+          "number": "15",
+          "name": "L.H. Rubber Seal Protector",
+          "url": "https://www.easyparts.fr/L.H.-Rubber-Seal-Protector-p33882890"
+        },
+        {
+          "number": "16",
+          "name": "R.H. Rubber Seal Protector",
+          "url": "https://www.easyparts.fr/R.H.-Rubber-Seal-Protector-p33882891"
+        },
+        {
+          "number": "17",
+          "name": "Mudguard Support Plate",
+          "url": "https://www.easyparts.fr/Mudguard-Support-Plate-p33882892"
+        },
+        {
+          "number": "18",
+          "name": "Screw (M6x15.2)",
+          "url": "https://www.easyparts.fr/Screw-(M6x15.2)-p33868422"
+        },
+        {
+          "number": "19",
+          "name": "Inner Shield",
+          "url": "https://www.easyparts.fr/Inner-Shield-p33882886"
+        },
+        {
+          "number": "20",
+          "name": "Sticker (Benelli)",
+          "url": "https://www.easyparts.fr/Sticker-(Benelli)-p33883554"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "diagramId": "248114",
+      "title": "Eletric System",
+      "system": "electrical",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Eletric-System-m34402-d248114",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248114.png",
+      "imagePath": "/diagrams/36-248114-eletric-system.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Horn",
+          "url": "https://www.easyparts.fr/Horn-p33882832"
+        },
+        {
+          "number": "2",
+          "name": "Screw (M8x20)",
+          "url": "https://www.easyparts.fr/Screw-(M8x20)-p33868105"
+        },
+        {
+          "number": "3",
+          "name": "Canbus Ecu",
+          "url": "https://www.easyparts.fr/Canbus-Ecu-p33882833"
+        },
+        {
+          "number": "4",
+          "name": "Voltage Regulator",
+          "url": "https://www.easyparts.fr/Voltage-Regulator-p33868425"
+        },
+        {
+          "number": "5",
+          "name": "Screw (M6x30)",
+          "url": "https://www.easyparts.fr/Screw-(M6x30)-p33876477"
+        },
+        {
+          "number": "6",
+          "name": "Relay Start",
+          "url": "https://www.easyparts.fr/Relay-Start-p33868440"
+        },
+        {
+          "number": "7",
+          "name": "Switch Off Engine Sensor",
+          "url": "https://www.easyparts.fr/Switch-Off-Engine-Sensor-p33868429"
+        },
+        {
+          "number": "8",
+          "name": "Injection Control Unit",
+          "url": "https://www.easyparts.fr/Injection-Control-Unit-p33873406"
+        },
+        {
+          "number": "9",
+          "name": "Elastic Belt",
+          "url": "https://www.easyparts.fr/Elastic-Belt-p33881583"
+        },
+        {
+          "number": "10",
+          "name": "Relay Bulb",
+          "url": "https://www.easyparts.fr/Relay-Bulb-p33873420"
+        },
+        {
+          "number": "11",
+          "name": "Flasher",
+          "url": "https://www.easyparts.fr/Flasher-p33868431"
+        },
+        {
+          "number": "12",
+          "name": "Diode",
+          "url": "https://www.easyparts.fr/Diode-p33868436"
+        },
+        {
+          "number": "13",
+          "name": "Locks Kit",
+          "url": "https://www.easyparts.fr/Locks-Kit-p33883435"
+        },
+        {
+          "number": "14",
+          "name": "Screw (M6x25)",
+          "url": "https://www.easyparts.fr/Screw-(M6x25)-p33868502"
+        },
+        {
+          "number": "15",
+          "name": "Screw (M8x16)",
+          "url": "https://www.easyparts.fr/Screw-(M8x16)-p33958159"
+        },
+        {
+          "number": "16",
+          "name": "Jack Usb",
+          "url": "https://www.easyparts.fr/Jack-Usb-p33882835"
+        },
+        {
+          "number": "17",
+          "name": "Cable Opening Seat",
+          "url": "https://www.easyparts.fr/Cable-Opening-Seat-p33882836"
+        },
+        {
+          "number": "18",
+          "name": "Vibration Damper Pad",
+          "url": "https://www.easyparts.fr/Vibration-Damper-Pad-p33883544"
+        },
+        {
+          "number": "19",
+          "name": "Main Wiring",
+          "url": "https://www.easyparts.fr/Main-Wiring-p33883545"
+        },
+        {
+          "number": "20",
+          "name": "Grounding Cable",
+          "url": "https://www.easyparts.fr/Grounding-Cable-p33873411"
+        },
+        {
+          "number": "21",
+          "name": "Battery Wiring",
+          "url": "https://www.easyparts.fr/Battery-Wiring-p33882838"
+        },
+        {
+          "number": "22",
+          "name": "Grounding Cable",
+          "url": "https://www.easyparts.fr/Grounding-Cable-p33873412"
+        },
+        {
+          "number": "24",
+          "name": "Pad",
+          "url": "https://www.easyparts.fr/Pad-p33871404"
+        },
+        {
+          "number": "25",
+          "name": "Clamp",
+          "url": "https://www.easyparts.fr/Clamp-p33873756"
+        },
+        {
+          "number": "27",
+          "name": "Rubber Hose Clamp",
+          "url": "https://www.easyparts.fr/Rubber-Hose-Clamp-p33873253"
+        },
+        {
+          "number": "28",
+          "name": "Fairlead",
+          "url": "https://www.easyparts.fr/Fairlead-p33868139"
+        },
+        {
+          "number": "29",
+          "name": "Band Battery",
+          "url": "https://www.easyparts.fr/Band-Battery-p33875182"
+        },
+        {
+          "number": "30",
+          "name": "Jack Obd",
+          "url": "https://www.easyparts.fr/Jack-Obd-p33868467"
+        },
+        {
+          "number": "31",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33882839"
+        },
+        {
+          "number": "32",
+          "name": "Rubber Pad",
+          "url": "https://www.easyparts.fr/Rubber-Pad-p33868430"
+        },
+        {
+          "number": "33",
+          "name": "Screw (M5x0.8x14)",
+          "url": "https://www.easyparts.fr/Screw-(M5x0.8x14)-p33907239"
+        },
+        {
+          "number": "34",
+          "name": "Key Blank",
+          "url": "https://www.easyparts.fr/Key-Blank-p33868453"
+        },
+        {
+          "number": "35",
+          "name": "Ignition Block",
+          "url": "https://www.easyparts.fr/Ignition-Block-p33883437"
+        },
+        {
+          "number": "36",
+          "name": "Bouchon d'essence BENELLI BN 302R 4T E4 2016-2019",
+          "url": "https://www.easyparts.fr/Bouchon-dessence-BENELLI-BN-302R-4T-E4-2016-2019-p33883438"
+        },
+        {
+          "number": "37",
+          "name": "Seat Lever",
+          "url": "https://www.easyparts.fr/Seat-Lever-p33868456"
+        },
+        {
+          "number": "38",
+          "name": "Seat Lock",
+          "url": "https://www.easyparts.fr/Seat-Lock-p33883439"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "diagramId": "248115",
+      "title": "Bracket For Side Bags",
+      "system": "chassis",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Bracket-For-Side-Bags-m34402-d248115",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248115.png",
+      "imagePath": "/diagrams/37-248115-bracket-for-side-bags.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Rear Frame",
+          "url": "https://www.easyparts.fr/Rear-Frame-p33883521"
+        },
+        {
+          "number": "2",
+          "name": "Screw (M10x25)",
+          "url": "https://www.easyparts.fr/Screw-(M10x25)-p33881574"
+        },
+        {
+          "number": "3",
+          "name": "Screw (M10x1.25x30)",
+          "url": "https://www.easyparts.fr/Screw-(M10x1.25x30)-p33872694"
+        },
+        {
+          "number": "4",
+          "name": "Nut (M10)",
+          "url": "https://www.easyparts.fr/Nut-(M10)-p33868332"
+        },
+        {
+          "number": "5",
+          "name": "Screw (M6x12)",
+          "url": "https://www.easyparts.fr/Screw-(M6x12)-p33883522"
+        },
+        {
+          "number": "6",
+          "name": "Spring Clamp",
+          "url": "https://www.easyparts.fr/Spring-Clamp-p33881578"
+        },
+        {
+          "number": "7",
+          "name": "Pin",
+          "url": "https://www.easyparts.fr/Pin-p33878573"
+        },
+        {
+          "number": "8",
+          "name": "Screw (M8x20)",
+          "url": "https://www.easyparts.fr/Screw-(M8x20)-p33874847"
+        },
+        {
+          "number": "9",
+          "name": "Screw (M8x45)",
+          "url": "https://www.easyparts.fr/Screw-(M8x45)-p33883523"
+        },
+        {
+          "number": "10",
+          "name": "Rear Carrier",
+          "url": "https://www.easyparts.fr/Rear-Carrier-p33883524"
+        },
+        {
+          "number": "11",
+          "name": "Bracket",
+          "url": "https://www.easyparts.fr/Bracket-p33883525"
+        },
+        {
+          "number": "13",
+          "name": "Plate",
+          "url": "https://www.easyparts.fr/Plate-p33881579"
+        },
+        {
+          "number": "14",
+          "name": "Top Case Base Plate Black Trk 502",
+          "url": "https://www.easyparts.fr/Top-Case-Base-Plate-Black-Trk-502-p33882854"
+        },
+        {
+          "number": "15",
+          "name": "2 Side Cases Trk502/502x With Logo",
+          "url": "https://www.easyparts.fr/2-Side-Cases-Trk502-502x-With-Logo-p33882855"
+        },
+        {
+          "number": "16",
+          "name": "3 Givi Bags Alu Trk502(X)",
+          "url": "https://www.easyparts.fr/3-Givi-Bags-Alu-Trk502(X)-p33882637"
+        },
+        {
+          "number": "17",
+          "name": "1 Top Case Benelli By Givi+Plate",
+          "url": "https://www.easyparts.fr/1-Top-Case-Benelli-By-Givi-Plate-p33915191"
+        },
+        {
+          "number": "18",
+          "name": "Kit Side Support Bags (Givi Trk502)",
+          "url": "https://www.easyparts.fr/Kit-Side-Support-Bags-(Givi-Trk502)-p33882858"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "diagramId": "248116",
+      "title": "Outils d'atelier",
+      "system": "service",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Outils-datelier-m34402-d248116",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248116.png",
+      "imagePath": "/diagrams/38-248116-outils-d-atelier.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Complete Tools Case",
+          "url": "https://www.easyparts.fr/Complete-Tools-Case-p33878308"
+        },
+        {
+          "number": "1",
+          "name": "Flywheel Cover Extractor",
+          "url": "https://www.easyparts.fr/Flywheel-Cover-Extractor-p33907271"
+        },
+        {
+          "number": "2",
+          "name": "Flywheel Cover Screwdriver",
+          "url": "https://www.easyparts.fr/Flywheel-Cover-Screwdriver-p33873138"
+        },
+        {
+          "number": "3",
+          "name": "Flywheel Fixer",
+          "url": "https://www.easyparts.fr/Flywheel-Fixer-p33873139"
+        },
+        {
+          "number": "4",
+          "name": "Magneto Puller",
+          "url": "https://www.easyparts.fr/Magneto-Puller-p33873140"
+        },
+        {
+          "number": "5",
+          "name": "Tool Lock Tensioner Chain",
+          "url": "https://www.easyparts.fr/Tool-Lock-Tensioner-Chain-p33873141"
+        },
+        {
+          "number": "6",
+          "name": "Key Clutch",
+          "url": "https://www.easyparts.fr/Key-Clutch-p33873142"
+        },
+        {
+          "number": "7",
+          "name": "Fixing Clamp",
+          "url": "https://www.easyparts.fr/Fixing-Clamp-p33873143"
+        },
+        {
+          "number": "9",
+          "name": "Clutch Clamping Jaw",
+          "url": "https://www.easyparts.fr/Clutch-Clamping-Jaw-p33873144"
+        },
+        {
+          "number": "10",
+          "name": "Key Locking Gear",
+          "url": "https://www.easyparts.fr/Key-Locking-Gear-p33876514"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "diagramId": "248117",
+      "title": "Kit entretien (service)",
+      "system": "service",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Kit-entretien-(service)-m34402-d248117",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248117.png",
+      "imagePath": "/diagrams/39-248117-kit-entretien-service.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Kit entretien BENELLI TRK 502X 4T E4-E5 2018-2022 (service)",
+          "url": "https://www.easyparts.fr/Kit-entretien-BENELLI-TRK-502X-4T-E4-E5-2018-2022-(service)-p33868882"
+        },
+        {
+          "number": "2",
+          "name": "Filtre à huile BENELLI BN 302-600 4T E3-E4 2014-2019",
+          "url": "https://www.easyparts.fr/Filtre-%C3%A0-huile-BENELLI-BN-302-600-4T-E3-E4-2014-2019-p33868914"
+        },
+        {
+          "number": "3",
+          "name": "Elément filtre à air BENELLI TRK 502/ 502X 4T E4-E5 2017-2022",
+          "url": "https://www.easyparts.fr/El%C3%A9ment-filtre-%C3%A0-air-BENELLI-TRK-502-502X-4T-E4-E5-2017-2022-p33868919"
+        },
+        {
+          "number": "4",
+          "name": "Filtre à essence BENELLI motos 125-500-600-752 4T",
+          "url": "https://www.easyparts.fr/Filtre-%C3%A0-essence-BENELLI-motos-125-500-600-752-4T-p33868918"
+        },
+        {
+          "number": "5",
+          "name": "Bougie NGK CR8EB avec resistance",
+          "url": "https://www.easyparts.fr/Bougie-NGK-CR8EB-avec-resistance-p16503345"
+        },
+        {
+          "number": "6",
+          "name": "Joint torique vidange BENELLI motos 302-502-752-899-1130 4T",
+          "url": "https://www.easyparts.fr/Joint-torique-vidange-BENELLI-motos-302-502-752-899-1130-4T-p33868915"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "diagramId": "248118",
+      "title": "Kit chaîne (service)",
+      "system": "service",
+      "sourceUrl": "https://www.easyparts.fr/explodedview/Pi%C3%A8ces-dorigine-Benelli-TRK-502X-EFI-4T-ABS-E4-2018-2020-Kit-cha%C3%AEne-(service)-m34402-d248118",
+      "imageSourceUrl": "https://cdn-pics.easyparts.nl/drawings/TRK_502_X_E4_2018-2020_248118.png",
+      "imagePath": "/diagrams/40-248118-kit-chaine-service.png",
+      "parts": [
+        {
+          "number": "1",
+          "name": "Kit chaîne BENELLI TRK 502X 4T E4-E5 2018-2022 (service)",
+          "url": "https://www.easyparts.fr/Kit-cha%C3%AEne-BENELLI-TRK-502X-4T-E4-E5-2018-2022-(service)-p33868937"
+        },
+        {
+          "number": "2",
+          "name": "Pignon sortie boite",
+          "url": "https://www.easyparts.fr/Pignon-sortie-boite-p33868065"
+        },
+        {
+          "number": "3",
+          "name": "Couronne arrière Z.44",
+          "url": "https://www.easyparts.fr/Couronne-arri%C3%A8re-Z.44-p33873456"
+        },
+        {
+          "number": "4",
+          "name": "Chaîne de transmission 525SX-1X116",
+          "url": "https://www.easyparts.fr/Cha%C3%AEne-de-transmission-525SX-1X116-p33874276"
+        },
+        {
+          "number": "5",
+          "name": "Rondelle",
+          "url": "https://www.easyparts.fr/Rondelle-p33868064"
+        }
+      ]
+    }
+  ]
+}

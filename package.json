@@ -1,0 +1,21 @@
+{
+  "name": "visualisateur-moto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build && node scripts/copy-manual.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "prepare-assets": "node scripts/prepare-assets.mjs"
+  },
+  "dependencies": {
+    "lucide": "^0.468.0",
+    "three": "^0.166.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.166.0",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4"
+  }
+}

@@ -1,0 +1,26 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+
+# Local working files, screenshots, extracted runtimes and logs
+tmp/
+*.log
+*.tsbuildinfo
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Raw CAD working files are duplicated by optimized assets in public/models.
+Benelli TRK 502 X Parts/**/*.stl
+Benelli TRK 502 X Parts/**/*.step
+Benelli TRK 502 X Parts/**/*.glb
+Benelli TRK 502 X Parts/**/*.kcl
+Benelli TRK 502 X Parts/**/pieces.txt
+Benelli TRK 502 X Parts/**/Dessin *.png
+
+# Keep only the French manual used by the application.
+Benelli TRK 502 X Parts/TRK502 TRK502X Owners Manual.pdf
+
