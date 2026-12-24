@@ -9,6 +9,8 @@
     "sites:build": "npm run build && node scripts/prepare-sites.mjs",
     "pages:build": "tsc && vite build --base=/VisualisateurMoto/ && node scripts/copy-manual.mjs",
     "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "optimize-models": "node scripts/optimize-models.mjs",
     "prepare-assets": "node scripts/prepare-assets.mjs"
   },
   "dependencies": {
@@ -16,7 +18,14 @@
     "three": "^0.166.1"
   },
   "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "5",
+    "@fontsource/ibm-plex-mono": "5",
+    "@fontsource/saira-condensed": "5",
+    "@gltf-transform/core": "4",
+    "@gltf-transform/extensions": "4",
+    "@gltf-transform/functions": "4",
     "@types/three": "^0.166.0",
+    "meshoptimizer": "0.22",
     "typescript": "^5.5.3",
     "vite": "^5.3.4"
   }

@@ -6,21 +6,27 @@ technique 3D.
 
 ## Fonctions principales
 
-- prochaine intervention calculée depuis le kilométrage enregistré ;
-- tableau constructeur complet de 54 opérations ;
-- conseils d'entretien issus du manuel utilisateur français ;
+- échéances calculées depuis le kilométrage et les dates notés : 29 opérations
+  du plan constructeur, retards compris ;
+- tableau constructeur complet de 54 lignes ;
+- assistant de recherche dans le manuel, le catalogue et le carnet : chaque
+  réponse cite sa page, aucun texte n'est généré ;
+- journal des interventions, modifiable, avec export et import d'une sauvegarde ;
 - contrôle rapide avant départ ;
-- journal local des interventions ;
-- vues 3D moto, éclatée et électrique ;
-- catalogue de pièces et liens vers les assemblages concernés ;
-- interface responsive pour ordinateur et téléphone.
+- atelier : dessins constructeur, modèles 3D à écarter, schéma électrique ;
+- consultation hors ligne après une première visite. Un modèle 3D est
+  disponible hors ligne une fois ouvert ; le PDF du manuel demande le réseau.
 
-Les données personnelles du carnet sont conservées dans le stockage local du
-navigateur. Aucun compte ni serveur n'est nécessaire.
+Les données du carnet restent dans le stockage local du navigateur : elles ne
+passent pas d'un appareil à l'autre et disparaissent si ce stockage est effacé.
+L'export du journal sert de copie de sécurité. Aucun compte ni serveur n'est
+nécessaire.
+
+Les modèles 3D ont une forme indicative. Ils ne servent pas à prendre une cote.
 
 ## Démarrage
 
-Prérequis : Node.js 20+ et pnpm.
+Prérequis : Node.js 22.6+ et pnpm 9.
 
 ```bash
 pnpm install
@@ -38,6 +44,16 @@ pnpm preview
 
 Le build copie également le manuel utilisateur français dans `dist`.
 
+## Tests
+
+```bash
+pnpm test
+```
+
+Ils couvrent le calcul des échéances, les données du plan, le carnet et sa
+sauvegarde, et les réponses de l'assistant. Le déploiement les exécute avant de
+construire le site.
+
 ## Sources techniques
 
 Le plan d'entretien est repris des pages PDF 244 à 250 du manuel français
@@ -50,5 +66,5 @@ Benelli TRK 502 / TRK 502 X :
 
 Les fichiers CAD de travail non optimisés ne sont pas versionnés en raison de
 leur volume. Les modèles GLB nécessaires à l'application sont disponibles dans
-`public/models`.
-
+`public/models`. Après un
+ajout ou un remplacement, `pnpm optimize-models` les compresse.

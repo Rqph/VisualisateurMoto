@@ -6,13 +6,20 @@ export type MaintenanceItem = {
   category: string;
   action: MaintenanceAction;
   details: string;
+  /** Intervalle entre deux passages, en kilomètres. */
   intervalKm?: number;
-  intervalMonths?: number;
+  /** Premier passage lorsqu'il diffère de `intervalKm`. */
   scheduleOffsetKm?: number;
+  /** Passage unique du tableau, sans répétition précisée par le manuel. */
+  fixedKm?: number;
+  intervalMonths?: number;
+  /** Prévu à tous les coupons : noter un coupon vaut pour cette opération. */
+  includedInCoupon?: boolean;
   condition?: string;
   professional?: boolean;
   criticality: 'safety' | 'important' | 'routine';
-  sourcePages: string;
+  /** Pages du PDF français. La page principale vient en premier. */
+  pages: number[];
   diagramIds: string[];
 };
 
@@ -23,27 +30,19 @@ export type MaintenanceAdvice = {
   body: string;
   frequency: string;
   warning?: string;
-  sourcePages: string;
-};
-
-export type PeriodicChecklistRow = {
-  number: number;
-  component: string;
-  operation: string;
-  cadence: string;
-  professional: boolean;
-  sourcePages: string;
+  pages: number[];
 };
 
 export const preRideChecks = [
-  { id: 'tires', label: 'Pneus', detail: 'Pression, état, profondeur' },
+  { id: 'tires', label: 'Pneus', detail: 'À froid : 220 kPa avant, 250 kPa arrière' },
   { id: 'chain', label: 'Chaîne', detail: 'Jeu 10–15 mm, lubrification' },
   { id: 'fluids', label: 'Niveaux', detail: 'Huile, frein, refroidissement' },
   { id: 'lights', label: 'Éclairage', detail: 'Feux, clignotants, stop, klaxon' }
 ] as const;
 
-// Le plan constructeur suit les coupons 1 000, 7 000, 13 000, 19 000 et
-// 25 000 km, puis reprend le même pas de 6 000 km.
+// Synthèse du tableau constructeur (src/periodic-checklist.ts, PDF 245 à 250).
+// Coupons à 1 000, 7 000, 13 000, 19 000 et 25 000 km, puis même pas de 6 000 km.
+// tests/maintenance.test.ts vérifie que cette synthèse ne contredit pas le tableau.
 export const maintenanceSchedule: MaintenanceItem[] = [
   {
     id: 'periodic-service',
@@ -56,7 +55,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     intervalMonths: 12,
     professional: true,
     criticality: 'important',
-    sourcePages: 'PDF 244–250 · Manuel 6-2 à 6-8',
+    pages: [244, 245, 250],
     diagramIds: ['248117']
   },
   {
@@ -64,11 +63,13 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Huile moteur',
     category: 'Moteur',
     action: 'Remplacer',
-    details: 'Contrôler le niveau tous les 500 km et avant chaque départ. Vidanger aux coupons.',
+    details: 'Vidanger à chaque coupon, et au moins une fois par an. Contrôler le niveau tous les 500 km et avant chaque départ.',
     intervalKm: 6000,
     scheduleOffsetKm: 1000,
+    intervalMonths: 12,
+    includedInCoupon: true,
     criticality: 'important',
-    sourcePages: 'PDF 244–245, 252–255 · Manuel 6-2/6-3, 6-10 à 6-13',
+    pages: [245, 253, 254],
     diagramIds: ['248091', '248117']
   },
   {
@@ -76,11 +77,13 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Filtre à huile',
     category: 'Moteur',
     action: 'Remplacer',
-    details: 'Remplacer la cartouche selon le tableau périodique, avec huile et joint adaptés.',
-    intervalKm: 12000,
+    details: 'Remplacer la cartouche à chaque coupon, avec la vidange, et au moins une fois par an.',
+    intervalKm: 6000,
     scheduleOffsetKm: 1000,
-    criticality: 'routine',
-    sourcePages: 'PDF 244–245, 252–255 · Manuel 6-2/6-3, 6-10 à 6-13',
+    intervalMonths: 12,
+    includedInCoupon: true,
+    criticality: 'important',
+    pages: [245, 253],
     diagramIds: ['248091', '248117']
   },
   {
@@ -88,23 +91,25 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Chaîne de transmission',
     category: 'Transmission',
     action: 'Lubrifier',
-    details: 'Contrôler le jeu, l’alignement et l’état. Nettoyer et lubrifier.',
+    details: 'Contrôler le jeu (10 à 15 mm), l’alignement et l’état. Nettoyer et lubrifier.',
     intervalKm: 500,
     condition: 'Également après chaque lavage, pluie ou roulage sur chaussée mouillée.',
+    includedInCoupon: true,
     criticality: 'safety',
-    sourcePages: 'PDF 244–245, 264–266 · Manuel 6-2/6-3, 6-22 à 6-24',
-    diagramIds: ['248101', '248118']
+    pages: [245, 264, 265, 266],
+    diagramIds: ['248118', '248101']
   },
   {
     id: 'brake-fluid',
     title: 'Liquide de frein et d’embrayage',
     category: 'Freinage',
     action: 'Remplacer',
-    details: 'Contrôler régulièrement le niveau et l’absence de fuite. Remplacer le liquide.',
+    details: 'Remplacer tous les 2 ans dans tous les cas, et au coupon des 25 000 km. Contrôler régulièrement le niveau et l’absence de fuite.',
+    intervalKm: 25000,
     intervalMonths: 24,
     professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 244–247, 262–264 · Manuel 6-2 à 6-5, 6-20 à 6-22',
+    pages: [246, 244, 263, 264],
     diagramIds: ['248102']
   },
   {
@@ -112,11 +117,11 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Durites de frein',
     category: 'Freinage',
     action: 'Remplacer',
-    details: 'Remplacer aussi immédiatement si elles sont craquelées ou endommagées.',
+    details: 'Remplacer tous les 4 ans, et immédiatement si elles sont craquelées ou endommagées.',
     intervalMonths: 48,
     professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 244–245 · Manuel 6-2/6-3',
+    pages: [244],
     diagramIds: ['248102']
   },
   {
@@ -128,9 +133,10 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     intervalKm: 6000,
     scheduleOffsetKm: 1000,
     condition: 'Remplacement selon l’usure.',
+    includedInCoupon: true,
     professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 246–247, 262–263 · Manuel 6-4/6-5, 6-20/6-21',
+    pages: [246, 262],
     diagramIds: ['248102']
   },
   {
@@ -143,34 +149,75 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     intervalMonths: 24,
     professional: true,
     criticality: 'important',
-    sourcePages: 'PDF 244–245, 255–257 · Manuel 6-2/6-3, 6-13 à 6-15',
-    diagramIds: ['248087', '248103']
+    pages: [245, 255, 256],
+    diagramIds: ['248103', '248087']
   },
   {
     id: 'air-filter',
     title: 'Filtre à air',
     category: 'Admission',
-    action: 'Contrôler',
-    details: 'Contrôler et remplacer selon le tableau.',
+    action: 'Remplacer',
+    details: 'Remplacer l’élément à chaque coupon à partir de 7 000 km.',
     intervalKm: 6000,
-    scheduleOffsetKm: 1000,
-    condition: 'Raccourcir l’intervalle en environnement poussiéreux ou humide.',
+    scheduleOffsetKm: 7000,
+    condition: 'Plus souvent en environnement poussiéreux ou humide.',
+    includedInCoupon: true,
+    professional: true,
+    criticality: 'important',
+    pages: [245, 257],
+    diagramIds: ['248096']
+  },
+  {
+    id: 'fuel-filter',
+    title: 'Filtre à essence',
+    category: 'Carburant',
+    action: 'Contrôler',
+    details: 'Contrôler à chaque coupon à partir de 7 000 km.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 7000,
+    includedInCoupon: true,
     professional: true,
     criticality: 'routine',
-    sourcePages: 'PDF 244–245, 257–258 · Manuel 6-2/6-3, 6-15/6-16',
-    diagramIds: ['248096']
+    pages: [245],
+    diagramIds: ['248097']
+  },
+  {
+    id: 'fuel-filter-replace',
+    title: 'Filtre à essence · remplacement',
+    category: 'Carburant',
+    action: 'Remplacer',
+    details: 'Remplacement prévu au 4e coupon.',
+    fixedKm: 19000,
+    professional: true,
+    criticality: 'important',
+    pages: [245],
+    diagramIds: ['248097']
   },
   {
     id: 'spark-plugs',
     title: 'Bougies',
     category: 'Allumage',
     action: 'Contrôler',
-    details: 'Contrôler l’état, nettoyer et régler l’écartement 0,7–0,8 mm. Remplacer si nécessaire.',
+    details: 'Contrôler l’état, nettoyer et régler l’écartement à 0,7–0,8 mm.',
     intervalKm: 6000,
-    scheduleOffsetKm: 1000,
+    scheduleOffsetKm: 7000,
+    intervalMonths: 12,
+    includedInCoupon: true,
     professional: true,
     criticality: 'routine',
-    sourcePages: 'PDF 244–245, 250–252 · Manuel 6-2/6-3, 6-8 à 6-10',
+    pages: [245, 251],
+    diagramIds: ['248083']
+  },
+  {
+    id: 'spark-plugs-replace',
+    title: 'Bougies · remplacement',
+    category: 'Allumage',
+    action: 'Remplacer',
+    details: 'Remplacement prévu au 4e coupon. Bougie spécifiée : NGK CR8E, serrée à 15 N·m.',
+    fixedKm: 19000,
+    professional: true,
+    criticality: 'important',
+    pages: [245, 251],
     diagramIds: ['248083']
   },
   {
@@ -182,7 +229,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     intervalKm: 25000,
     professional: true,
     criticality: 'important',
-    sourcePages: 'PDF 246–247 · Manuel 6-4/6-5',
+    pages: [247, 258],
     diagramIds: ['248080', '248081']
   },
   {
@@ -190,11 +237,11 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Chaîne, patins et tendeur de distribution',
     category: 'Moteur',
     action: 'Contrôler',
-    details: 'Contrôler chaîne et patins ; remplacer le tendeur selon le tableau.',
+    details: 'Contrôler la chaîne et les patins, remplacer le tendeur.',
     intervalKm: 25000,
     professional: true,
     criticality: 'important',
-    sourcePages: 'PDF 246–247 · Manuel 6-4/6-5',
+    pages: [247],
     diagramIds: ['248080']
   },
   {
@@ -202,11 +249,12 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Durites du circuit carburant',
     category: 'Carburant',
     action: 'Remplacer',
-    details: 'Contrôler défauts et fuites aux coupons. Remplacer dans tous les cas.',
+    details: 'Remplacer tous les 3 ans dans tous les cas, et au coupon des 25 000 km. Contrôler défauts et fuites aux coupons.',
+    intervalKm: 25000,
     intervalMonths: 36,
     professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 246–247 · Manuel 6-4/6-5',
+    pages: [246],
     diagramIds: ['248097']
   },
   {
@@ -214,11 +262,24 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Roulements de roues',
     category: 'Partie-cycle',
     action: 'Contrôler',
-    details: 'Contrôler selon le tableau ; remplacement constructeur à 40 000 km.',
-    intervalKm: 19000,
+    details: 'Contrôler le jeu et la rotation des roues aux coupons des 13 000 et 25 000 km.',
+    intervalKm: 12000,
+    scheduleOffsetKm: 13000,
     professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 246–247 · Manuel 6-4/6-5',
+    pages: [247, 270],
+    diagramIds: ['248093', '248094']
+  },
+  {
+    id: 'wheel-bearings-replace',
+    title: 'Roulements de roues · remplacement',
+    category: 'Partie-cycle',
+    action: 'Remplacer',
+    details: 'Remplacer les roulements avant et arrière.',
+    intervalKm: 40000,
+    professional: true,
+    criticality: 'safety',
+    pages: [247],
     diagramIds: ['248093', '248094']
   },
   {
@@ -230,20 +291,46 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     intervalKm: 25000,
     professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 246–247 · Manuel 6-4/6-5',
+    pages: [247],
+    diagramIds: ['248092']
+  },
+  {
+    id: 'fork-oil',
+    title: 'Huile de fourche',
+    category: 'Partie-cycle',
+    action: 'Remplacer',
+    details: 'Remplacement prévu au 3e coupon, contrôle au 4e.',
+    fixedKm: 13000,
+    professional: true,
+    criticality: 'important',
+    pages: [248],
     diagramIds: ['248092']
   },
   {
     id: 'steering',
-    title: 'Direction et roulements de direction',
+    title: 'Serrage de la direction',
     category: 'Partie-cycle',
-    action: 'Contrôler',
-    details: 'Contrôler, régler et serrer au couple prescrit.',
+    action: 'Serrer',
+    details: 'Contrôler le jeu et serrer au couple prescrit.',
     intervalKm: 6000,
     scheduleOffsetKm: 1000,
+    intervalMonths: 12,
+    includedInCoupon: true,
     professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 246–247 · Manuel 6-4/6-5',
+    pages: [247, 269, 270],
+    diagramIds: ['248092', '248104']
+  },
+  {
+    id: 'steering-bearings',
+    title: 'Roulements de direction',
+    category: 'Partie-cycle',
+    action: 'Contrôler',
+    details: 'Contrôler les roulements. Le tableau les coche aussi aux coupons des 13 000 et 25 000 km.',
+    intervalKm: 19000,
+    professional: true,
+    criticality: 'safety',
+    pages: [247, 269],
     diagramIds: ['248092', '248104']
   },
   {
@@ -251,11 +338,14 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Suspensions avant et arrière',
     category: 'Partie-cycle',
     action: 'Contrôler',
-    details: 'Contrôler le fonctionnement et l’absence de fuites avant utilisation et aux coupons.',
+    details: 'Contrôler le fonctionnement et l’absence de fuites aux coupons, et avant utilisation pour l’arrière.',
     intervalKm: 6000,
     scheduleOffsetKm: 1000,
+    intervalMonths: 12,
+    includedInCoupon: true,
+    professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 248–249 · Manuel 6-6/6-7',
+    pages: [248, 269],
     diagramIds: ['248092', '248101']
   },
   {
@@ -263,10 +353,23 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     title: 'Pneus et roues',
     category: 'Partie-cycle',
     action: 'Contrôler',
-    details: 'Contrôler pression, usure, dommages, voile et état des rayons avant chaque utilisation.',
+    details: 'Contrôler pression, usure (1,6 mm minimum), dommages et voile.',
     condition: 'Avant chaque utilisation et tout long trajet ; mesurer la pression à froid.',
     criticality: 'safety',
-    sourcePages: 'PDF 248–250, 259–261 · Manuel 6-6 à 6-8, 6-17 à 6-19',
+    pages: [248, 258, 259],
+    diagramIds: ['248093', '248094']
+  },
+  {
+    id: 'spokes',
+    title: 'Rayons de roues',
+    category: 'Partie-cycle',
+    action: 'Contrôler',
+    details: 'Contrôler la tension des rayons, un coupon sur deux.',
+    intervalKm: 12000,
+    scheduleOffsetKm: 1000,
+    professional: true,
+    criticality: 'safety',
+    pages: [250],
     diagramIds: ['248093', '248094']
   },
   {
@@ -277,10 +380,13 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     details: 'Contrôler fonctionnement et état ; régler les jeux et lubrifier les articulations.',
     intervalKm: 6000,
     scheduleOffsetKm: 1000,
+    intervalMonths: 12,
     condition: 'Contrôle fonctionnel avant chaque départ.',
+    includedInCoupon: true,
+    professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 246–247, 266–269 · Manuel 6-4/6-5, 6-24 à 6-27',
-    diagramIds: ['248105', '248106', '248108']
+    pages: [246, 258, 260, 266, 267],
+    diagramIds: ['248108', '248105', '248106']
   },
   {
     id: 'stands',
@@ -290,8 +396,11 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     details: 'Contrôler le fonctionnement et lubrifier les articulations si nécessaire.',
     intervalKm: 6000,
     scheduleOffsetKm: 1000,
+    intervalMonths: 12,
+    includedInCoupon: true,
+    professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 248–249, 268–269 · Manuel 6-6/6-7, 6-26/6-27',
+    pages: [248, 268],
     diagramIds: ['248107']
   },
   {
@@ -302,9 +411,12 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     details: 'Contrôler feux, signaux, klaxon, interrupteurs, connexions batterie et faisceau.',
     intervalKm: 6000,
     scheduleOffsetKm: 1000,
+    intervalMonths: 12,
+    includedInCoupon: true,
+    professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 248–249 · Manuel 6-6/6-7',
-    diagramIds: ['248111', '248112', '248114']
+    pages: [249],
+    diagramIds: ['248114', '248111', '248112']
   },
   {
     id: 'fasteners',
@@ -314,9 +426,11 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     details: 'Contrôler que tous les écrous, boulons et vis sont correctement serrés.',
     intervalKm: 6000,
     scheduleOffsetKm: 1000,
+    intervalMonths: 12,
+    includedInCoupon: true,
     professional: true,
     criticality: 'safety',
-    sourcePages: 'PDF 250 · Manuel 6-8',
+    pages: [250],
     diagramIds: ['248104']
   }
 ];
@@ -328,7 +442,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     title: 'Raccourcir les intervalles si l’usage est sévère',
     body: 'Les fréquences du tableau correspondent à une conduite normale. Le climat, le terrain, la poussière, l’humidité et l’usage peuvent imposer des contrôles plus rapprochés.',
     frequency: 'Selon l’usage',
-    sourcePages: 'PDF 243 · Manuel 6-1'
+    pages: [243]
   },
   {
     id: 'engine-off',
@@ -337,7 +451,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     body: 'Sauf indication contraire, arrêter le moteur. Les pièces mobiles, éléments électriques, surfaces chaudes et gaz d’échappement peuvent causer des blessures graves.',
     frequency: 'À chaque intervention',
     warning: 'Laisser refroidir freins, moteur et échappement avant de les toucher.',
-    sourcePages: 'PDF 243 · Manuel 6-1'
+    pages: [243]
   },
   {
     id: 'oil-level',
@@ -346,7 +460,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     body: 'Faire chauffer quelques minutes, couper le moteur, attendre la stabilisation puis lire le hublot. Le niveau doit rester entre minimum et maximum.',
     frequency: 'Avant chaque départ · niveau tous les 500 km',
     warning: 'Si le témoin d’huile ne s’éteint pas malgré un niveau correct, couper immédiatement le moteur.',
-    sourcePages: 'PDF 252–255 · Manuel 6-10 à 6-13'
+    pages: [252,254]
   },
   {
     id: 'oil-quality',
@@ -354,7 +468,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     title: 'Utiliser l’huile prescrite sans additif',
     body: 'Employer SAE 10W-50, API SJ / JASO MA2. Ne pas ajouter d’additif, ne pas utiliser d’huile diesel CD ni “Energy Conserving II”.',
     frequency: 'À chaque appoint ou vidange',
-    sourcePages: 'PDF 253–255 · Manuel 6-11 à 6-13'
+    pages: [254]
   },
   {
     id: 'coolant-cold',
@@ -363,7 +477,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     body: 'Lire le vase d’expansion moto droite. En dépannage seulement, utiliser de l’eau distillée ou douce puis rétablir rapidement le mélange antigel.',
     frequency: 'Avant départ et aux coupons',
     warning: 'Ne jamais retirer le bouchon du radiateur quand le moteur est chaud.',
-    sourcePages: 'PDF 255–257 · Manuel 6-13 à 6-15'
+    pages: [255]
   },
   {
     id: 'chain-clean',
@@ -372,7 +486,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     body: 'Utiliser le produit indiqué par le manuel (« pétrole ») et une brosse douce, essuyer puis appliquer un lubrifiant spécial chaîne à joints toriques.',
     frequency: 'Tous les 500 km, après lavage ou pluie',
     warning: 'Pas de vapeur, jet haute pression ni solvant agressif : les joints toriques seraient endommagés.',
-    sourcePages: 'PDF 264–266 · Manuel 6-22 à 6-24'
+    pages: [265,266]
   },
   {
     id: 'chain-stop',
@@ -381,7 +495,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     body: 'Bruits suspects, détente excessive ou fonctionnement irrégulier nécessitent un contrôle immédiat par un garage agréé.',
     frequency: 'Avant chaque départ',
     warning: 'Une chaîne en mauvais état ou mal réglée peut provoquer un accident.',
-    sourcePages: 'PDF 264–265 · Manuel 6-22/6-23'
+    pages: [264]
   },
   {
     id: 'brakes',
@@ -390,7 +504,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     body: 'Contrôler le niveau des réservoirs à l’horizontale et les témoins d’usure des plaquettes. Une baisse progressive peut signaler une fuite ou l’usure.',
     frequency: 'Avant chaque départ et aux coupons',
     warning: 'Le liquide peut abîmer peinture et plastiques. Faire remplacer les plaquettes par paire.',
-    sourcePages: 'PDF 261–264 · Manuel 6-19 à 6-22'
+    pages: [262,263]
   },
   {
     id: 'tires-cold',
@@ -398,7 +512,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     title: 'Mesurer la pression à froid',
     body: 'TRK 502 X : 220 kPa / 32 psi à l’avant et 250 kPa / 36 psi à l’arrière. Adapter la charge sans dépasser les limites du véhicule.',
     frequency: 'Avant chaque départ et long trajet',
-    sourcePages: 'PDF 259–261, 465–468 · Manuel 6-17 à 6-19, 8-1 à 8-4'
+    pages: [258,259]
   },
   {
     id: 'battery',
@@ -407,7 +521,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     body: 'La batterie est scellée. Garder les bornes propres et serrées. En immobilisation prolongée, la déposer, la charger et la conserver au frais et au sec.',
     frequency: 'Contrôle périodique et avant stockage',
     warning: 'Électrolyte corrosif et gaz explosifs : éloigner étincelles et flammes.',
-    sourcePages: 'PDF 272–275 · Manuel 6-30 à 6-33'
+    pages: [270,271]
   },
   {
     id: 'washing',
@@ -415,7 +529,7 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     title: 'Laver sans attaquer joints et roulements',
     body: 'Éviter produits acides, solvants agressifs, éponges abrasives et jet haute pression sur roulements, joints, chaîne, instruments et connectique.',
     frequency: 'À chaque nettoyage',
-    sourcePages: 'PDF 287–291 · Manuel 7-1 à 7-5'
+    pages: [277,278]
   },
   {
     id: 'storage',
@@ -423,63 +537,60 @@ export const maintenanceAdvice: MaintenanceAdvice[] = [
     title: 'Préparer une immobilisation longue',
     body: 'Nettoyer la moto, traiter le carburant, lubrifier, protéger les cylindres, ajuster les pneus, isoler les roues du sol et couvrir avec une housse respirante.',
     frequency: 'Avant plusieurs semaines d’arrêt',
-    sourcePages: 'PDF 291–293 · Manuel 7-5 à 7-7'
+    pages: [279,280]
+  },
+  {
+    id: 'chain-tension',
+    category: 'Transmission',
+    title: 'Mesurer puis régler la tension de la chaîne',
+    body: 'Moteur arrêté, moto sur la béquille arrière et au point mort : la flèche doit être de 10 à 15 mm. Pour régler, desserrer l’écrou d’axe et les contre-écrous, tourner les deux vis d’autant de chaque côté, puis resserrer l’axe à 100 N·m et les contre-écrous à 20 N·m.',
+    frequency: 'Avant chaque départ',
+    warning: 'Une chaîne trop tendue ou trop lâche peut patiner ou rompre. La distance doit être identique à gauche et à droite.',
+    pages: [264, 265]
+  },
+  {
+    id: 'oil-change',
+    category: 'Moteur',
+    title: 'Vidanger l’huile et changer la cartouche',
+    body: 'Moteur chauffé quelques minutes puis coupé, moto droite : retirer le bouchon de remplissage, la vis de vidange et son joint. Huiler le joint torique de la cartouche neuve et la serrer à 18 N·m. Remettre la vis avec un joint neuf à 22 N·m. Verser 2,9 L, ou 3,0 L avec changement du filtre, puis contrôler les fuites et le niveau.',
+    frequency: 'À chaque coupon et une fois par an',
+    warning: 'L’huile vidangée est chaude. Aucun objet ni saleté ne doit entrer dans le carter.',
+    pages: [253, 254]
+  },
+  {
+    id: 'brake-feel',
+    category: 'Freinage',
+    title: 'Ne pas rouler avec un levier de frein mou',
+    body: 'La garde à l’extrémité du levier de frein doit être nulle. Une sensation de mollesse peut signaler de l’air dans le circuit.',
+    frequency: 'Avant chaque départ',
+    warning: 'Dans ce cas, faire purger le circuit par un concessionnaire avant d’utiliser la moto.',
+    pages: [261]
+  },
+  {
+    id: 'fuses',
+    category: 'Électricité',
+    title: 'Remplacer un fusible grillé',
+    body: 'Les fusibles sont sous la selle du pilote. Couper le contact, poser un fusible neuf de même calibre, puis remettre le contact pour vérifier.',
+    frequency: 'En cas de panne électrique',
+    warning: 'Jamais de calibre supérieur : risque d’incendie. Si le fusible neuf grille aussitôt, faire contrôler l’installation.',
+    pages: [272]
+  },
+  {
+    id: 'no-start',
+    category: 'Panne',
+    title: 'Problème de démarrage du moteur',
+    body: 'Suivre l’ordre du manuel. 1. Carburant : vérifier le niveau. 2. Batterie : si le démarreur tourne lentement, contrôler les câbles et la faire recharger. 3. Allumage : déposer les bougies ; humides, les essuyer et régler l’écartement ou les remplacer ; sèches, faire contrôler la moto. 4. Compression : sans compression, faire contrôler la moto.',
+    frequency: 'En cas de panne',
+    warning: 'Pas de flamme ni d’étincelle près du circuit de carburant.',
+    pages: [274, 275]
+  },
+  {
+    id: 'overheating',
+    category: 'Panne',
+    title: 'Surchauffe du moteur',
+    body: 'Attendre que le moteur ait refroidi, puis contrôler le niveau du vase d’expansion et du radiateur. Niveau bas : chercher une fuite, puis faire l’appoint. Niveau correct : redémarrer, et faire contrôler le circuit si le moteur surchauffe encore.',
+    frequency: 'En cas de surchauffe',
+    warning: 'Ne jamais ouvrir le bouchon du radiateur à chaud : le liquide sous pression provoque de graves brûlures.',
+    pages: [276]
   }
-];
-
-export const periodicChecklist: PeriodicChecklistRow[] = [
-  { number: 1, component: 'Huile moteur', operation: 'Niveau / vidange', cadence: 'Niveau tous les 500 km ; vidange aux coupons', professional: false, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 2, component: 'Filtre à huile', operation: 'Remplacement', cadence: 'Selon les coupons constructeur', professional: false, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 3, component: 'Filtre à essence', operation: 'Contrôle / remplacement', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 4, component: 'Filtre à air', operation: 'Contrôle / remplacement', cadence: 'Aux coupons ; plus souvent en zone poussiéreuse ou humide', professional: true, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 5, component: 'Liquide de refroidissement', operation: 'Niveau / remplacement', cadence: 'Tous les 2 ans ou 13 000 km', professional: true, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 6, component: 'Circuit de refroidissement', operation: 'Niveau et recherche de fuites', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 7, component: 'Bougies', operation: 'Contrôle, nettoyage, écartement / remplacement', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 8, component: 'Chaîne de transmission', operation: 'Tension, alignement, nettoyage et lubrification', cadence: 'Tous les 500 km, après lavage ou pluie', professional: false, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 9, component: 'Couronne', operation: 'Contrôle / lubrification', cadence: 'Aux coupons ; remplacer avec la chaîne', professional: true, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 10, component: 'Pignon et rondelle d’arrêt', operation: 'Contrôle / remplacement', cadence: 'Aux coupons ; remplacer avec la chaîne', professional: true, sourcePages: 'PDF 244–245 · Manuel 6-2/6-3' },
-  { number: 11, component: 'Durites de carburant', operation: 'Contrôle des défauts et fuites / remplacement', cadence: 'Aux coupons ; remplacement tous les 3 ans', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 12, component: 'Liquide de frein / embrayage', operation: 'Niveau / remplacement', cadence: 'Contrôle aux coupons ; remplacement tous les 2 ans', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 13, component: 'Freins avant et arrière', operation: 'Fonctionnement, niveau et fuites', cadence: 'Avant départ et selon les coupons constructeur', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 14, component: 'Plaquettes de frein', operation: 'Contrôle / remplacement', cadence: 'Aux coupons ; remplacer à la limite d’usure', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 15, component: 'Patin de glissement de chaîne', operation: 'Contrôle / remplacement', cadence: 'Aux coupons ; remplacer à la limite d’usure', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 16, component: 'Patin de guidage de chaîne', operation: 'Contrôle / remplacement', cadence: 'Aux coupons ; remplacer à la limite d’usure', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 17, component: 'Poignée et câble d’accélérateur', operation: 'Fonctionnement, jeu et lubrification', cadence: 'Avant départ et selon les coupons constructeur', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 18, component: 'Commande d’embrayage', operation: 'Contrôle / réglage', cadence: 'Avant départ et selon les coupons constructeur', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 19, component: 'Corps de papillon', operation: 'Contrôle / réglage', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 20, component: 'Jeu aux soupapes', operation: 'Contrôle / réglage', cadence: 'Tous les 25 000 km', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 21, component: 'Chaîne de distribution', operation: 'Contrôle / remplacement', cadence: 'Tous les 25 000 km', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 22, component: 'Patins de chaîne de distribution', operation: 'Contrôle / remplacement', cadence: 'Avec la chaîne et au plus tard tous les 25 000 km', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 23, component: 'Tendeur de chaîne de distribution', operation: 'Contrôle / remplacement', cadence: 'Avec la chaîne et au plus tard tous les 25 000 km', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 24, component: 'Frette et canot de direction', operation: 'Contrôle / réglage / serrage', cadence: 'Selon les coupons constructeur et contrôle annuel', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 25, component: 'Roulements de direction', operation: 'Contrôle', cadence: 'Tous les 19 000 km', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 26, component: 'Roulements de roues', operation: 'Contrôle / remplacement', cadence: 'Contrôle aux coupons ; remplacement à 40 000 km', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 27, component: 'Coussinets de fourche', operation: 'Contrôle / remplacement', cadence: 'Tous les 25 000 km', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 28, component: 'Bras oscillant', operation: 'Fonctionnement et jeu', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 246–247 · Manuel 6-4/6-5' },
-  { number: 29, component: 'Suspension avant', operation: 'Fonctionnement et absence de fuites', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 30, component: 'Huile de suspension avant', operation: 'Contrôle / remplacement', cadence: 'Selon le tableau constructeur', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 31, component: 'Suspension arrière', operation: 'Fonctionnement et absence de fuites', cadence: 'Avant chaque utilisation et aux coupons', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 32, component: 'Roues', operation: 'Voile et dommages', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 33, component: 'Pneus', operation: 'Usure, dommages et pression', cadence: 'Avant chaque utilisation et aux coupons ; remplacer à la limite', professional: false, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 34, component: 'Béquilles latérale et centrale', operation: 'Fonctionnement / lubrification', cadence: 'Selon les coupons constructeur', professional: false, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 35, component: 'Contacteur de béquille latérale', operation: 'Contrôle fonctionnel', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 36, component: 'Feux, signaux et interrupteurs', operation: 'Contrôle fonctionnel', cadence: 'Selon les coupons constructeur et contrôle annuel', professional: false, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 37, component: 'Phare avant', operation: 'Fonctionnement / réglage', cadence: 'Aux coupons ; réglage à chaque changement d’assiette', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 38, component: 'Klaxon', operation: 'Contrôle fonctionnel', cadence: 'Selon les coupons constructeur', professional: false, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 39, component: 'Instruments', operation: 'Contrôle fonctionnel', cadence: 'Selon les coupons constructeur', professional: false, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 40, component: 'Branchements de batterie', operation: 'Contrôle fonctionnel et serrage', cadence: 'Selon les coupons constructeur', professional: false, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 41, component: 'Installation électrique', operation: 'Contrôle fonctionnel', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 42, component: 'Interrupteur de démarrage', operation: 'Contrôle fonctionnel', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 43, component: 'Électroventilateur', operation: 'Contrôle fonctionnel', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 44, component: 'Injection électronique', operation: 'Ralenti et synchronisation', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 45, component: 'Carburation / CO', operation: 'Contrôle / réglage', cadence: 'Tous les 13 000 km', professional: true, sourcePages: 'PDF 248–249 · Manuel 6-6/6-7' },
-  { number: 46, component: 'Fixations de la partie-cycle', operation: 'Contrôle du serrage', cadence: 'À chaque coupon et contrôle annuel', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' },
-  { number: 47, component: 'Vis coupe-huile', operation: 'Contrôle du couple', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' },
-  { number: 48, component: 'Vis de couvercle d’embrayage', operation: 'Contrôle du couple', cadence: 'Selon les coupons constructeur', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' },
-  { number: 49, component: 'Catalyseur', operation: 'Défauts et fuites', cadence: 'Aux coupons ; remplacer seulement en cas de dysfonctionnement', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' },
-  { number: 50, component: 'Canister', operation: 'Défauts et fuites', cadence: 'Aux coupons ; remplacer seulement en cas de dysfonctionnement', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' },
-  { number: 51, component: 'Circuit frein / embrayage', operation: 'Défauts et fuites', cadence: 'Selon les coupons constructeur et contrôle annuel', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' },
-  { number: 52, component: 'Parties et câbles mobiles', operation: 'Contrôle / remplacement', cadence: 'Aux coupons ; remplacer si endommagé', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' },
-  { number: 53, component: 'Filtre d’aspiration d’huile', operation: 'Contrôle / remplacement', cadence: 'Selon le tableau constructeur', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' },
-  { number: 54, component: 'Rayons de roues avant / arrière', operation: 'Contrôle et tension', cadence: 'Selon le tableau constructeur', professional: true, sourcePages: 'PDF 250 · Manuel 6-8' }
 ];

@@ -87,7 +87,7 @@ summary:focus-visible {
 
 .mark small {
   justify-self: end;
-  font: 600 7px/1 var(--mono);
+  font: 600 11px/1 var(--mono);
 }
 
 .mark::after {
@@ -122,13 +122,13 @@ summary:focus-visible {
 .brand-block p,
 .bike-identity small {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.04em;
 }
 
 .bike-status {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .bike-status span {
@@ -145,7 +145,7 @@ summary:focus-visible {
   min-height: 47px;
   border-radius: 0;
   color: #9da6a3;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.01em;
 }
 
@@ -167,7 +167,7 @@ summary:focus-visible {
   color: #fff;
   background: var(--benelli);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .mobile-more-trigger {
@@ -209,7 +209,7 @@ summary:focus-visible {
 
 .command-bar span {
   color: #8c9692;
-  font: 600 8px/1 var(--mono);
+  font: 600 11px/1 var(--mono);
   letter-spacing: 0.12em;
 }
 
@@ -228,7 +228,7 @@ summary:focus-visible {
   color: #121716;
   background: #f4f5f1;
   font-family: var(--display);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -305,7 +305,7 @@ summary:focus-visible {
   max-width: 620px;
   margin-top: 14px;
   color: var(--steel);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .diagnostic-state {
@@ -313,7 +313,7 @@ summary:focus-visible {
   flex-wrap: wrap;
   gap: 8px 18px;
   margin-top: 18px;
-  font: 600 8px/1 var(--mono);
+  font: 600 11px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -344,7 +344,7 @@ summary:focus-visible {
   position: absolute;
   top: 5px;
   right: 0;
-  font: 600 7px/1 var(--mono);
+  font: 600 11px/1 var(--mono);
   letter-spacing: 0.08em;
 }
 
@@ -409,12 +409,12 @@ summary:focus-visible {
 
 .section-kicker {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .service-type {
   color: var(--benelli);
-  font: 700 11px/1.2 var(--display);
+  font: 700 12px/1.2 var(--display);
 }
 
 .next-service h3 {
@@ -449,7 +449,7 @@ summary:focus-visible {
   border-radius: 0;
   background: var(--benelli);
   font-family: var(--display);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.02em;
 }
 
@@ -573,7 +573,7 @@ summary:focus-visible {
   min-width: 190px;
   padding: 18px 30px 18px 0;
   color: var(--steel);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .journal-summary strong {
@@ -617,13 +617,13 @@ summary:focus-visible {
   height: 30px;
   color: #fff;
   background: var(--benelli);
-  font: 600 9px/1 var(--mono);
+  font: 600 11px/1 var(--mono);
 }
 
 .journal-timeline time {
   padding-top: 7px;
   color: var(--steel);
-  font: 500 10px/1.3 var(--mono);
+  font: 500 12px/1.3 var(--mono);
 }
 
 .journal-timeline article > div:last-child {
@@ -633,7 +633,7 @@ summary:focus-visible {
 
 .journal-timeline article p {
   color: var(--benelli);
-  font: 600 9px/1 var(--mono);
+  font: 600 11px/1 var(--mono);
   text-transform: uppercase;
 }
 
@@ -648,7 +648,7 @@ summary:focus-visible {
   display: block;
   margin-top: 7px;
   color: var(--steel);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .journal-empty {
@@ -747,7 +747,7 @@ summary:focus-visible {
   border-left: 2px solid var(--benelli);
   color: #aeb6b5;
   background: rgba(13, 17, 16, 0.88);
-  font: 500 8px/1.3 var(--mono);
+  font: 500 11px/1.3 var(--mono);
 }
 
 .range-control input,
@@ -801,13 +801,13 @@ summary:focus-visible {
 
 .diagram-stage-meta span {
   color: #e5535d;
-  font: 600 8px/1 var(--mono);
+  font: 600 11px/1 var(--mono);
   letter-spacing: 0.08em;
 }
 
 .diagram-stage-meta strong {
   color: #cad0ce;
-  font: 600 12px/1 var(--display);
+  font: 600 13px/1 var(--display);
   text-transform: uppercase;
 }
 
@@ -846,60 +846,38 @@ summary:focus-visible {
   border-radius: 0;
 }
 
-.floating-assistant {
-  position: fixed;
-  z-index: 25;
-  right: 22px;
-  bottom: 22px;
-  display: none;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 1px solid #ef606b;
-  color: #fff;
-  background: var(--benelli);
-  box-shadow: 0 10px 25px rgba(67, 8, 14, 0.25);
-}
-
-.floating-assistant svg {
-  width: 20px;
-}
-
-.assistant-scrim {
-  position: fixed;
-  z-index: 50;
-  inset: 0;
-  visibility: hidden;
-  opacity: 0;
-  background: rgba(5, 8, 7, 0.58);
-  transition: opacity 180ms ease, visibility 180ms;
-}
-
-.assistant-scrim.open {
-  visibility: visible;
-  opacity: 1;
-}
-
 .assistant-drawer {
   position: fixed;
-  z-index: 51;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  display: grid;
+  inset: 0 0 0 auto;
   grid-template-rows: 76px 1fr auto;
   width: min(470px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
   color: #f3f4f0;
   background:
     linear-gradient(135deg, transparent 0 70%, rgba(197, 29, 43, 0.08) 70% 70.3%, transparent 70.3%),
     #111615;
   border-left: 1px solid #323936;
-  transform: translateX(102%);
-  transition: transform 240ms cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 
-.assistant-drawer.open {
-  transform: translateX(0);
+.assistant-drawer[open] {
+  display: grid;
+  animation: drawer-in 240ms cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.assistant-drawer::backdrop,
+.mobile-more-sheet::backdrop {
+  background: rgba(5, 8, 7, 0.58);
 }
 
 .assistant-drawer > header {
@@ -916,12 +894,12 @@ summary:focus-visible {
 }
 
 .assistant-drawer > header span {
-  font: 700 12px/1 var(--display);
+  font: 700 13px/1 var(--display);
 }
 
 .assistant-drawer > header small {
   color: #8f9995;
-  font: 500 8px/1 var(--mono);
+  font: 500 11px/1 var(--mono);
 }
 
 .assistant-drawer > header button,
@@ -975,7 +953,7 @@ summary:focus-visible {
   align-items: center;
   gap: 6px;
   color: #9da7a3;
-  font: 500 8px/1 var(--mono);
+  font: 500 11px/1 var(--mono);
 }
 
 .assistant-provenance svg {
@@ -1025,7 +1003,7 @@ summary:focus-visible {
   display: block;
   margin-bottom: 8px;
   color: #8f9995;
-  font: 500 8px/1 var(--mono);
+  font: 500 11px/1 var(--mono);
   letter-spacing: 0.08em;
 }
 
@@ -1114,7 +1092,7 @@ summary:focus-visible {
     height: 68px;
     min-height: 68px;
     font-family: var(--display);
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .primary-nav .secondary-destination {
@@ -1182,14 +1160,14 @@ summary:focus-visible {
 
   .diagnostic-copy > p:not(.eyebrow) {
     max-width: 330px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.4;
   }
 
   .diagnostic-state {
     max-width: 260px;
     gap: 7px 12px;
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .garage-bike-visual {
@@ -1467,10 +1445,6 @@ summary:focus-visible {
     min-height: 70px;
   }
 
-  .floating-assistant {
-    display: none;
-  }
-
   .assistant-drawer {
     grid-template-rows: 64px 1fr auto;
   }
@@ -1483,27 +1457,18 @@ summary:focus-visible {
     font-size: 34px;
   }
 
-  .mobile-more-sheet {
+  .mobile-more-sheet[open] {
     position: fixed;
-    z-index: 45;
-    left: 0;
-    right: 0;
-    bottom: calc(68px + env(safe-area-inset-bottom));
+    inset: auto 0 0;
     display: grid;
-    visibility: hidden;
-    padding: 14px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 2px solid var(--benelli);
     color: #fff;
     background: #121716;
-    border-top: 2px solid var(--benelli);
-    opacity: 0;
-    transform: translateY(15px);
-    transition: 180ms ease;
-  }
-
-  .mobile-more-sheet.open {
-    visibility: visible;
-    opacity: 1;
-    transform: translateY(0);
   }
 
   .mobile-more-sheet > div {
@@ -1512,7 +1477,7 @@ summary:focus-visible {
     justify-content: space-between;
     min-height: 46px;
     color: #9ba5a1;
-    font: 600 9px/1 var(--mono);
+    font: 600 11px/1 var(--mono);
   }
 
   .mobile-more-sheet > button {
@@ -1544,12 +1509,662 @@ summary:focus-visible {
 
   .mobile-more-sheet > button small {
     color: #8f9995;
-    font-size: 10px;
+    font-size: 12px;
+  }
+}
+
+/* ---------------------------------------------------------------- États et liens */
+
+[hidden] {
+  display: none !important;
+}
+
+/* La glace de l'assistant ne se voit que sur fond sombre. */
+.workspace :focus-visible,
+.app-dialog :focus-visible {
+  outline-color: var(--benelli);
+}
+
+.command-bar :focus-visible,
+.stage :focus-visible {
+  outline-color: var(--assistant-ice);
+}
+
+.manual-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line-dark);
+  text-underline-offset: 3px;
+}
+
+.manual-link:hover {
+  color: var(--benelli);
+  text-decoration-color: currentColor;
+}
+
+/* ---------------------------------------------------------------- Briefing */
+
+/* Fond opaque : la photo détourée s'y mélange au lieu de montrer son cadre blanc. */
+.garage-header {
+  background: var(--cellulose);
+}
+
+.diagnostic-state button {
+  padding: 0;
+  color: var(--benelli);
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.odometer-button.to-confirm {
+  background: var(--service-amber-pale);
+  border-left-color: var(--service-amber);
+}
+
+.pre-ride-list label {
+  grid-template-columns: 24px 1fr;
+}
+
+/* ---------------------------------------------------------------- Plan */
+
+.maintenance-row .maintenance-status span,
+.maintenance-row.upcoming .maintenance-status span,
+.maintenance-row.usage .maintenance-status span,
+.maintenance-row.done .maintenance-status span {
+  background: var(--line-dark);
+}
+
+.maintenance-row.unknown .maintenance-status span {
+  border: 2px solid var(--service-amber);
+  background: transparent;
+}
+
+.maintenance-row.due .maintenance-status span,
+.maintenance-row.soon .maintenance-status span {
+  background: var(--service-amber);
+}
+
+.maintenance-row.overdue .maintenance-status span {
+  background: var(--fault-red);
+}
+
+.maintenance-row.upcoming .maintenance-due strong,
+.maintenance-row.usage .maintenance-due strong,
+.maintenance-row.unknown .maintenance-due strong,
+.maintenance-row.done .maintenance-due strong {
+  color: var(--graphite);
+}
+
+.maintenance-due span:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Atelier */
+
+.diagram-stage > a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  cursor: zoom-in;
+}
+
+.diagram-active .viewport {
+  visibility: hidden;
+}
+
+.range-control input:disabled {
+  opacity: 0.35;
+}
+
+.assembly-empty {
+  padding: 18px 14px;
+  color: var(--steel);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.part-row > svg {
+  width: 14px;
+  margin-left: auto;
+  color: var(--steel);
+}
+
+.selection-panel .parts-header {
+  margin-top: 14px;
+}
+
+/* ---------------------------------------------------------------- Journal */
+
+.journal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.journal-bar .journal-summary {
+  border-bottom: 0;
+}
+
+.journal-tools {
+  display: flex;
+  gap: 22px;
+  padding-right: clamp(28px, 4vw, 62px);
+}
+
+.journal-tools .text-action {
+  min-height: 44px;
+}
+
+.journal-node i {
+  width: 12px;
+  height: 12px;
+  margin-top: 9px;
+  border: 3px solid var(--benelli);
+  border-radius: 50%;
+}
+
+.journal-note {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.journal-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.journal-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0;
+  color: var(--steel);
+  background: transparent;
+  font-size: 13px;
+}
+
+.journal-actions button:hover {
+  color: var(--benelli);
+}
+
+.journal-actions svg {
+  width: 14px;
+}
+
+/* ---------------------------------------------------------------- Dossier */
+
+.schedule-legend {
+  grid-template-columns: 1fr 1fr 1.5fr;
+}
+
+.manual-schedule {
+  overflow-x: auto;
+}
+
+.manual-schedule table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.manual-schedule th,
+.manual-schedule td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.manual-schedule thead th {
+  border-bottom-color: var(--graphite);
+  color: var(--steel);
+  font: 600 12px/1.2 var(--mono);
+}
+
+.manual-schedule tbody th,
+.manual-schedule thead th:nth-child(2) {
+  min-width: 250px;
+  text-align: left;
+}
+
+.manual-schedule tbody th {
+  font-size: 15px;
+}
+
+.manual-schedule tbody th small {
+  display: block;
+  margin-top: 3px;
+  color: var(--steel);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.manual-schedule td {
+  font-family: var(--mono);
+}
+
+.manual-schedule td a {
+  display: inline-block;
+  padding: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.manual-schedule abbr {
+  text-decoration: none;
+}
+
+.code-R {
+  color: #fff;
+  background: var(--benelli);
+  font-weight: 600;
+}
+
+.code-T {
+  background: var(--service-amber-pale);
+  font-weight: 600;
+}
+
+.code-none {
+  color: var(--line-dark);
+}
+
+.manual-group small {
+  display: block;
+  margin-top: 10px;
+  color: var(--steel);
+}
+
+/* ---------------------------------------------------------------- Dialogues */
+
+.form-error {
+  color: var(--fault-red) !important;
+  font-weight: 700;
+}
+
+.form-error:empty,
+.service-hint:empty {
+  display: none;
+}
+
+.service-dialog select,
+.service-dialog input,
+.service-dialog textarea,
+.search-box input,
+.schedule-search input,
+.assistant-question input {
+  font-size: 16px;
+}
+
+.app-dialog .primary-action,
+.app-dialog .text-action {
+  min-height: 44px;
+}
+
+.toast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 14px 18px;
+  border-left: 3px solid var(--benelli);
+  color: #f3f4f0;
+  background: #121716;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  font-size: 14px;
+  line-height: 1.4;
+  transform: translateX(-50%);
+}
+
+.toast button {
+  min-height: 32px;
+  color: var(--assistant-ice);
+  background: transparent;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- Assistant */
+
+.assistant-asked {
+  margin-bottom: 18px;
+  color: #9da7a3;
+  font-size: 14px;
+}
+
+.assistant-body .assistant-asked + h2 {
+  margin-top: 0;
+}
+
+.assistant-body > div > .assistant-text {
+  margin-top: 16px;
+  padding-left: 18px;
+  border-left: 2px solid var(--benelli);
+  color: #d5dad7;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.assistant-warning,
+.assistant-source {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  margin-top: 18px;
+  color: #f0d9a8;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.assistant-source {
+  color: #9da7a3;
+}
+
+.assistant-warning svg,
+.assistant-source svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.assistant-source .manual-link:hover {
+  color: #fff;
+}
+
+.assistant-parts {
+  display: grid;
+  gap: 2px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assistant-parts li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  min-height: 40px;
+  border-bottom: 1px solid #2e3532;
+}
+
+.assistant-parts span {
+  color: #9da7a3;
+  font: 500 13px/1 var(--mono);
+}
+
+.assistant-parts a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.assistant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.assistant-actions button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #53605c;
+  color: #f3f4f0;
+  background: transparent;
+  font-weight: 700;
+}
+
+.assistant-actions button:hover {
+  background: #1b211f;
+}
+
+.assistant-prompts .eyebrow {
+  margin-bottom: 10px;
+}
+
+/* ---------------------------------------------------------------- Téléphone */
+
+@media (max-width: 760px) {
+  .command-bar .assistant-trigger {
+    width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .command-bar .assistant-trigger span {
+    display: none;
+  }
+
+  /* Le compteur prend sa propre ligne au lieu de recouvrir le titre. */
+  .garage-header .odometer-button {
+    position: relative;
+    top: auto;
+    right: auto;
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: auto;
+    margin-top: 18px;
+    padding: 8px 14px;
+  }
+
+  .garage-header .odometer-button > span {
+    display: block;
+  }
+
+  .diagnostic-copy {
+    padding-right: 0;
+  }
+
+  .diagnostic-state {
+    max-width: none;
+  }
+
+  .garage-bike-visual {
+    pointer-events: none;
+  }
+
+  .journal-bar {
+    display: block;
+  }
+
+  .journal-tools {
+    padding: 0 16px 10px;
+  }
+
+  .schedule-legend {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .manual-schedule tbody th,
+  .manual-schedule thead th:nth-child(2) {
+    position: sticky;
+    left: 0;
+    min-width: 170px;
+    background: var(--cellulose);
+  }
+
+  .toast {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    width: calc(100vw - 32px);
+    justify-content: space-between;
+  }
+
+  .maintenance-actions button,
+  .service-actions .text-action {
+    min-height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .workshop-screen.active,
+  .assistant-drawer[open] {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Ajustements */
+
+.manual-link {
+  color: inherit;
+}
+
+.command-bar .assistant-trigger span {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.part-row {
+  grid-template-columns: 30px 1fr 16px;
+}
+
+.brand-block p {
+  white-space: nowrap;
+}
+
+.diagram-stage {
+  padding-top: 112px;
+}
+
+.diagram-stage-meta strong {
+  font-size: 15px;
+}
+
+.brand-block p {
+  font-family: var(--body);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.mode-switch button,
+.range-control span {
+  white-space: nowrap;
+}
+
+.stage .toolbar {
+  flex-wrap: wrap;
+}
+
+/* Une rangée de filtres se fait glisser ; une barre de défilement la cacherait à moitié. */
+.system-tabs {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.diagnostic-state button,
+.source-heading a {
+  padding-block: 8px;
+}
+
+@media (max-width: 760px) {
+  .primary-nav {
+    padding: 0;
+  }
+
+  /* Le fondu s'applique au bloc entier : l'opacité isolerait l'image de son fond. */
+  .garage-bike-visual {
+    mix-blend-mode: multiply;
+  }
+
+  .system-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .schedule-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    overflow: visible;
+  }
+
+  .schedule-summary span {
+    margin: 0;
+    padding-right: 0;
+  }
+
+  .manual-link {
+    display: inline-block;
+    padding-block: 6px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1110px) {
+  .garage-header {
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 240px);
+  }
+
+  .garage-header .odometer-button {
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 1;
+  }
+
+  .garage-bike-visual {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 64px;
+  }
+
+  .journal-bar {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .journal-tools {
+    padding: 0 28px 14px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1110px) {
+  /* Le dessin garde toute la largeur ; les pièces passent dessous au lieu de le couvrir. */
   .workshop-screen.active {
-    clip-path: none;
+    grid-template-columns: 235px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .workshop-screen .technical-sidebar {
+    grid-row: 1 / -1;
+  }
+
+  .workshop-screen .stage {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .workshop-screen .inspector {
+    position: static;
+    grid-column: 2;
+    width: auto;
+    height: 100%;
+    border-top: 3px solid var(--benelli);
+    box-shadow: none;
+  }
+}
+
+/* Rangées bornées : sinon la hauteur naturelle de l'image agrandit le cadre. */
+.diagram-stage,
+.diagram-stage > a {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
+  .diagram-stage-meta {
+    top: 74px;
   }
 }
