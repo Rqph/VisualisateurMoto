@@ -2168,3 +2168,96 @@ summary:focus-visible {
     top: 74px;
   }
 }
+
+/* ---------------------------------------------------------------- Données d'atelier */
+
+.workshop-data {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.workshop-data h3 {
+  margin: 18px 0 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.workshop-data dl {
+  margin: 0;
+}
+
+.workshop-data dl > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.workshop-data dt {
+  color: var(--steel);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.workshop-data dd {
+  margin: 2px 0 0;
+}
+
+.workshop-data dd strong {
+  display: block;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.workshop-data dd p {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 7px;
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.workshop-data dd p svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--benelli);
+}
+
+.workshop-data dd small,
+.workshop-source {
+  color: var(--steel);
+  font-size: 12px;
+}
+
+.workshop-data dd small,
+.workshop-source {
+  display: block;
+  margin-top: 4px;
+}
+
+.operation-source {
+  display: block;
+}
+
+.assistant-source .workshop-source {
+  color: inherit;
+  font-size: inherit;
+}
+
+.maintenance-due .workshop-source {
+  color: var(--steel);
+  font-size: 12px;
+}
+
+.manual-group strong em {
+  display: block;
+  margin-top: 2px;
+  color: var(--steel);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}

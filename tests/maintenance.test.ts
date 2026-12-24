@@ -31,7 +31,13 @@ const rowByItem: Record<string, { row: number; code: string }> = {
   'controls-cables': { row: 17, code: 'I' },
   'stands': { row: 34, code: 'I' },
   'electrical': { row: 36, code: 'I' },
-  'fasteners': { row: 46, code: 'T' }
+  'fasteners': { row: 46, code: 'T' },
+  'oil-strainer': { row: 53, code: 'I' },
+  'engine-cover-screws': { row: 48, code: 'T' },
+  'throttle-body': { row: 19, code: 'I' },
+  'injection-diagnosis': { row: 44, code: 'I' },
+  'chain-sliders': { row: 15, code: 'I' },
+  'swingarm-bearings': { row: 28, code: 'I' }
 };
 
 test('le tableau constructeur compte 54 lignes complètes', () => {
@@ -65,7 +71,9 @@ test('identifiants uniques, pages dans les chapitres d’entretien, dessins exis
   for (const list of [maintenanceSchedule, maintenanceAdvice]) {
     assert.equal(new Set(list.map((item) => item.id)).size, list.length);
     for (const item of list) {
-      assert.ok(item.pages.length > 0, item.id);
+      const workshopPages = 'workshop' in item ? (item.workshop?.pages ?? []) : [];
+      assert.ok(item.pages.length + workshopPages.length > 0, item.id);
+      for (const page of workshopPages) assert.ok(page >= 6 && page <= 408, `${item.id} atelier p. ${page}`);
       for (const page of item.pages) assert.ok(page >= 243 && page <= 284, `${item.id} p. ${page}`);
     }
   }

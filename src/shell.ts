@@ -32,7 +32,7 @@ export const shell = `
 
       <div class="nav-footer">
         <span>SOURCES</span>
-        <strong>Manuel constructeur, catalogue</strong>
+        <strong>Manuels constructeur, catalogue</strong>
         <small>TRK 502 / 502 X · E4</small>
       </div>
     </aside>
@@ -110,7 +110,7 @@ export const shell = `
           <div>
             <p class="eyebrow">PLAN D'ENTRETIEN · SOURCÉ</p>
             <h2>Chaque échéance, clairement.</h2>
-            <p>Échéances calculées d'après votre kilométrage et les périodicités du manuel.</p>
+            <p>Échéances calculées d'après votre kilométrage et les périodicités des manuels.</p>
           </div>
           <button class="primary-action" data-add-service><i data-lucide="plus"></i> Ajouter une intervention</button>
         </header>
@@ -158,6 +158,10 @@ export const shell = `
             <div class="parts-header"><span id="partsCount"></span><a id="sourceLink" target="_blank" rel="noreferrer">Voir sur EasyParts</a></div>
             <div class="parts-list" id="partsList"></div>
           </section>
+          <section class="workshop-data">
+            <div class="section-heading"><i data-lucide="gauge"></i><div><span>MANUEL D’ATELIER</span><h2>Couples, limites, outils</h2></div></div>
+            <div id="workshopData"></div>
+          </section>
           <section class="linked-maintenance">
             <div class="section-heading"><i data-lucide="clipboard-check"></i><div><span>ENTRETIEN ASSOCIÉ</span><h2>Au plan constructeur</h2></div></div>
             <div id="linkedMaintenanceList"></div>
@@ -190,7 +194,7 @@ export const shell = `
           <div>
             <p class="eyebrow">DOSSIER TECHNIQUE · TRK 502 / 502 X</p>
             <h2>Le manuel, rendu exploitable.</h2>
-            <p>Conseils, valeurs, fluides et tableaux repris du manuel utilisateur français.</p>
+            <p>Conseils, valeurs, fluides et tableaux repris du manuel utilisateur français, comparés au manuel d’atelier.</p>
           </div>
           <a class="manual-download" href="${publicAsset(manualPdfPath)}" target="_blank" rel="noopener"><i data-lucide="file-text"></i> Ouvrir le PDF</a>
         </header>
@@ -228,7 +232,7 @@ export const shell = `
 
     <dialog class="assistant-drawer" id="assistantDrawer" aria-labelledby="assistantTitle">
       <header>
-        <div><span id="assistantTitle">ASSISTANT TRK</span><small>Cherche dans le manuel, le catalogue et votre carnet</small></div>
+        <div><span id="assistantTitle">ASSISTANT TRK</span><small>Cherche dans les manuels, le catalogue et votre carnet</small></div>
         <button data-close-dialog aria-label="Fermer l’assistant"><i data-lucide="x"></i></button>
       </header>
       <div class="assistant-body" id="assistantBody">

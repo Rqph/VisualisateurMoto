@@ -6,14 +6,15 @@ technique 3D.
 
 ## Fonctions principales
 
-- échéances calculées depuis le kilométrage et les dates notés : 29 opérations
+- échéances calculées depuis le kilométrage et les dates notés : 38 opérations
   du plan constructeur, retards compris ;
 - tableau constructeur complet de 54 lignes ;
-- assistant de recherche dans le manuel, le catalogue et le carnet : chaque
+- assistant de recherche dans les manuels, le catalogue et le carnet : chaque
   réponse cite sa page, aucun texte n'est généré ;
 - journal des interventions, modifiable, avec export et import d'une sauvegarde ;
 - contrôle rapide avant départ ;
-- atelier : dessins constructeur, modèles 3D à écarter, schéma électrique ;
+- atelier : dessins constructeur, modèles 3D à écarter, schéma électrique, et
+  pour chaque assemblage les couples, limites d'usure et outils relevés ;
 - consultation hors ligne après une première visite. Un modèle 3D est
   disponible hors ligne une fois ouvert ; le PDF du manuel demande le réseau.
 
@@ -63,6 +64,13 @@ Benelli TRK 502 / TRK 502 X :
 - reprise du cycle tous les 6 000 km après 25 000 km ;
 - échéances particulières par kilométrage ou durée ;
 - distinction entre opérations utilisateur et interventions d'atelier.
+
+Le manuel d'atelier TRK 502 / TRK 502 X (EN V4) complète ce plan et fournit les
+valeurs de `src/workshop-data.ts`. Il n'est ni versionné ni publié : seules des
+valeurs reformulées sont reprises, avec leur page. Quand les deux manuels
+divergent, l'échéance la plus courte est retenue et l'autre est affichée ; pour
+un couple ou un réglage, les deux valeurs sont montrées. Une valeur imprimée qui
+paraît fausse est signalée, jamais corrigée en silence.
 
 Les fichiers CAD de travail non optimisés ne sont pas versionnés en raison de
 leur volume. Les modèles GLB nécessaires à l'application sont disponibles dans

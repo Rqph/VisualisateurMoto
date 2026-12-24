@@ -10,7 +10,8 @@ export type MaintenanceItem = {
   intervalKm?: number;
   /** Premier passage lorsqu'il diffère de `intervalKm`. */
   scheduleOffsetKm?: number;
-  /** Passage unique du tableau, sans répétition précisée par le manuel. */
+  /** Première échéance ; une fois dépassée sans trace, l'application demande de la renseigner.
+   *  Avec `intervalKm`, l'opération se répète ensuite ; sinon le passage est unique. */
   fixedKm?: number;
   intervalMonths?: number;
   /** Prévu à tous les coupons : noter un coupon vaut pour cette opération. */
@@ -18,7 +19,9 @@ export type MaintenanceItem = {
   condition?: string;
   professional?: boolean;
   criticality: 'safety' | 'important' | 'routine';
-  /** Pages du PDF français. La page principale vient en premier. */
+  /** Ce que le manuel d'atelier ajoute ou indique autrement, avec les pages de son PDF. */
+  workshop?: { note: string; pages: number[] };
+  /** Pages du PDF français, page principale en premier. Vide si seul le manuel d'atelier fait foi. */
   pages: number[];
   diagramIds: string[];
 };
@@ -43,6 +46,9 @@ export const preRideChecks = [
 // Synthèse du tableau constructeur (src/periodic-checklist.ts, PDF 245 à 250).
 // Coupons à 1 000, 7 000, 13 000, 19 000 et 25 000 km, puis même pas de 6 000 km.
 // tests/maintenance.test.ts vérifie que cette synthèse ne contredit pas le tableau.
+// Le manuel d'atelier (PDF 41 à 44) complète ce plan. S'il diverge, l'échéance la plus courte est
+// retenue et l'autre est citée dans `workshop`. Il demande aussi de reprendre, après 25 000 km,
+// les coupons à partir de celui des 13 000 km, soit un cycle de 18 000 km.
 export const maintenanceSchedule: MaintenanceItem[] = [
   {
     id: 'periodic-service',
@@ -74,6 +80,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'oil-filter',
+    workshop: { note: 'Couple indiqué : 22 N·m, contre 18 N·m dans le manuel utilisateur.', pages: [42, 55] },
     title: 'Filtre à huile',
     category: 'Moteur',
     action: 'Remplacer',
@@ -114,6 +121,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'brake-hoses',
+    workshop: { note: 'Même périodicité dans le manuel d’atelier.', pages: [41] },
     title: 'Durites de frein',
     category: 'Freinage',
     action: 'Remplacer',
@@ -141,6 +149,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'coolant',
+    workshop: { note: 'Le manuel d’atelier indique 25 000 km ou 3 ans.', pages: [44] },
     title: 'Liquide de refroidissement',
     category: 'Refroidissement',
     action: 'Remplacer',
@@ -154,6 +163,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'air-filter',
+    workshop: { note: 'Le manuel d’atelier ne le remplace qu’aux coupons des 13 000 et 25 000 km.', pages: [42] },
     title: 'Filtre à air',
     category: 'Admission',
     action: 'Remplacer',
@@ -183,11 +193,13 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'fuel-filter-replace',
+    workshop: { note: 'Remplacement à répéter tous les 18 000 km.', pages: [42] },
     title: 'Filtre à essence · remplacement',
     category: 'Carburant',
     action: 'Remplacer',
     details: 'Remplacement prévu au 4e coupon.',
     fixedKm: 19000,
+    intervalKm: 18000,
     professional: true,
     criticality: 'important',
     pages: [245],
@@ -210,11 +222,13 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'spark-plugs-replace',
+    workshop: { note: 'Reprise du cycle après 25 000 km. Autres valeurs indiquées : 12 N·m et 0,6 à 0,7 mm.', pages: [23, 41, 42, 59] },
     title: 'Bougies · remplacement',
     category: 'Allumage',
     action: 'Remplacer',
     details: 'Remplacement prévu au 4e coupon. Bougie spécifiée : NGK CR8E, serrée à 15 N·m.',
     fixedKm: 19000,
+    intervalKm: 18000,
     professional: true,
     criticality: 'important',
     pages: [245, 251],
@@ -222,11 +236,13 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'valve-clearance',
+    workshop: { note: 'Le manuel d’atelier reprend le cycle à 13 000 km : le deuxième contrôle tombe à 43 000 km, et non à 50 000 km. Jeux à froid : 0,13 à 0,19 mm à l’admission, 0,19 à 0,25 mm à l’échappement.', pages: [24, 41, 42] },
     title: 'Jeu aux soupapes',
     category: 'Moteur',
     action: 'Régler',
-    details: 'Contrôler le fonctionnement et régler le jeu.',
-    intervalKm: 25000,
+    details: 'Contrôler le jeu à froid et le régler par pastilles.',
+    intervalKm: 18000,
+    scheduleOffsetKm: 25000,
     professional: true,
     criticality: 'important',
     pages: [247, 258],
@@ -234,6 +250,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'timing-chain',
+    workshop: { note: 'Le manuel d’atelier prévoit un remplacement complet tous les 48 000 km.', pages: [42] },
     title: 'Chaîne, patins et tendeur de distribution',
     category: 'Moteur',
     action: 'Contrôler',
@@ -246,6 +263,7 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'fuel-hoses',
+    workshop: { note: 'Le manuel d’atelier indique 4 ans.', pages: [42] },
     title: 'Durites du circuit carburant',
     category: 'Carburant',
     action: 'Remplacer',
@@ -323,11 +341,14 @@ export const maintenanceSchedule: MaintenanceItem[] = [
   },
   {
     id: 'steering-bearings',
+    workshop: { note: 'Le manuel d’atelier les contrôle à chaque coupon dès 7 000 km ; le manuel utilisateur, tous les 19 000 km.', pages: [43] },
     title: 'Roulements de direction',
     category: 'Partie-cycle',
     action: 'Contrôler',
-    details: 'Contrôler les roulements. Le tableau les coche aussi aux coupons des 13 000 et 25 000 km.',
-    intervalKm: 19000,
+    details: 'Contrôler que les roulements n’ont ni jeu ni dommage. Lubrifier, et remplacer si nécessaire.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 7000,
+    includedInCoupon: true,
     professional: true,
     criticality: 'safety',
     pages: [247, 269],
@@ -432,6 +453,138 @@ export const maintenanceSchedule: MaintenanceItem[] = [
     criticality: 'safety',
     pages: [250],
     diagramIds: ['248104']
+  },
+  {
+    id: 'timing-chain-replace',
+    title: 'Chaîne, patins et tendeur de distribution · remplacement',
+    category: 'Moteur',
+    action: 'Remplacer',
+    details: 'Remplacer la chaîne de distribution, avec ses patins et son tendeur.',
+    intervalKm: 48000,
+    professional: true,
+    criticality: 'important',
+    pages: [],
+    diagramIds: ['248080'],
+    workshop: { note: 'Seul le manuel d’atelier fixe cette échéance.', pages: [42] }
+  },
+  {
+    id: 'oil-strainer',
+    title: 'Crépine d’huile',
+    category: 'Moteur',
+    action: 'Contrôler',
+    details: 'Contrôler et nettoyer le filtre d’aspiration d’huile. Le remplacer si nécessaire.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 7000,
+    includedInCoupon: true,
+    professional: true,
+    criticality: 'important',
+    pages: [250],
+    diagramIds: ['248091'],
+    workshop: { note: 'Le manuel d’atelier ne la prévoit qu’au coupon des 25 000 km.', pages: [42] }
+  },
+  {
+    id: 'engine-cover-screws',
+    title: 'Vis des couvercles moteur',
+    category: 'Moteur',
+    action: 'Serrer',
+    details: 'Contrôler le couple des vis de couvercles, côté embrayage et côté alternateur.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 1000,
+    includedInCoupon: true,
+    professional: true,
+    criticality: 'important',
+    pages: [250],
+    diagramIds: ['248086','248085'],
+    workshop: { note: 'Couple indiqué pour les deux couvercles : 12 N·m.', pages: [43, 309, 335] }
+  },
+  {
+    id: 'throttle-body',
+    title: 'Corps de papillon',
+    category: 'Admission',
+    action: 'Contrôler',
+    details: 'Contrôler, nettoyer et régler la synchronisation.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 1000,
+    includedInCoupon: true,
+    professional: true,
+    criticality: 'routine',
+    pages: [247],
+    diagramIds: ['248090'],
+    workshop: { note: 'Le manuel d’atelier ne le prévoit qu’au coupon des 13 000 km.', pages: [42] }
+  },
+  {
+    id: 'injection-diagnosis',
+    title: 'Injection électronique',
+    category: 'Admission',
+    action: 'Contrôler',
+    details: 'Contrôler le ralenti, puis lire les paramètres et la mémoire des défauts avec l’outil de diagnostic.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 1000,
+    intervalMonths: 12,
+    includedInCoupon: true,
+    professional: true,
+    criticality: 'important',
+    pages: [249],
+    diagramIds: ['248090','248114'],
+    workshop: { note: 'La lecture de la mémoire des défauts est prévue à chaque coupon.', pages: [44] }
+  },
+  {
+    id: 'brake-seals',
+    title: 'Pièces internes des freins',
+    category: 'Freinage',
+    action: 'Remplacer',
+    details: 'Remplacer les pièces internes des maîtres-cylindres et des étriers, en même temps que le liquide.',
+    intervalMonths: 24,
+    professional: true,
+    criticality: 'safety',
+    pages: [],
+    diagramIds: ['248102'],
+    workshop: { note: 'Seul le manuel d’atelier fixe cette échéance.', pages: [41] }
+  },
+  {
+    id: 'chain-sliders',
+    title: 'Patins de chaîne et de bras oscillant',
+    category: 'Transmission',
+    action: 'Contrôler',
+    details: 'Contrôler l’usure des patins de glissement et de guidage. Les remplacer à la limite.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 1000,
+    includedInCoupon: true,
+    professional: true,
+    criticality: 'important',
+    pages: [246],
+    diagramIds: ['248101'],
+    workshop: { note: 'Le manuel d’atelier commence ce contrôle à 7 000 km.', pages: [43] }
+  },
+  {
+    id: 'sprocket-dampers',
+    title: 'Amortisseurs de couronne',
+    category: 'Transmission',
+    action: 'Contrôler',
+    details: 'Contrôler les silentblocs entre la roue arrière et la couronne. Les remplacer s’ils sont usés.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 7000,
+    includedInCoupon: true,
+    professional: true,
+    criticality: 'important',
+    pages: [],
+    diagramIds: ['248094'],
+    workshop: { note: 'Seul le manuel d’atelier prévoit ce contrôle.', pages: [44] }
+  },
+  {
+    id: 'swingarm-bearings',
+    title: 'Bras oscillant et ses roulements',
+    category: 'Partie-cycle',
+    action: 'Contrôler',
+    details: 'Contrôler le jeu et le serrage de l’axe. Lubrifier, et remplacer les roulements si nécessaire.',
+    intervalKm: 6000,
+    scheduleOffsetKm: 7000,
+    includedInCoupon: true,
+    professional: true,
+    criticality: 'safety',
+    pages: [247],
+    diagramIds: ['248101'],
+    workshop: { note: 'Même périodicité dans le manuel d’atelier.', pages: [43] }
   }
 ];
 

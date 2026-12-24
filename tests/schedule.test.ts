@@ -62,6 +62,15 @@ test('un passage unique est à venir, puis à renseigner, puis fait', () => {
   assert.equal(computeItem(fork, garage(23480, [['fork-oil', '2025-01-01', 13100]]), today).status, 'done');
 });
 
+test('après 25 000 km, le cycle reprend au coupon des 13 000 km', () => {
+  const plugs = item('spark-plugs-replace');
+  assert.equal(computeItem(plugs, garage(12000), today).nextKm, 19000);
+  assert.equal(computeItem(plugs, garage(23480), today).status, 'unknown');
+  assert.equal(computeItem(plugs, garage(23480, [['spark-plugs-replace', '2026-01-01', 19000]]), today).nextKm, 37000);
+  assert.equal(computeItem(item('valve-clearance'), garage(25500), today).nextKm, 43000);
+  assert.equal(computeItem(item('timing-chain-replace'), garage(23480), today).nextKm, 48000);
+});
+
 test('la chaîne n’est pas prioritaire juste après son graissage', () => {
   assert.equal(computeItem(item('chain-care'), garage(23480, [['chain-care', today, 23480]]), today).status, 'upcoming');
 });
@@ -76,6 +85,7 @@ test('les intervalles se lisent en clair', () => {
   const plain = (id: string) => formatInterval(item(id)).replace(/\s/g, ' ');
   assert.equal(plain('oil-filter'), 'à 1 000 km puis tous les 6 000 km ou tous les ans');
   assert.equal(plain('fork-oil'), 'à 13 000 km');
+  assert.equal(plain('fuel-filter-replace'), 'à 19 000 km puis tous les 18 000 km');
   assert.equal(plain('brake-hoses'), 'tous les 4 ans');
   assert.equal(plain('tires-wheels'), 'avant chaque utilisation');
 });

@@ -4,6 +4,7 @@ import { searchableName, viewTitle, type Part, type PartView } from './catalog.t
 import type { MaintenanceAdvice } from './maintenance.ts';
 import { formatDue, formatInterval, isPriority, type ComputedMaintenance } from './schedule.ts';
 import { normalize } from './text.ts';
+import { manualDivergences, workshopPage, type WorkshopKind, type WorkshopRecord } from './workshop-data.ts';
 
 export type AssistantAction =
   | { kind: 'diagram'; label: string; diagramId: string }
@@ -15,9 +16,12 @@ export type AssistantAnswer = {
   title: string;
   text: string;
   warning?: string;
-  /** Origine de l'information : manuel, catalogue ou carnet. */
+  /** Origine de l'information : manuels, catalogue ou carnet. */
   origin: 'manual' | 'catalog' | 'garage' | null;
+  /** Pages du manuel utilisateur. */
   pages: number[];
+  /** Pages du manuel d'atelier. */
+  workshopPages?: number[];
   actions: AssistantAction[];
   /** Pièces du catalogue correspondant aux mots de la question. */
   parts?: Part[];
@@ -30,11 +34,12 @@ export type AssistantKnowledge = {
   schedule: ComputedMaintenance[];
   advice: MaintenanceAdvice[];
   specs: AssistantSpec[];
+  workshop: WorkshopRecord[];
   views: PartView[];
 };
 
 type Kind = 'schedule' | 'advice' | 'spec' | 'view';
-type Entry = { kind: Kind; title: string; strong: string[]; weak: string[]; answer: (words: string[]) => Omit<AssistantAnswer, 'found' | 'related'> };
+type Entry = { kind: Kind; workshop?: boolean; title: string; strong: string[]; weak: string[]; answer: (words: string[]) => Omit<AssistantAnswer, 'found' | 'related'> };
 
 const stopWords = new Set(
   ('a au aux avec ce ces cette comment combien dans de des dois doit du elle en est et etre faire fait faut il j je l la le les leur ' +
@@ -91,7 +96,7 @@ const intentBoost: [RegExp, Kind][] = [
   [/\b(ou est|ou se|ou sont|localiser|piece|pieces|reference|schema|dessin)\b/, 'view'],
   [/\b(quand|frequence|intervalle|echeance|prochaine?|dernier|derniere)\b/, 'schedule'],
   [/\b(comment|pourquoi|procedure|etapes?)\b/, 'advice'],
-  [/\b(combien|quel|quelle|quels|quelles|quantite|valeur|couple|capacite|taille|pression)\b/, 'spec']
+  [/\b(combien|quel|quelle|quels|quelles|quantite|valeur|couple|capacite|taille|pression|limite|epaisseur|usure|resistance|outils?)\b/, 'spec']
 ];
 
 const planQuestion = /\b(entretenir|entretien|a faire|priorite|priorites|urgent|urgence|retard|bientot|prochaine?s?|echeances?|planning|plan)\b/;
@@ -109,6 +114,12 @@ function sameWord(a: string, b: string) {
   return short.length >= 4 && long.length - short.length <= 3 && long.startsWith(short);
 }
 
+const workshopWords: Record<WorkshopKind, string> = {
+  torque: 'couple serrage serrer visser',
+  limit: 'limite usure jeu réglage cote valeur',
+  tool: 'outil outillage extracteur clé'
+};
+
 function describeSchedule(item: ComputedMaintenance) {
   const due = formatDue(item).toLocaleLowerCase('fr-FR');
   const history = item.lastEvent
@@ -116,10 +127,11 @@ function describeSchedule(item: ComputedMaintenance) {
     : item.theoretical
       ? ' Aucune intervention notée : cette échéance suppose que les précédentes ont été faites.'
       : '';
-  return `${item.details} Périodicité : ${formatInterval(item)}. Pour votre moto : ${due}.${history}`;
+  const workshop = item.workshop ? ` ${item.workshop.note}` : '';
+  return `${item.details} Périodicité : ${formatInterval(item)}.${workshop} Pour votre moto : ${due}.${history}`;
 }
 
-function buildEntries({ schedule, advice, specs, views }: AssistantKnowledge): Entry[] {
+function buildEntries({ schedule, advice, specs, workshop, views }: AssistantKnowledge): Entry[] {
   return [
     ...schedule.map((item): Entry => ({
       kind: 'schedule',
@@ -132,6 +144,7 @@ function buildEntries({ schedule, advice, specs, views }: AssistantKnowledge): E
         warning: item.professional ? 'Le manuel confie cette opération à un concessionnaire.' : undefined,
         origin: 'manual',
         pages: item.pages,
+        workshopPages: item.workshop?.pages,
         actions: [
           ...(item.diagramIds[0] ? [{ kind: 'diagram', label: 'Voir le dessin', diagramId: item.diagramIds[0] } as const] : []),
           { kind: 'service', label: 'Noter une intervention', maintenanceId: item.id }
@@ -157,12 +170,33 @@ function buildEntries({ schedule, advice, specs, views }: AssistantKnowledge): E
       title: spec.label,
       strong: tokenize(spec.label),
       weak: tokenize(`${spec.group} ${spec.value}`),
+      answer: () => {
+        const other = manualDivergences[spec.label];
+        return {
+          title: spec.label,
+          text: spec.value,
+          warning: other && `Le manuel d’atelier indique une autre valeur : ${other.value} (page ${other.pages.map(workshopPage).join(', ')}).`,
+          origin: 'manual',
+          pages: spec.pages,
+          workshopPages: other?.pages,
+          actions: [{ kind: 'screen', label: 'Voir toutes les valeurs', screen: 'manual' }]
+        };
+      }
+    })),
+    ...workshop.map((record): Entry => ({
+      kind: 'spec',
+      workshop: true,
+      title: record.label,
+      strong: tokenize(record.kind === 'tool' ? `outil ${record.label}` : record.label),
+      weak: tokenize(`${workshopWords[record.kind]} ${record.value}`),
       answer: () => ({
-        title: spec.label,
-        text: spec.value,
+        title: record.label,
+        text: record.value,
+        warning: record.caution,
         origin: 'manual',
-        pages: spec.pages,
-        actions: [{ kind: 'screen', label: 'Voir toutes les valeurs', screen: 'manual' }]
+        pages: [],
+        workshopPages: record.pages,
+        actions: [{ kind: 'diagram', label: 'Voir le dessin', diagramId: record.diagramIds[0] }]
       })
     })),
     ...views.map((view): Entry => ({
@@ -251,9 +285,12 @@ export function answerQuestion(question: string, knowledge: AssistantKnowledge):
       const coverage = totalWeight ? matched / totalWeight : 0;
       // Sans intention claire, l'opération d'entretien est la réponse la plus utile.
       const kindFactor = boosted.size ? (boosted.has(entry.kind) ? 1.5 : 1) : entry.kind === 'schedule' ? 1.35 : 1;
+      // Une valeur d'atelier s'efface devant le manuel utilisateur, et devant une panne ou un conseil
+      // quand la question ne demande pas de valeur.
+      const sourceFactor = entry.workshop ? (boosted.has('spec') ? 0.9 : 0.6) : 1;
       // Un titre court et exact l'emporte sur un titre qui contient le mot parmi d'autres.
       const focus = 1 + 0.25 / Math.max(1, entry.strong.length);
-      return { entry, coverage, score: score * coverage * kindFactor * focus };
+      return { entry, coverage, score: score * coverage * kindFactor * sourceFactor * focus };
     })
     .filter(({ coverage }) => coverage >= 0.45)
     .sort((a, b) => b.score - a.score);

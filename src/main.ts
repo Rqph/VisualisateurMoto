@@ -38,6 +38,14 @@ import {
 import { publicAsset, shell } from './shell.ts';
 import { escapeHtml, normalize } from './text.ts';
 import { createWorkshop } from './workshop.ts';
+import {
+  generalTorquePages,
+  generalTorques,
+  manualDivergences,
+  workshopPage,
+  workshopRecords,
+  workshopSourceLabel
+} from './workshop-data.ts';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) throw new Error('Missing app root');
@@ -101,6 +109,17 @@ function formatDate(isoDate: string) {
 
 function plural(count: number, singular: string, many = `${singular}s`) {
   return `${formatNumber(count)} ${count > 1 ? many : singular}`;
+}
+
+/** Source d'une opération : manuel utilisateur (consultable), manuel d'atelier (page seulement) ou les deux. */
+function operationSource(item: { pages: readonly number[]; workshop?: { pages: number[] } }, note = '') {
+  const sources = [
+    item.pages.length ? sourceLink(item.pages) : '',
+    item.workshop ? `<span class="workshop-source">${escapeHtml(workshopSourceLabel(item.workshop.pages))}</span>` : '',
+    note ? `<span class="workshop-source">${escapeHtml(note)}</span>` : ''
+  ].join('');
+  // Un seul bloc : ces sources sont posées dans des grilles à côté d'une icône.
+  return `<span class="operation-source">${sources}</span>`;
 }
 
 function sourceLink(pages: readonly number[]) {
@@ -188,8 +207,10 @@ function renderBriefing() {
   element('distanceValue').textContent = formatNumber(Math.abs(remaining));
   element('distanceUnit').textContent = remaining < 0 ? `${unit} de retard` : `${unit} restants`.replace('jour restants', 'jour restant');
   element('nextServiceSummary').textContent = next.details;
-  element('nextServiceSource').innerHTML =
-    `${sourceLink(next.pages)}${next.professional ? '. Opération à confier à un concessionnaire.' : ''}`;
+  element('nextServiceSource').innerHTML = operationSource(
+    next,
+    next.professional ? 'Opération à confier à un concessionnaire.' : ''
+  );
   element('nextWorkshop').dataset.viewDiagram = next.diagramIds[0] ?? '';
   element('nextWorkshop').hidden = !next.diagramIds.length;
   element('logServiceButton').dataset.openService = next.id;
@@ -270,6 +291,7 @@ function renderMaintenance() {
             <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.details)}</p>
             ${item.condition ? `<small><i data-lucide="info"></i>${escapeHtml(item.condition)}</small>` : ''}
+            ${item.workshop ? `<small><i data-lucide="wrench"></i>${escapeHtml(item.workshop.note)}</small>` : ''}
           </div>
           <div class="maintenance-due">
             <strong>${escapeHtml(formatDue(item))}</strong>
@@ -282,7 +304,7 @@ function renderMaintenance() {
                   ? 'Théorique : aucune intervention notée'
                   : ''
             }</span>
-            <small>${sourceLink(item.pages)}</small>
+            <small>${operationSource(item)}</small>
           </div>
           <div class="maintenance-actions">
             <em>${item.professional ? 'CONCESSIONNAIRE' : 'PROPRIÉTAIRE'}</em>
@@ -337,12 +359,23 @@ function renderManual() {
         ({ title, rows, pages }) => `
         <div class="manual-group">
           <h3>${escapeHtml(title)}</h3>
-          ${rows.map(([label, value]) => `<p><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></p>`).join('')}
+          ${rows
+            .map(([label, value]) => {
+              const other = manualDivergences[label];
+              return `<p><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}${other ? `<em>Atelier : ${escapeHtml(other.value)} (p. ${escapeHtml(other.pages.map(workshopPage).join(', '))})</em>` : ''}</strong></p>`;
+            })
+            .join('')}
           <small>${sourceLink(pages)}</small>
         </div>`
       )
       .join('');
-  element('manualGrid').innerHTML = renderGroups(specGroups);
+  element('manualGrid').innerHTML =
+    renderGroups(specGroups) +
+    `<div class="manual-group">
+          <h3>Couples par diamètre de vis</h3>
+          ${generalTorques.map(([label, value]) => `<p><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></p>`).join('')}
+          <small>Seulement si aucun couple particulier n’est donné, filets propres et secs. ${escapeHtml(workshopSourceLabel(generalTorquePages))}</small>
+        </div>`;
   element('electricalManualGrid').innerHTML = renderGroups(electricalGroups);
 
   element('adviceList').innerHTML = maintenanceAdvice
@@ -676,10 +709,10 @@ function actionButton(action: AssistantAction) {
 }
 
 function ask(question: string) {
-  const answer = answerQuestion(question, { schedule, advice: maintenanceAdvice, specs: manualSpecs, views });
+  const answer = answerQuestion(question, { schedule, advice: maintenanceAdvice, specs: manualSpecs, workshop: workshopRecords, views });
   const origin =
     answer.origin === 'manual'
-      ? sourceLink(answer.pages)
+      ? operationSource({ pages: answer.pages, workshop: answer.workshopPages && { pages: answer.workshopPages } })
       : answer.origin === 'catalog'
         ? 'Catalogue de pièces EasyParts'
         : answer.origin === 'garage'
@@ -714,7 +747,7 @@ element('assistantQuestion').addEventListener('submit', (event) => {
 
 element('assistantAnswer').innerHTML = `
   <h2>Que voulez-vous savoir ?</h2>
-  <p class="assistant-text">Je cherche la réponse dans le manuel constructeur, le catalogue de pièces et votre carnet. Chaque réponse cite sa source. Si l’information n’y est pas, je vous le dis.</p>`;
+  <p class="assistant-text">Je cherche la réponse dans le manuel constructeur, le manuel d’atelier, le catalogue de pièces et votre carnet. Chaque réponse cite sa source. Si l’information n’y est pas, je vous le dis.</p>`;
 renderSuggestions(suggestions, 'POUR COMMENCER');
 document.querySelectorAll('[data-maintenance-filter], [data-manual-section]').forEach((button) => {
   button.setAttribute('aria-pressed', `${button.classList.contains('active')}`);

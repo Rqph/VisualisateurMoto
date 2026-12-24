@@ -6,12 +6,14 @@ import { formatInterval } from './schedule.ts';
 import { publicAsset } from './shell.ts';
 import { escapeHtml } from './text.ts';
 import type { Viewer } from './viewer3d.ts';
+import { workshopRecordsFor, workshopSourceLabel, type WorkshopKind } from './workshop-data.ts';
 
 type Mode = 'diagram' | 'model' | 'electrical';
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const electricalDiagram = 'manual/electrical-system.png';
 const defaultDiagram = '248118';
+const workshopKinds: [WorkshopKind, string][] = [['torque', 'Couples de serrage'], ['limit', 'Limites et réglages'], ['tool', 'Outils']];
 
 export function createWorkshop(onSelect: (diagramId: string) => void) {
   const stage = document.querySelector<HTMLElement>('.stage')!;
@@ -159,6 +161,31 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
       .join('');
     const firstMatch = partsList.querySelector<HTMLElement>('.part-row.active');
     partsList.scrollTop = firstMatch ? firstMatch.offsetTop - partsList.offsetTop : 0;
+
+    const records = workshopRecordsFor(selected.diagramId);
+    element('workshopData').innerHTML = records.length
+      ? workshopKinds
+          .map(([kind, title]) => {
+            const rows = records.filter((record) => record.kind === kind);
+            if (!rows.length) return '';
+            return `
+        <h3>${title}</h3>
+        <dl>${rows
+          .map(
+            (record) => `
+          <div>
+            <dt>${escapeHtml(record.label)}</dt>
+            <dd>
+              <strong>${escapeHtml(record.value)}</strong>
+              ${record.caution ? `<p><i data-lucide="triangle-alert"></i>${escapeHtml(record.caution)}</p>` : ''}
+              <small>${escapeHtml(workshopSourceLabel(record.pages))}</small>
+            </dd>
+          </div>`
+          )
+          .join('')}</dl>`;
+          })
+          .join('')
+      : '<p class="no-linked-maintenance">Aucune valeur particulière relevée pour cet assemblage. Les couples par diamètre de vis sont dans le dossier technique.</p>';
 
     const linked = maintenanceSchedule.filter((item) => item.diagramIds.includes(selected!.diagramId));
     element('linkedMaintenanceList').innerHTML = linked.length

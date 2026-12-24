@@ -76,7 +76,7 @@ export function computeItem(item: MaintenanceItem, state: GarageState, today: st
   const passedFirst = firstKm !== undefined && state.odometer > firstKm;
   let nextKm: number | null = null;
 
-  if (item.intervalKm && firstKm !== undefined) {
+  if (item.intervalKm && firstKm !== undefined && !(item.fixedKm && !lastEvent && passedFirst)) {
     nextKm = lastEvent ? lastEvent.odometer + item.intervalKm : nextTheoreticalKm(state.odometer, firstKm, item.intervalKm);
   } else if (item.fixedKm && !lastEvent && !passedFirst) {
     nextKm = item.fixedKm;
@@ -152,10 +152,10 @@ export function isActionable(item: ComputedMaintenance) {
 
 export function formatInterval(item: MaintenanceItem) {
   const parts: string[] = [];
-  if (item.fixedKm) parts.push(`à ${formatNumber(item.fixedKm)} km`);
+  if (item.fixedKm && !item.intervalKm) parts.push(`à ${formatNumber(item.fixedKm)} km`);
   if (item.intervalKm) {
     const every = `tous les ${formatNumber(item.intervalKm)} km`;
-    const first = item.scheduleOffsetKm;
+    const first = item.fixedKm ?? item.scheduleOffsetKm;
     parts.push(first && first !== item.intervalKm ? `à ${formatNumber(first)} km puis ${every}` : every);
   }
   if (item.intervalMonths) {
