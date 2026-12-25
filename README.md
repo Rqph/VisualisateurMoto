@@ -76,3 +76,9 @@ Les fichiers CAD de travail non optimisés ne sont pas versionnés en raison de
 leur volume. Les modèles GLB nécessaires à l'application sont disponibles dans
 `public/models`. Après un
 ajout ou un remplacement, `pnpm optimize-models` les compresse.
+
+L'embrayage, la fourche, les roues, le kit chaîne, le vilebrequin et la culasse
+sont construits pièce par pièce par les scripts `scripts/build-*-model*.mjs`
+(par exemple `node scripts/build-fork-model.mjs`), à partir des dessins et des
+cotes d'atelier. Chaque pièce du fichier porte son repère du catalogue ; les noms et
+les valeurs associées sont dans `src/model-parts.ts`.

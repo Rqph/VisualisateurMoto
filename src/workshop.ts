@@ -1,12 +1,13 @@
-import { matchesView, modelPath, searchParts, viewTitle, type PartView } from './catalog.ts';
+import { matchesView, modelPath, searchParts, viewTitle, type Part, type PartView } from './catalog.ts';
 import { refreshIcons } from './icons.ts';
 import { maintenanceSchedule } from './maintenance.ts';
 import { systemColors, systemLabels } from './manual.ts';
 import { formatInterval } from './schedule.ts';
 import { publicAsset } from './shell.ts';
 import { escapeHtml } from './text.ts';
+import { modelPart, modelPartRecords, modelParts, unlistedParts } from './model-parts.ts';
 import type { Viewer } from './viewer3d.ts';
-import { workshopRecordsFor, workshopSourceLabel, type WorkshopKind } from './workshop-data.ts';
+import { workshopRecordsFor, workshopSourceLabel, type WorkshopKind, type WorkshopRecord } from './workshop-data.ts';
 
 type Mode = 'diagram' | 'model' | 'electrical';
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -14,6 +15,23 @@ const element = <T extends HTMLElement>(id: string) => document.getElementById(i
 const electricalDiagram = 'manual/electrical-system.png';
 const defaultDiagram = '248118';
 const workshopKinds: [WorkshopKind, string][] = [['torque', 'Couples de serrage'], ['limit', 'Limites et réglages'], ['tool', 'Outils']];
+
+function renderRecords(records: WorkshopRecord[]) {
+  if (!records.length) return '';
+  return `<dl>${records
+    .map(
+      (record) => `
+          <div>
+            <dt>${escapeHtml(record.label)}</dt>
+            <dd>
+              <strong>${escapeHtml(record.value)}</strong>
+              ${record.caution ? `<p><i data-lucide="triangle-alert"></i>${escapeHtml(record.caution)}</p>` : ''}
+              <small>${escapeHtml(workshopSourceLabel(record.pages))}</small>
+            </dd>
+          </div>`
+    )
+    .join('')}</dl>`;
+}
 
 export function createWorkshop(onSelect: (diagramId: string) => void) {
   const stage = document.querySelector<HTMLElement>('.stage')!;
@@ -25,7 +43,18 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
   const searchInput = element<HTMLInputElement>('searchInput');
   const spreadRange = element<HTMLInputElement>('spreadRange');
   const stageImage = element<HTMLImageElement>('stageDiagramImage');
+  const partCard = element('partCard');
   const stageLink = element<HTMLAnchorElement>('stageDiagramLink');
+
+  // Le modèle occupe la place laissée par la barre d'outils et la ligne d'état.
+  const toolbar = stage.querySelector<HTMLElement>('.toolbar')!;
+  const placeViewport = () => {
+    viewport.style.top = `${toolbar.offsetTop + toolbar.offsetHeight}px`;
+    viewport.style.bottom = `${status.offsetHeight ? stage.clientHeight - status.offsetTop : 0}px`;
+  };
+  const overlays = new ResizeObserver(() => requestAnimationFrame(placeViewport));
+  overlays.observe(toolbar);
+  overlays.observe(status);
 
   let views: PartView[] = [];
   let selected: PartView | null = null;
@@ -34,6 +63,61 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
   let visible = false;
   let viewer: Promise<Viewer> | null = null;
   let shownModel: string | null = null;
+  let pickedPart: string | null = null;
+
+  /** Choisit une pièce par son repère, depuis le modèle 3D ou depuis la liste. */
+  function pickPart(number: string | null) {
+    if (number === pickedPart) return;
+    pickedPart = number;
+    renderPartCard();
+    partsList.querySelectorAll<HTMLElement>('[data-part]').forEach((button) => {
+      const current = button.dataset.part === number;
+      button.setAttribute('aria-pressed', `${current}`);
+      const row = button.closest<HTMLElement>('.part-row')!;
+      row.classList.toggle('picked', current);
+      if (!current) return;
+      // Défilement limité à la liste, comme pour les assemblages.
+      const list = partsList.getBoundingClientRect();
+      const box = row.getBoundingClientRect();
+      if (box.top < list.top || box.bottom > list.bottom) partsList.scrollTop += box.top - list.top - list.height / 3;
+    });
+    highlightPicked();
+  }
+
+  function highlightPicked() {
+    const part = selected && pickedPart ? modelPart(selected.diagramId, pickedPart) : undefined;
+    const numbers = part ? (part.members ?? [pickedPart!]) : [];
+    void viewer?.then((instance) => instance.highlight(numbers)).catch(() => undefined);
+  }
+
+  function renderPartCard() {
+    const part = selected && pickedPart ? modelPart(selected.diagramId, pickedPart) : undefined;
+    const references = selected?.parts.filter(({ number }) => number === pickedPart) ?? [];
+    const [reference] = references;
+    partCard.hidden = !part;
+    if (!part) {
+      partCard.innerHTML = '';
+      return;
+    }
+    partCard.innerHTML = `
+      <div>
+        <header>
+          <span>${escapeHtml(pickedPart!)}</span>
+          <h3>${escapeHtml(part.name)}</h3>
+        </header>
+        ${part.note ? `<p>${escapeHtml(part.note)}</p>` : ''}
+        ${
+          references.length > 1
+            ? `<p>${references.length} références au catalogue pour ce repère : choisir dans la liste des pièces.</p>`
+            : reference
+            ? `<a href="${escapeHtml(reference.url)}" target="_blank" rel="noreferrer">${escapeHtml(reference.name)}, sur EasyParts <i data-lucide="external-link"></i></a>`
+            : '<p>Repère du dessin, absent de la liste EasyParts.</p>'
+        }
+      </div>
+      ${renderRecords(modelPartRecords(part))}
+      <button class="icon-button" data-close-part aria-label="Fermer la fiche de la pièce"><i data-lucide="x"></i></button>`;
+    refreshIcons();
+  }
 
   function setStatus(text: string) {
     status.textContent = text;
@@ -52,15 +136,20 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
 
     try {
       if (shownModel !== path) setStatus('Chargement du modèle…');
-      viewer ??= import('./viewer3d.ts').then(({ createViewer }) => createViewer(viewport));
+      viewer ??= import('./viewer3d.ts').then(({ createViewer }) => createViewer(viewport, pickPart));
       const instance = await viewer;
       instance.setActive(visible && mode === 'model');
       if (shownModel === path) return;
       shownModel = path;
+      highlightPicked();
       const separable = await instance.show(publicAsset(path));
       if (separable === null) return;
       spreadRange.disabled = !separable;
-      setStatus('Forme indicative, à ne pas utiliser pour prendre une cote');
+      setStatus(
+        modelParts[target.diagramId]
+          ? 'Touchez une pièce pour l’identifier. Proportions du dessin, à ne pas utiliser pour prendre une cote'
+          : 'Forme indicative, à ne pas utiliser pour prendre une cote'
+      );
     } catch (error) {
       console.error('Vue 3D indisponible', error);
       if (shownModel !== null && shownModel !== path) return;
@@ -149,9 +238,34 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
       <span>${escapeHtml(systemLabels[selected.system] ?? selected.system)}</span>`;
     element<HTMLAnchorElement>('sourceLink').href = selected.sourceUrl;
     element('partsCount').textContent = `${selected.parts.length} pièce${selected.parts.length > 1 ? 's' : ''}`;
-    partsList.innerHTML = selected.parts
-      .map(
-        (part) => `
+    const identified = modelParts[selected.diagramId];
+    // Plusieurs références pour un repère : seul ce qui les distingue (cote, couleur) suit le nom.
+    const variant = (part: Part) => {
+      const names = selected!.parts.filter(({ number }) => number === part.number).map(({ name }) => name.split(' '));
+      if (names.length < 2) return '';
+      const shared = names[0].findIndex((word, index) => names.some((words) => words[index] !== word));
+      return shared < 0 ? '' : part.name.split(' ').slice(shared).join(' ').replace(/[()]/g, '');
+    };
+    const listed: Part[] = [
+      ...selected.parts,
+      ...unlistedParts(selected.diagramId).map((number) => ({ number, name: identified[number].name, url: '' }))
+    ].sort((left, right) => Number(left.number) - Number(right.number));
+    partsList.innerHTML = listed
+      .map((part) =>
+        identified?.[part.number]
+          ? `
+        <div class="part-row part-row-model ${matches.has(part) ? 'active' : ''} ${part.number === pickedPart ? 'picked' : ''}">
+          <button data-part="${escapeHtml(part.number)}" aria-pressed="${part.number === pickedPart}">
+            <span>${escapeHtml(part.number)}</span>
+            <strong>${escapeHtml(identified[part.number].name)}${variant(part) && ` <small>${escapeHtml(variant(part))}</small>`}</strong>
+          </button>
+          ${
+            part.url
+              ? `<a href="${escapeHtml(part.url)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(part.name)} sur EasyParts" title="${escapeHtml(part.name)} sur EasyParts"><i data-lucide="external-link"></i></a>`
+              : ''
+          }
+        </div>`
+          : `
         <a class="part-row ${matches.has(part) ? 'active' : ''}" href="${escapeHtml(part.url)}" target="_blank" rel="noreferrer">
           <span>${escapeHtml(part.number)}</span>
           <strong>${escapeHtml(part.name)}</strong>
@@ -170,19 +284,7 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
             if (!rows.length) return '';
             return `
         <h3>${title}</h3>
-        <dl>${rows
-          .map(
-            (record) => `
-          <div>
-            <dt>${escapeHtml(record.label)}</dt>
-            <dd>
-              <strong>${escapeHtml(record.value)}</strong>
-              ${record.caution ? `<p><i data-lucide="triangle-alert"></i>${escapeHtml(record.caution)}</p>` : ''}
-              <small>${escapeHtml(workshopSourceLabel(record.pages))}</small>
-            </dd>
-          </div>`
-          )
-          .join('')}</dl>`;
+        ${renderRecords(rows)}`;
           })
           .join('')
       : '<p class="no-linked-maintenance">Aucune valeur particulière relevée pour cet assemblage. Les couples par diamètre de vis sont dans le dossier technique.</p>';
@@ -207,8 +309,10 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
   function select(diagramId: string, nextMode: Mode = mode) {
     const view = views.find((candidate) => candidate.diagramId === diagramId);
     if (!view) return;
+    if (view !== selected) pickedPart = null;
     selected = view;
     mode = nextMode;
+    renderPartCard();
     renderList();
     revealSelected();
     renderInspector();
@@ -230,6 +334,23 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
     if (mode === 'electrical') mode = 'diagram';
     onSelect(row.dataset.assembly!);
     assemblyList.querySelector<HTMLButtonElement>('.active')?.focus({ preventScroll: true });
+  });
+  partsList.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-part]');
+    if (!button) return;
+    const number = button.dataset.part!;
+    pickPart(number === pickedPart ? null : number);
+    if (!pickedPart) return;
+    if (mode !== 'model') {
+      mode = 'model';
+      renderStage();
+    }
+    // Sur téléphone la liste est sous le modèle : on remonte montrer la pièce demandée.
+    const box = stage.getBoundingClientRect();
+    if (box.bottom < window.innerHeight / 3) stage.scrollIntoView();
+  });
+  partCard.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('[data-close-part]')) pickPart(null);
   });
   searchInput.addEventListener('input', () => {
     renderList();

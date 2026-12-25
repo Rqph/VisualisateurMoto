@@ -148,6 +148,7 @@ export const shell = `
             <a id="stageDiagramLink" target="_blank" rel="noopener" title="Ouvrir en taille réelle"><img id="stageDiagramImage" alt="" /></a>
           </div>
           <div id="viewport" class="viewport"></div>
+          <section class="part-card" id="partCard" aria-label="Pièce sélectionnée" aria-live="polite" hidden></section>
           <p class="viewport-status" id="viewportStatus" role="status"></p>
         </div>
 

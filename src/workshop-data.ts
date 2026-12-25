@@ -105,7 +105,7 @@ export const workshopRecords: WorkshopRecord[] = [
   torque('Levier de sélecteur', '10 N·m, articulation graissée', [196], ['248105', '248089']),
 
   // ------------------------------------------------------------ Démarrage, alternateur
-  torque('Écrou de volant moteur', '90 N·m', [335], ['248083']),
+  torque('Écrou de volant moteur', '90 N·m', [335], ['248083', '248082']),
   torque('Couvercle d’alternateur', '12 N·m, joint neuf s’il est abîmé', [335], ['248085']),
   torque('Roue libre de démarreur', '35 N·m, frein-filet 243', [334], ['248083']),
   torque('Démarreur', '12 N·m, frein-filet 243', [331], ['248083']),
@@ -128,7 +128,7 @@ export const workshopRecords: WorkshopRecord[] = [
   torque('Jauge de carburant', `10 N·m, ${threadlock}`, [234], ['248097']),
   limit('Pression de carburant', '3,5 bar', [396], ['248097', '248090'], 'La page 26 indique 250 kPa, soit 2,5 bar.'),
   limit('Jeu de la poignée des gaz', '2 à 3 mm', [49], ['248090', '248108'], 'Le manuel utilisateur indique 3 à 5 mm.'),
-  torque('Écrous d’échappement sur la culasse', '22 N·m, à la graisse cuivre', [200], ['248095']),
+  torque('Écrous d’échappement sur la culasse', '22 N·m, à la graisse cuivre', [200], ['248095', '248081']),
   torque('Vis de fixation de l’échappement', '12 N·m', [200], ['248095']),
 
   // ------------------------------------------------------------ Roues et transmission
@@ -139,7 +139,7 @@ export const workshopRecords: WorkshopRecord[] = [
   torque('Écrous de couronne', '45 N·m, en croix et en plusieurs passes', [112], ['248094', '248118']),
   torque('Disque de frein arrière', `10 N·m, en croix, ${threadlock}`, [113], ['248094', '248102']),
   torque('Cache-pignon', '8 N·m', [253], ['248085', '248118']),
-  limit('Tension de chaîne', '10 à 15 mm au point le plus tendu', [68], ['248118', '248101']),
+  limit('Tension de chaîne', '10 à 15 mm au point le plus tendu', [68], ['248118', '248101', '248094']),
   limit('Usure de la couronne', 'À remplacer si une dent a perdu plus du quart', [112], ['248094', '248118']),
   limit('Voile de roue avant', '0,50 mm maximum, radial et latéral', [103], ['248093']),
   limit('Voile de roue arrière', '0,50 mm maximum, radial et latéral', [110], ['248094']),
@@ -147,7 +147,7 @@ export const workshopRecords: WorkshopRecord[] = [
   limit('Distance du capteur ABS', '0,50 à 1,00 mm, non réglable', [126], ['248093', '248094', '248102']),
 
   // ------------------------------------------------------------ Freinage
-  torque('Étriers avant', '50 N·m', [105, 136], ['248102', '248093']),
+  torque('Étriers avant', '50 N·m', [105, 136], ['248102', '248093', '248092']),
   torque('Étrier arrière', '22 N·m', [64, 114, 116, 137], ['248102', '248094']),
   torque('Raccord de durite, étrier avant', '18 N·m', [136], ['248102'], 'La page 67 donne 25 N·m pour les raccords de durite, sans distinguer l’avant de l’arrière.'),
   torque('Raccord de durite, étrier arrière', '15 N·m', [138], ['248102'], 'La page 67 donne 25 N·m pour ce raccord.'),
