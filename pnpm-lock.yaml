@@ -15,14 +15,11 @@ importers:
         specifier: ^0.166.1
         version: 0.166.1
     devDependencies:
-      '@fontsource/atkinson-hyperlegible':
-        specifier: '5'
+      '@fontsource-variable/anybody':
+        specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/ibm-plex-mono':
-        specifier: '5'
-        version: 5.3.2
-      '@fontsource/saira-condensed':
-        specifier: '5'
+      '@fontsource-variable/encode-sans':
+        specifier: ^5.3.1
         version: 5.3.1
       '@gltf-transform/core':
         specifier: '4'
@@ -189,14 +186,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/atkinson-hyperlegible@5.3.1':
-    resolution: {integrity: sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==}
+  '@fontsource-variable/anybody@5.3.1':
+    resolution: {integrity: sha512-xS8yhGWXhaO8YURvQYuAni0oiss0MwoPn2ipppUNvQt+di0MoByCKxP2nBvFwPc78iQcYnNL8TT0XmJHaCdc5w==}
 
-  '@fontsource/ibm-plex-mono@5.3.2':
-    resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
-
-  '@fontsource/saira-condensed@5.3.1':
-    resolution: {integrity: sha512-wLoIr2uA0RN34A68F3iMm2eH+ut5KmrgI289wHuljowuCCztBa67Vceg91AiyLucbO4ya6+3ih1IAhxUKOJ2eQ==}
+  '@fontsource-variable/encode-sans@5.3.1':
+    resolution: {integrity: sha512-O68EEGWZZvnw2x9C2Xv1DR+j0KkJNqjf/u+qu0RjN5Ovk2HXc9dXUiPdt2B0P7Zk6xtNKqBYVctRk4tSt8hcrQ==}
 
   '@gltf-transform/core@4.5.1':
     resolution: {integrity: sha512-OWgBYssKHKoXMIrMb2N20jXqWRnMP9HdtcTFQBEAJtz4P+OOxx5fozl5eAeK7nktIs5uDE/lu4NbkE5VCZaR9g==}
@@ -705,11 +699,9 @@ snapshots:
   '@esbuild/win32-x64@0.21.5':
     optional: true
 
-  '@fontsource/atkinson-hyperlegible@5.3.1': {}
+  '@fontsource-variable/anybody@5.3.1': {}
 
-  '@fontsource/ibm-plex-mono@5.3.2': {}
-
-  '@fontsource/saira-condensed@5.3.1': {}
+  '@fontsource-variable/encode-sans@5.3.1': {}
 
   '@gltf-transform/core@4.5.1':
     dependencies:

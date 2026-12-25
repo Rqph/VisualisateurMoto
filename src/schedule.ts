@@ -182,11 +182,11 @@ export function formatDue(item: ComputedMaintenance) {
 }
 
 export const statusLabels: Record<MaintenanceStatus, string> = {
-  overdue: 'EN RETARD',
-  due: 'À FAIRE',
-  soon: 'BIENTÔT',
-  upcoming: 'À VENIR',
-  unknown: 'À RENSEIGNER',
-  usage: 'À CHAQUE DÉPART',
-  done: 'FAIT'
+  overdue: 'En retard',
+  due: 'À faire',
+  soon: 'Bientôt',
+  upcoming: 'À venir',
+  unknown: 'À renseigner',
+  usage: 'À chaque départ',
+  done: 'Fait'
 };

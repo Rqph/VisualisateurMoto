@@ -1,13 +1,11 @@
 import {
-  Activity, ArrowRight, ArrowUp, ArrowUpRight, Box, Check, ChevronRight, CircleDot, ClipboardCheck, createIcons, Download,
-  ExternalLink, FileText, GitCommitHorizontal, History, Info, LibraryBig, Menu, NotebookTabs, PanelTop, Pencil, Plus,
-  Gauge, RotateCcw, ScanLine, Search, SearchX, ShieldCheck, Trash2, TriangleAlert, Upload, Wrench, X, Zap
+  Activity, ArrowUp, ClipboardCheck, createIcons, Download, ExternalLink, FileText, Info, LibraryBig, NotebookTabs, Plus,
+  RotateCcw, Search, ShieldCheck, TriangleAlert, Upload, Wrench, X
 } from 'lucide';
 
 const icons = {
-  Activity, ArrowRight, ArrowUp, ArrowUpRight, Box, Check, ChevronRight, CircleDot, ClipboardCheck, Download,
-  ExternalLink, FileText, GitCommitHorizontal, History, Info, LibraryBig, Menu, NotebookTabs, PanelTop, Pencil, Plus,
-  Gauge, RotateCcw, ScanLine, Search, SearchX, ShieldCheck, Trash2, TriangleAlert, Upload, Wrench, X, Zap
+  Activity, ArrowUp, ClipboardCheck, Download, ExternalLink, FileText, Info, LibraryBig, NotebookTabs, Plus,
+  RotateCcw, Search, ShieldCheck, TriangleAlert, Upload, Wrench, X
 };
 
 /** Remplace les balises `<i data-lucide>` encore présentes dans la page. */

@@ -1,12 +1,6 @@
-import '@fontsource/atkinson-hyperlegible/latin-400.css';
-import '@fontsource/atkinson-hyperlegible/latin-700.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource/ibm-plex-mono/latin-600.css';
-import '@fontsource/saira-condensed/latin-500.css';
-import '@fontsource/saira-condensed/latin-600.css';
-import '@fontsource/saira-condensed/latin-700.css';
+import '@fontsource-variable/anybody/wdth.css';
+import '@fontsource-variable/encode-sans/wght.css';
 import './styles.css';
-import './fil-rouge.css';
 import { answerQuestion, type AssistantAction } from './assistant.ts';
 import type { PartView } from './catalog.ts';
 import {
@@ -103,6 +97,11 @@ function eventTitle(event: MaintenanceEvent) {
   return maintenanceSchedule.find((item) => item.id === event.maintenanceId)?.title ?? 'Intervention';
 }
 
+/** Une échéance affichée ne sépare jamais un nombre de son unité. */
+function dueText(item: ComputedMaintenance) {
+  return formatDue(item).replace(/ (km|jours?)$/, '\u00a0$1');
+}
+
 function formatDate(isoDate: string) {
   return new Date(`${isoDate}T12:00:00`).toLocaleDateString('fr-FR');
 }
@@ -167,45 +166,38 @@ function renderBriefing() {
   const unknownCount = schedule.filter((item) => item.status === 'unknown').length;
   const today = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
 
-  element('garageDate').textContent = `BRIEFING · ${today.toLocaleUpperCase('fr-FR')}`;
-  element('navOdometer').textContent = `${odometer} km`;
-  element('headerOdometer').textContent = odometer;
-  element('odometerCaption').textContent = garage.odometerConfirmed ? 'KILOMÉTRAGE ACTUEL' : 'EXEMPLE, À REMPLACER';
-  element('editOdometer').setAttribute('aria-label', `Modifier le kilométrage, actuellement ${odometer} km`);
-  element('editOdometer').classList.toggle('to-confirm', !garage.odometerConfirmed);
+  element('garageDate').textContent = today.charAt(0).toLocaleUpperCase('fr-FR') + today.slice(1);
   element('dueBadge').textContent = `${priorities.length}`;
   element('dueBadge').hidden = priorities.length === 0;
 
   // Le briefing met en avant la première échéance datée ou chiffrée.
   const next = schedule.find((item) => item.drivenBy)!;
-  const due = formatDue(next);
+  const due = dueText(next);
 
+  const editOdometer = element('editOdometer');
+  editOdometer.textContent = garage.odometerConfirmed ? 'Modifier le kilométrage' : 'Indiquer mon kilométrage';
+  editOdometer.className = garage.odometerConfirmed ? 'secondary-action' : 'primary-action';
   if (!garage.odometerConfirmed) {
-    element('diagnosticHeadline').innerHTML = 'Commençons par<br /><span>votre kilométrage.</span>';
+    element('diagnosticHeadline').textContent = 'Commençons par votre kilométrage';
     element('diagnosticSummary').textContent =
       `${odometer} km n’est qu’une valeur d’exemple. Indiquez celle de votre compteur pour obtenir vos vraies échéances.`;
   } else {
-    element('diagnosticHeadline').innerHTML = urgent.length
-      ? `${plural(urgent.length, 'action')} à traiter.<br /><span>${urgent.some((item) => item.status === 'overdue') ? 'Dont du retard.' : 'C’est le moment.'}</span>`
-      : `Rien d’urgent.<br /><span>${priorities.length ? `${plural(priorities.length, 'opération')} à préparer.` : 'Bonne route.'}</span>`;
+    element('diagnosticHeadline').textContent = urgent.length
+      ? `${plural(urgent.length, 'opération')} à faire${urgent.some((item) => item.status === 'overdue') ? ', dont du retard' : ''}`
+      : priorities.length
+        ? `Rien d’urgent, ${plural(priorities.length, 'opération')} à préparer`
+        : 'Rien à faire, bonne route';
     element('diagnosticSummary').textContent =
-      `Prochaine échéance : ${next.title.toLocaleLowerCase('fr-FR')}, ${due.toLocaleLowerCase('fr-FR')}.` +
+      `${next.status === 'overdue' ? 'À faire d’abord' : 'Prochaine échéance'} : ${next.title.toLocaleLowerCase('fr-FR')}, ${due.toLocaleLowerCase('fr-FR')}.` +
       (next.theoretical ? ' Elle est théorique tant que la dernière intervention n’est pas notée.' : '');
   }
-  element('diagnosticState').innerHTML = `
-    <span><i></i> ${priorities.length} à prévoir</span>
-    <span>${plural(garage.events.length, 'intervention notée', 'interventions notées')}</span>
-    ${unknownCount ? `<button data-screen-jump="maintenance">${plural(unknownCount, 'opération')} à renseigner</button>` : ''}`;
+  element('unknownOperations').textContent = `${plural(unknownCount, 'opération')} à renseigner`;
+  element('unknownOperations').hidden = unknownCount === 0;
 
-  const inDays = next.drivenBy === 'days';
-  const remaining = (inDays ? next.remainingDays : next.remainingKm)!;
-  const unit = inDays ? (Math.abs(remaining) > 1 ? 'jours' : 'jour') : 'km';
-  element('nextStatus').textContent = statusLabels[next.status];
-  element('nextStatus').className = next.status;
-  element('nextServiceType').textContent = `${next.category} · ${next.action}`;
   element('nextServiceTitle').textContent = next.title;
-  element('distanceValue').textContent = formatNumber(Math.abs(remaining));
-  element('distanceUnit').textContent = remaining < 0 ? `${unit} de retard` : `${unit} restants`.replace('jour restants', 'jour restant');
+  element('nextServiceDue').textContent = due;
+  element('nextServiceDue').className = next.status;
+  element('nextServiceType').textContent = formatInterval(next);
   element('nextServiceSummary').textContent = next.details;
   element('nextServiceSource').innerHTML = operationSource(
     next,
@@ -217,15 +209,13 @@ function renderBriefing() {
 
   renderRoadbook(odometer);
   element('priorityList').innerHTML = schedule
-    .filter((item) => item.drivenBy)
+    .filter((item) => item.drivenBy && item !== next)
     .slice(0, 3)
     .map(
       (item) => `
-        <button data-open-service="${escapeHtml(item.id)}" aria-label="Noter : ${escapeHtml(item.title)}, ${escapeHtml(formatDue(item))}">
-          <span class="priority-system">${escapeHtml(item.category)}</span>
+        <button data-open-service="${escapeHtml(item.id)}" aria-label="Noter : ${escapeHtml(item.title)}, ${escapeHtml(dueText(item))}">
           <strong>${escapeHtml(item.title)}</strong>
-          <em class="${item.status}">${escapeHtml(formatDue(item))}</em>
-          <i data-lucide="chevron-right"></i>
+          <span class="${item.status}">${escapeHtml(dueText(item))}</span>
         </button>`
     )
     .join('');
@@ -233,10 +223,8 @@ function renderBriefing() {
   const lastCheck = garage.lastPreRide ? new Date(garage.lastPreRide) : null;
   const checkedToday = lastCheck && toLocalIsoDate(lastCheck) === toLocalIsoDate(new Date());
   element('preRideDate').textContent = lastCheck
-    ? checkedToday
-      ? 'FAIT AUJOURD’HUI'
-      : `DERNIER : ${lastCheck.toLocaleDateString('fr-FR')}`
-    : 'JAMAIS NOTÉ';
+    ? `Dernier contrôle : ${checkedToday ? 'aujourd’hui' : lastCheck.toLocaleDateString('fr-FR')}.`
+    : 'Quatre points à vérifier avant chaque départ.';
 }
 
 function renderRoadbook(odometer: string) {
@@ -247,20 +235,31 @@ function renderRoadbook(odometer: string) {
     stops.set(item.nextKm, [...(stops.get(item.nextKm) ?? []), item]);
   }
   const lastEvent = [...garage.events].sort((a, b) => b.odometer - a.odometer || b.date.localeCompare(a.date))[0];
-  const past = lastEvent
-    ? `<button class="roadbook-stop past" data-screen-jump="journal"><span>${formatNumber(lastEvent.odometer)}</span><i></i><div><small>DERNIÈRE INTERVENTION</small><strong>${escapeHtml(eventTitle(lastEvent))}</strong></div></button>`
-    : '';
   const upcoming = [...stops]
     .sort(([a], [b]) => a - b)
     .slice(0, 4)
     .map(([km, items]) => {
       const others = items.length - 1;
       const action = others ? 'data-screen-jump="maintenance"' : `data-open-service="${escapeHtml(items[0].id)}"`;
-      return `<button class="roadbook-stop ${items[0].status}" ${action}><span>${formatNumber(km)}</span><i></i><div><small>${statusLabels[items[0].status]}</small><strong>${escapeHtml(items[0].title)}</strong>${others ? `<small>et ${plural(others, 'autre opération', 'autres opérations')}</small>` : ''}</div></button>`;
+      // Un retard est devant la moto, pas derrière : son chiffre utile est l'écart, non une borne déjà passée.
+      const remaining = km - garage.odometer;
+      return `
+        <li class="${items[0].status}">
+          <button ${action}>
+            <strong>${remaining < 0 ? `${formatNumber(-remaining)}\u00a0km de retard` : `${formatNumber(km)}\u00a0km`}</strong>
+            <span>${remaining < 0 ? `prévu à ${formatNumber(km)}\u00a0km` : remaining ? `dans ${formatNumber(remaining)}\u00a0km` : 'maintenant'}</span>
+            <b>${escapeHtml(items[0].title)}</b>
+            ${others ? `<small>et ${plural(others, 'autre opération', 'autres opérations')}</small>` : ''}
+          </button>
+        </li>`;
     })
     .join('');
-  element('roadbookTrack').innerHTML = `${past}
-    <div class="roadbook-stop current"><span>${odometer}</span><i></i><div><small>VOUS ÊTES ICI</small><strong>Kilométrage actuel</strong></div></div>
+  element('roadbookTrack').innerHTML = `
+    <li class="current">
+      <strong>${odometer}<small> km</small></strong>
+      <span>${garage.odometerConfirmed ? 'Vous êtes ici' : 'Exemple, à remplacer'}</span>
+      ${lastEvent ? `<button class="text-action" data-screen-jump="journal">Dernière intervention à ${formatNumber(lastEvent.odometer)}\u00a0km</button>` : ''}
+    </li>
     ${upcoming}`;
 }
 
@@ -275,78 +274,81 @@ function renderMaintenance() {
   const urgentCount = schedule.filter((item) => item.status === 'due' || item.status === 'overdue').length;
   const unknownCount = schedule.filter((item) => item.status === 'unknown').length;
 
-  element('scheduleSummary').innerHTML = `
-    <span><strong>${schedule.length}</strong> opérations au plan</span>
-    <span><strong>${urgentCount}</strong> à traiter maintenant</span>
-    <span><strong>${unknownCount}</strong> à renseigner</span>`;
+  element('scheduleSummary').textContent =
+    `${plural(schedule.length, 'opération')} au plan, ${formatNumber(urgentCount)} à traiter maintenant, ${formatNumber(unknownCount)} à renseigner. Échéances calculées d’après votre kilométrage et les manuels.`;
 
-  element('maintenanceList').innerHTML = filtered.length
-    ? filtered
-        .map(
-          (item) => `
+  const renderRow = (item: ComputedMaintenance) => `
         <article class="maintenance-row ${item.status}">
-          <div class="maintenance-status"><span></span><em>${statusLabels[item.status]}</em></div>
-          <div class="maintenance-copy">
-            <span>${escapeHtml(item.category)} · ${escapeHtml(item.action)}</span>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.details)}</p>
-            ${item.condition ? `<small><i data-lucide="info"></i>${escapeHtml(item.condition)}</small>` : ''}
-            ${item.workshop ? `<small><i data-lucide="wrench"></i>${escapeHtml(item.workshop.note)}</small>` : ''}
-          </div>
           <div class="maintenance-due">
-            <strong>${escapeHtml(formatDue(item))}</strong>
+            <strong>${escapeHtml(dueText(item))}</strong>
             <span>${escapeHtml(formatInterval(item))}</span>
-            ${item.nextDate ? `<span>Au plus tard le ${escapeHtml(formatDate(item.nextDate))}</span>` : ''}
-            <span>${
-              item.lastEvent
-                ? `Fait le ${escapeHtml(formatDate(item.lastEvent.date))} à ${formatNumber(item.lastEvent.odometer)} km${item.lastEvent.maintenanceId === item.id ? '' : ' (coupon)'}`
-                : item.theoretical
-                  ? 'Théorique : aucune intervention notée'
-                  : ''
-            }</span>
-            <small>${operationSource(item)}</small>
+            ${item.nextDate ? `<span>au plus tard le ${escapeHtml(formatDate(item.nextDate))}</span>` : ''}
+          </div>
+          <div class="maintenance-copy">
+            <h4>${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.details)}</p>
+            ${item.condition ? `<p class="maintenance-note"><i data-lucide="info"></i>${escapeHtml(item.condition)}</p>` : ''}
+            ${item.workshop ? `<p class="maintenance-note"><i data-lucide="wrench"></i>${escapeHtml(item.workshop.note)}</p>` : ''}
+            <div class="maintenance-meta">
+              ${
+                item.lastEvent
+                  ? `<span>Fait le ${escapeHtml(formatDate(item.lastEvent.date))} à ${formatNumber(item.lastEvent.odometer)} km${item.lastEvent.maintenanceId === item.id ? '' : ' (coupon)'}</span>`
+                  : item.theoretical
+                    ? '<span>Échéance théorique, aucune intervention notée</span>'
+                    : ''
+              }
+              ${operationSource(item)}
+            </div>
           </div>
           <div class="maintenance-actions">
-            <em>${item.professional ? 'CONCESSIONNAIRE' : 'PROPRIÉTAIRE'}</em>
-            <button data-open-service="${escapeHtml(item.id)}">${item.status === 'unknown' ? 'Renseigner' : 'Noter comme fait'}</button>
-            ${item.diagramIds.length ? `<button class="view-on-bike" data-view-diagram="${escapeHtml(item.diagramIds[0])}">Voir le dessin</button>` : ''}
+            <button class="secondary-action" data-open-service="${escapeHtml(item.id)}" aria-label="${item.status === 'unknown' ? 'Renseigner' : 'Noter comme fait'} : ${escapeHtml(item.title)}">${item.status === 'unknown' ? 'Renseigner' : 'Noter comme fait'}</button>
+            ${item.diagramIds.length ? `<button class="text-action" data-view-diagram="${escapeHtml(item.diagramIds[0])}" aria-label="Voir le dessin : ${escapeHtml(item.title)}">Voir le dessin</button>` : ''}
+            ${item.professional ? '<span>À confier à un concessionnaire</span>' : ''}
           </div>
-        </article>`
-        )
+        </article>`;
+
+  // `schedule` est trié par état : chaque état forme un groupe continu.
+  const statuses = [...new Set(filtered.map((item) => item.status))];
+  element('maintenanceList').innerHTML = filtered.length
+    ? statuses
+        .map((status) => {
+          const items = filtered.filter((item) => item.status === status);
+          return `
+      <section class="maintenance-group">
+        <h3 class="${status}">${statusLabels[status]} <span>${items.length}</span></h3>
+        ${items.map(renderRow).join('')}
+      </section>`;
+        })
         .join('')
-    : `<div class="empty-state"><i data-lucide="search-x"></i><h3>Aucune opération trouvée</h3><p>Essayez un autre mot, par exemple « huile » ou « frein ».</p></div>`;
+    : '<div class="empty-state"><h3>Aucune opération trouvée</h3><p>Essayez un autre mot, par exemple « huile » ou « frein ».</p></div>';
 }
 
 function renderJournal() {
   const events = [...garage.events].sort((a, b) => b.date.localeCompare(a.date) || b.odometer - a.odometer);
-  element('journalSummary').innerHTML = `
-    <span><strong>${events.length}</strong> ${events.length > 1 ? 'interventions notées' : 'intervention notée'}</span>
-    <span><strong>${formatNumber(garage.odometer)}</strong> km au compteur</span>
-    <span><strong>${events[0] ? escapeHtml(formatDate(events[0].date)) : '—'}</strong> dernière intervention</span>`;
+  element('journalSummary').textContent = events.length
+    ? `${plural(events.length, 'intervention notée', 'interventions notées')}, la dernière le ${formatDate(events[0].date)}.`
+    : 'Aucune intervention notée pour l’instant.';
   element('journalTimeline').innerHTML = events.length
     ? events
         .map((event) => {
-          const item = maintenanceSchedule.find((candidate) => candidate.id === event.maintenanceId);
           const title = eventTitle(event);
           return `
         <article>
-          <div class="journal-node"><i></i></div>
-          <time datetime="${escapeHtml(event.date)}">${escapeHtml(formatDate(event.date))}</time>
+          <p class="journal-when"><strong>${formatNumber(event.odometer)} km</strong> <time datetime="${escapeHtml(event.date)}">${escapeHtml(formatDate(event.date))}</time></p>
           <div>
-            <p>${escapeHtml(item?.category ?? 'Entretien')} · ${formatNumber(event.odometer)} km</p>
             <h3>${escapeHtml(title)}</h3>
-            ${event.note ? `<span class="journal-note">${escapeHtml(event.note)}</span>` : ''}
+            ${event.note ? `<p class="journal-note">${escapeHtml(event.note)}</p>` : ''}
             <div class="journal-actions">
-              <button data-edit-event="${escapeHtml(event.id)}" aria-label="Modifier : ${escapeHtml(title)}"><i data-lucide="pencil"></i> Modifier</button>
-              <button data-delete-event="${escapeHtml(event.id)}" aria-label="Supprimer : ${escapeHtml(title)}"><i data-lucide="trash-2"></i> Supprimer</button>
+              <button class="text-action" data-edit-event="${escapeHtml(event.id)}" aria-label="Modifier : ${escapeHtml(title)}">Modifier</button>
+              <button class="text-action" data-delete-event="${escapeHtml(event.id)}" aria-label="Supprimer : ${escapeHtml(title)}">Supprimer</button>
             </div>
           </div>
         </article>`;
         })
         .join('')
     : `
-      <div class="journal-empty">
-        <h3>Notez la dernière révision connue.</h3>
+      <div class="empty-state">
+        <h3>Notez la dernière révision connue</h3>
         <p>Les échéances seront alors calculées sur votre historique, et non plus sur les seuls coupons théoriques. Vos factures d’atelier donnent la date et le kilométrage.</p>
         <button class="primary-action" data-open-service="${couponId}">Noter la dernière révision</button>
       </div>`;
@@ -382,15 +384,15 @@ function renderManual() {
     .map(
       (advice) => `
         <article class="advice-row">
-          <div class="advice-index">${escapeHtml(advice.category)}</div>
           <div>
-            <h4>${escapeHtml(advice.title)}</h4>
+            <h3>${escapeHtml(advice.title)}</h3>
             <p>${escapeHtml(advice.body)}</p>
             ${advice.warning ? `<p class="advice-warning"><i data-lucide="triangle-alert"></i>${escapeHtml(advice.warning)}</p>` : ''}
           </div>
           <div class="advice-meta">
             <strong>${escapeHtml(advice.frequency)}</strong>
-            <span>${sourceLink(advice.pages)}</span>
+            <span>${escapeHtml(advice.category)}</span>
+            ${sourceLink(advice.pages)}
           </div>
         </article>`
     )
@@ -405,7 +407,7 @@ function renderManual() {
           (row) => `
         <tr>
           <td>${row.number}</td>
-          <th scope="row">${escapeHtml(row.component)}<small>${escapeHtml(row.operation)}${row.note ? ` · ${escapeHtml(row.note)}` : ''}</small></th>
+          <th scope="row">${escapeHtml(row.component)}<small>${escapeHtml(row.operation)}${row.note ? `. ${escapeHtml(row.note)}` : ''}</small></th>
           ${[...row.codes].map((code) => `<td class="code-${code === '-' ? 'none' : code}"><abbr title="${codeLabels[code]}">${code === '-' ? '·' : code}</abbr></td>`).join('')}
           <td><a href="${publicAsset(manualPdfPath)}#page=${row.page}" target="_blank" rel="noopener" aria-label="Manuel, page PDF ${row.page}">${row.page}</a></td>
         </tr>`
@@ -426,26 +428,36 @@ function navigate(screen: string, diagramId?: string) {
 let currentScreen = '';
 
 function applyRoute() {
-  const [, requested, diagramId] = window.location.hash.split('/');
+  const [, requested, detail] = window.location.hash.split('/');
   const screen = screens.includes(requested) ? requested : 'garage';
-  document.querySelectorAll<HTMLButtonElement>('[data-screen]').forEach((button) => {
+  document.querySelectorAll<HTMLAnchorElement>('[data-screen]').forEach((button) => {
     const active = button.dataset.screen === screen;
     button.classList.toggle('active', active);
     if (active) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
-  const inMore = screen === 'journal' || screen === 'manual';
-  element('mobileMoreTrigger').classList.toggle('active', inMore);
   document.querySelectorAll<HTMLElement>('[data-screen-panel]').forEach((panel) => {
     panel.classList.toggle('active', panel.dataset.screenPanel === screen);
   });
-  if (screen === 'workshop') workshop.open(diagramId);
+  if (screen === 'workshop') workshop.open(detail);
   else workshop.hide();
+  if (screen === 'manual') showManualSection(detail);
   if (screen !== currentScreen) {
     window.scrollTo({ top: 0 });
-    document.querySelector(`[data-screen-panel="${screen}"]`)?.scrollTo({ top: 0 });
   }
   currentScreen = screen;
+}
+
+function showManualSection(requested = 'advice') {
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-manual-panel]')];
+  const section = panels.some((panel) => panel.dataset.manualPanel === requested) ? requested : 'advice';
+  panels.forEach((panel) => panel.classList.toggle('active', panel.dataset.manualPanel === section));
+  document.querySelectorAll<HTMLAnchorElement>('[data-manual-section]').forEach((link) => {
+    const active = link.dataset.manualSection === section;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
 }
 
 function openDiagram(diagramId: string) {
@@ -455,10 +467,16 @@ function openDiagram(diagramId: string) {
 
 window.addEventListener('hashchange', applyRoute);
 
+// L'adresse sert déjà aux écrans : le lien d'évitement déplace seulement le focus.
+document.querySelector('.skip-link')!.addEventListener('click', (event) => {
+  event.preventDefault();
+  element('workspace').focus();
+});
+
 // Un seul écouteur : les listes sont redessinées sans cumuler d'abonnements.
 document.addEventListener('click', (event) => {
   const target = (event.target as Element).closest<HTMLElement>(
-    '[data-screen], [data-screen-jump], [data-open-service], [data-add-service], [data-view-diagram], [data-edit-event], [data-delete-event], [data-assistant-open], [data-ask], [data-close-dialog], [data-maintenance-filter], [data-manual-section]'
+    '[data-screen-jump], [data-open-service], [data-add-service], [data-view-diagram], [data-edit-event], [data-delete-event], [data-assistant-open], [data-ask], [data-close-dialog], [data-maintenance-filter]'
   );
   if (!target) return;
   const { dataset } = target;
@@ -467,9 +485,9 @@ document.addEventListener('click', (event) => {
   if (dataset.closeDialog !== undefined) dialog?.close();
   else if (dataset.ask) ask(dataset.ask);
   else if (dataset.assistantOpen !== undefined) openAssistant();
-  else if (dataset.screen || dataset.screenJump) {
+  else if (dataset.screenJump) {
     dialog?.close();
-    navigate((dataset.screen ?? dataset.screenJump)!);
+    navigate(dataset.screenJump);
   } else if (dataset.viewDiagram) {
     dialog?.close();
     openDiagram(dataset.viewDiagram);
@@ -485,11 +503,6 @@ document.addEventListener('click', (event) => {
     selectInGroup(target, '[data-maintenance-filter]');
     renderMaintenance();
     refreshIcons();
-  } else if (dataset.manualSection) {
-    selectInGroup(target, '[data-manual-section]');
-    document.querySelectorAll<HTMLElement>('[data-manual-panel]').forEach((panel) => {
-      panel.classList.toggle('active', panel.dataset.manualPanel === dataset.manualSection);
-    });
   }
 });
 
@@ -511,8 +524,6 @@ document.querySelectorAll('dialog').forEach((dialog) => {
 
 // ---------------------------------------------------------------- Saisies
 
-element('mobileMoreTrigger').addEventListener('click', () => element<HTMLDialogElement>('mobileMoreSheet').showModal());
-
 element('editOdometer').addEventListener('click', () => {
   odometerInput.value = garage.odometerConfirmed ? `${garage.odometer}` : '';
   odometerInput.placeholder = `${garage.odometer}`;
@@ -528,6 +539,7 @@ element('odometerForm').addEventListener('submit', (event) => {
   const highest = Math.max(0, ...garage.events.map((candidate) => candidate.odometer));
   if (!odometerInput.value || !isOdometer(value)) {
     element('odometerError').textContent = 'Saisissez un kilométrage entre 0 et 999 999.';
+    odometerInput.focus();
     return;
   }
   if (value < highest) {
@@ -583,6 +595,7 @@ element('serviceForm').addEventListener('submit', (submitEvent) => {
         : '';
   if (error) {
     element('serviceError').textContent = error;
+    (error.includes('date') ? serviceDate : serviceOdometer).focus();
     return;
   }
 
@@ -687,9 +700,9 @@ const suggestions = ['Que dois-je prévoir bientôt ?', 'Quelle pression pour le
 
 function renderSuggestions(questions: string[], title: string) {
   element('assistantPrompts').innerHTML =
-    `<p class="eyebrow">${escapeHtml(title)}</p>` +
+    `<h3>${escapeHtml(title)}</h3>` +
     questions
-      .map((question) => `<button data-ask="${escapeHtml(question)}">${escapeHtml(question)} <i data-lucide="arrow-up-right"></i></button>`)
+      .map((question) => `<button data-ask="${escapeHtml(question)}">${escapeHtml(question)}</button>`)
       .join('');
 }
 
@@ -720,7 +733,7 @@ function ask(question: string) {
           : '';
   element('assistantAnswer').innerHTML = `
     <p class="assistant-asked">${escapeHtml(question)}</p>
-    <h2>${escapeHtml(answer.title)}</h2>
+    <h3>${escapeHtml(answer.title)}</h3>
     <p class="assistant-text">${escapeHtml(answer.text)}</p>
     ${
       answer.parts?.length
@@ -730,7 +743,7 @@ function ask(question: string) {
     ${answer.warning ? `<p class="assistant-warning"><i data-lucide="triangle-alert"></i>${escapeHtml(answer.warning)}</p>` : ''}
     ${origin ? `<p class="assistant-source"><i data-lucide="shield-check"></i>${origin}</p>` : ''}
     <div class="assistant-actions">${answer.actions.map(actionButton).join('')}</div>`;
-  renderSuggestions(answer.related.length ? answer.related : suggestions, answer.found ? 'VOIR AUSSI' : 'ESSAYEZ');
+  renderSuggestions(answer.related.length ? answer.related : suggestions, answer.found ? 'Voir aussi' : 'Essayez');
   element('assistantBody').scrollTop = 0;
   refreshIcons();
 }
@@ -746,10 +759,10 @@ element('assistantQuestion').addEventListener('submit', (event) => {
 // ---------------------------------------------------------------- Démarrage
 
 element('assistantAnswer').innerHTML = `
-  <h2>Que voulez-vous savoir ?</h2>
+  <h3>Que <span class="nowrap">voulez-vous</span> savoir ?</h3>
   <p class="assistant-text">Je cherche la réponse dans le manuel constructeur, le manuel d’atelier, le catalogue de pièces et votre carnet. Chaque réponse cite sa source. Si l’information n’y est pas, je vous le dis.</p>`;
-renderSuggestions(suggestions, 'POUR COMMENCER');
-document.querySelectorAll('[data-maintenance-filter], [data-manual-section]').forEach((button) => {
+renderSuggestions(suggestions, 'Pour commencer');
+document.querySelectorAll('[data-maintenance-filter]').forEach((button) => {
   button.setAttribute('aria-pressed', `${button.classList.contains('active')}`);
 });
 renderManual();

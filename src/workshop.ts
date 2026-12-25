@@ -46,16 +46,6 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
   const partCard = element('partCard');
   const stageLink = element<HTMLAnchorElement>('stageDiagramLink');
 
-  // Le modèle occupe la place laissée par la barre d'outils et la ligne d'état.
-  const toolbar = stage.querySelector<HTMLElement>('.toolbar')!;
-  const placeViewport = () => {
-    viewport.style.top = `${toolbar.offsetTop + toolbar.offsetHeight}px`;
-    viewport.style.bottom = `${status.offsetHeight ? stage.clientHeight - status.offsetTop : 0}px`;
-  };
-  const overlays = new ResizeObserver(() => requestAnimationFrame(placeViewport));
-  overlays.observe(toolbar);
-  overlays.observe(status);
-
   let views: PartView[] = [];
   let selected: PartView | null = null;
   let system = 'all';
@@ -172,9 +162,6 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
     if (stageImage.getAttribute('src') !== image) stageImage.src = image;
     stageImage.alt = electrical ? 'Schéma électrique constructeur' : `Vue éclatée : ${title}`;
     stageLink.href = image;
-    element('stageDiagramId').textContent = electrical ? 'MANUEL 8-4' : `DESSIN ${selected.diagramId}`;
-    element('stageDiagramTitle').textContent = electrical ? 'Schéma électrique' : title;
-    element('diagramStage').classList.toggle('active', mode !== 'model');
     stage.classList.toggle('diagram-active', mode !== 'model');
     document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((button) => {
       const current = button.dataset.mode === mode;
@@ -211,7 +198,7 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
           <span class="assembly-index" style="--system-color:${systemColors[view.system] ?? systemColors.misc}">${String(view.index).padStart(2, '0')}</span>
           <span class="assembly-copy">
             <strong>${escapeHtml(viewTitle(view))}</strong>
-            <small>${escapeHtml(systemLabels[view.system] ?? view.system)} · ${detail}</small>
+            <small>${escapeHtml(systemLabels[view.system] ?? view.system)}, ${detail}</small>
           </span>
         </button>`;
           })
@@ -233,11 +220,9 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
     if (!selected) return;
     const matches = new Set(searchInput.value.trim() ? searchParts(selected, searchInput.value) : []);
     element('selectedTitle').textContent = viewTitle(selected);
-    element('selectedMeta').innerHTML = `
-      <span>Dessin ${escapeHtml(selected.diagramId)}</span>
-      <span>${escapeHtml(systemLabels[selected.system] ?? selected.system)}</span>`;
+    element('selectedMeta').textContent =
+      `Dessin ${selected.diagramId}, ${selected.parts.length} pièce${selected.parts.length > 1 ? 's' : ''}.`;
     element<HTMLAnchorElement>('sourceLink').href = selected.sourceUrl;
-    element('partsCount').textContent = `${selected.parts.length} pièce${selected.parts.length > 1 ? 's' : ''}`;
     const identified = modelParts[selected.diagramId];
     // Plusieurs références pour un repère : seul ce qui les distingue (cote, couleur) suit le nom.
     const variant = (part: Part) => {
@@ -295,10 +280,9 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
           .map(
             (item) => `
         <button data-open-service="${escapeHtml(item.id)}" aria-label="Noter : ${escapeHtml(item.title)}">
-          <span>${escapeHtml(item.action)}</span>
           <strong>${escapeHtml(item.title)}</strong>
-          <small>${escapeHtml(formatInterval(item))}</small>
-          <i data-lucide="plus"></i>
+          <small>${escapeHtml(item.action)}, ${escapeHtml(formatInterval(item))}</small>
+          <span>Noter</span>
         </button>`
           )
           .join('')
