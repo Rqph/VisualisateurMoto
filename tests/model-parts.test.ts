@@ -127,3 +127,89 @@ test('les roues et le moteur se démontent dans l’ordre du manuel', () => {
   const stack = ['32', '30', '5', '19', '28', '27', '26', '25'].map(height);
   assert.deepEqual(stack, [...stack].sort((a, b) => a - b));
 });
+
+// Modèles construits d'après un dessin. Les quantités, posées d'après ce dessin, protègent d'une perte à la reconstruction.
+const drawnModels: Record<string, { file: string; quantities?: Record<string, number> }> = {
+  '248079': { file: 'complete-engine-248079.glb' },
+  '248080': { file: 'camshaft-timing-248080.glb', quantities: { '1': 2, '24': 2 } },
+  '248083': { file: 'allumage-demarreur-stator-248083.glb', quantities: { '10': 2 } },
+  '248084': { file: 'half-crankcases-248084.glb', quantities: { '27': 3, '36': 1, '34': 1, '38': 2 } },
+  '248085': { file: 'lh-engine-cover-248085.glb', quantities: { '8': 10, '14': 3, '15': 4 } },
+  '248086': { file: 'rh-engine-covers-248086.glb', quantities: { '1': 13, '18': 12 } },
+  '248087': { file: 'pompe-eau-248087.glb', quantities: { '6': 2, '9': 3 } },
+  '248089': { file: 'gear-box-248089.glb', quantities: { '21': 2, '32': 2 } },
+  '248090': { file: 'corps-de-papillon-248090.glb', quantities: { '8': 2, '18': 2, '25': 2 } },
+  '248091': { file: 'lubrification-248091.glb', quantities: { '9': 3, '15': 3 } },
+  '248095': { file: 'echappement-248095.glb', quantities: { '1': 2, '2': 4, '6': 2 } },
+  '248096': { file: 'filtre-a-air-248096.glb', quantities: { '16': 4 } },
+  '248097': { file: 'reservoir-carburant-radiateur-248097.glb', quantities: { '13': 5, '16': 4 } },
+  '248098': { file: 'face-avant-retroviseur-248098.glb', quantities: { '2': 4, '6': 20 } },
+  '248099': { file: 'main-fairings-248099.glb', quantities: { '5': 3, '6': 20, '7': 15, '17': 2 } },
+  '248100': { file: 'carenage-lateral-248100.glb', quantities: { '3': 20, '8': 4, '18': 16 } },
+  '248101': { file: 'bras-oscillant-248101.glb', quantities: { '15': 3, '18': 2, '25': 2 } },
+  '248102': { file: 'front-rear-brake-248102.glb', quantities: { '7': 2, '9': 18, '18': 4, '21': 4 } },
+  '248103': { file: 'radiateur-pompe-eau-248103.glb', quantities: { '7': 4, '23': 6 } },
+  '248104': { file: 'chassis-248104.glb', quantities: { '5': 2, '24': 4 } },
+  '248105': { file: 'front-footpeg-248105.glb', quantities: { '8': 4, '19': 2 } },
+  '248106': { file: 'rear-footpeg-248106.glb', quantities: { '12': 4 } },
+  '248107': { file: 'bequille-centrale-248107.glb', quantities: { '17': 2, '19': 2 } },
+  '248108': { file: 'handlebar-ctrl-248108.glb', quantities: { '4': 3, '33': 4 } },
+  '248109': { file: 'headlight-fairing-248109.glb', quantities: { '2': 10, '3': 10, '4': 10, '6': 4, '11': 5 } },
+  '248110': { file: 'tail-guard-248110.glb', quantities: { '4': 16, '8': 4, '31': 4, '35': 4 } },
+  '248111': { file: 'plate-lighting-248111.glb', quantities: { '13': 4, '14': 5, '16': 3 } },
+  '248112': { file: 'headlights-instr-248112.glb', quantities: { '2': 8, '6': 9, '11': 2 } },
+  '248113': { file: 'front-mudguard-248113.glb', quantities: { '6': 1, '18': 6 } },
+  '248114': { file: 'electric-system-248114.glb', quantities: { '2': 3, '24': 8 } },
+  '248115': { file: 'side-bags-bracket-248115.glb', quantities: { '2': 2, '9': 2 } },
+  '248116': { file: 'workshop-tools-248116.glb' },
+  '248117': { file: 'maintenance-kit-248117.glb' },
+};
+
+for (const [diagramId, { file, quantities = {} }] of Object.entries(drawnModels)) {
+  test(`le modèle ${diagramId} contient les pièces de son dessin`, () => {
+    const nodes = modelNodes(file);
+    // Un ensemble complet peut avoir sa propre forme ou n'être que la somme de ses pièces.
+    const present = new Set(nodes.map(({ part }) => part));
+    for (const [number, part] of Object.entries(modelParts[diagramId])) {
+      if (part.undrawn) assert.ok(!present.has(number), `n° ${number} n'est pas dessiné`);
+      else assert.ok(present.has(number) || part.members, `n° ${number} manque`);
+    }
+    for (const number of present) assert.ok(modelParts[diagramId][number], `n° ${number} sans fiche`);
+    const quantity = countIn(nodes);
+    assert.deepEqual(Object.fromEntries(Object.keys(quantities).map((part) => [part, quantity(part)])), quantities);
+    for (const { path } of nodes) assert.ok(path.flat().every(Number.isFinite));
+  });
+}
+
+test('chaque assemblage du catalogue a son modèle identifiable', () => {
+  assert.deepEqual(Object.keys(drawnModels).length, 33);
+  for (const { diagramId } of views) assert.ok(modelParts[diagramId], diagramId);
+});
+
+test('les nouveaux modèles se démontent des fixations vers le corps', () => {
+  const removedFrom = (diagramId: string, ...parts: string[]) => {
+    const nodes = modelNodes(drawnModels[diagramId].file);
+    const stages = parts.map((part) => {
+      const stage = firstMove(nodes, part);
+      return stage < 0 ? Infinity : stage; // La pièce de base ne bouge pas.
+    });
+    assert.deepEqual(stages, [...stages].sort((a, b) => a - b), `${diagramId} : ${parts.join(', ')}`);
+    assert.ok(stages.at(-1)! > stages[0], diagramId);
+  };
+  removedFrom('248080', '4', '20');
+  removedFrom('248083', '3', '1');
+  removedFrom('248084', '34', '1');
+  removedFrom('248085', '8', '9');
+  removedFrom('248086', '1', '4');
+  removedFrom('248087', '9', '14');
+  removedFrom('248089', '26', '28');
+  removedFrom('248091', '3', '5');
+  removedFrom('248095', '2', '3');
+  removedFrom('248101', '24', '23');
+  removedFrom('248102', '21', '14');
+  removedFrom('248103', '1', '4');
+  removedFrom('248109', '2', '1');
+  removedFrom('248110', '23', '21');
+  removedFrom('248112', '10', '8');
+  removedFrom('248114', '5', '4');
+});

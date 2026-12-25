@@ -18,8 +18,8 @@ export const degrees = (value) => (value * Math.PI) / 180;
 const alongX = new Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1);
 
 /** Garde les arêtes vives et lisse les surfaces courbes. */
-const finish = (geometry) => {
-  const smooth = toCreasedNormals(geometry, degrees(32));
+export const finish = (geometry, crease = 32) => {
+  const smooth = toCreasedNormals(geometry, degrees(crease));
   smooth.deleteAttribute('uv');
   return smooth;
 };
@@ -195,12 +195,13 @@ function layOut(groups) {
  * Un assemblage qui ne s'ouvre pas sur un seul axe donne à la place, par groupe,
  * `places: [{ at: position, toward: orientation de l'axe, path: [étapes] }]` : le nœud porte alors `path`, ses déplacements successifs en mm.
  */
-export async function writeAssembly(target, name, materials, groups, { upright = false } = {}) {
+export async function writeAssembly(target, name, materials, groups, { upright = false, yaw = 0 } = {}) {
   await MeshoptEncoder.ready;
   const document = new Document();
   const buffer = document.createBuffer();
   const root = document.createNode(name).setScale([0.001, 0.001, 0.001]);
   if (upright) root.setRotation([0, 0, Math.SQRT1_2, Math.SQRT1_2]);
+  if (yaw) root.setRotation([0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)]);
   document.createScene(name).addChild(root);
   const gltfMaterials = Object.fromEntries(
     Object.entries(materials).map(([key, { color, metalness, roughness }]) => [
@@ -229,14 +230,14 @@ export async function writeAssembly(target, name, materials, groups, { upright =
     const places =
       group.places ??
       (group.angles ?? [0]).map((angle) => ({ angle, at: [group.x ?? 0, 0, 0], spread: [Math.round((spreads[index] - (group.x ?? 0)) * 100) / 100, 0, 0] }));
-    for (const { angle = 0, at = [0, 0, 0], toward, spread, path } of places) {
+    for (const { angle = 0, at = [0, 0, 0], toward, rotation, spread, path } of places) {
       seen[group.part] = (seen[group.part] ?? 0) + 1;
       root.addChild(
         document
           .createNode(`${name}-${group.part}-${seen[group.part]}`)
           .setMesh(meshFor(group))
           .setTranslation(at)
-          .setRotation(toward ? facing(toward) : [Math.sin(angle / 2), 0, 0, Math.cos(angle / 2)])
+          .setRotation(rotation ?? (toward ? facing(toward) : [Math.sin(angle / 2), 0, 0, Math.cos(angle / 2)]))
           .setExtras({ part: group.part, step: index + 1, ...(path ? { path } : { spread }) })
       );
     }

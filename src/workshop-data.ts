@@ -54,8 +54,8 @@ export const workshopRecords: WorkshopRecord[] = [
   tool('Clé à cartouche de filtre à huile', 'Outil courant', [16], ['248091']),
 
   // ------------------------------------------------------------ Allumage, culasse, distribution
-  torque('Bougies', '12 N·m, filets à la graisse cuivre', [59, 259], ['248083', '248081'], 'Le manuel utilisateur indique 15 N·m.'),
-  limit('Écartement des électrodes de bougie', '0,6 à 0,7 mm', [23], ['248083', '248081'], 'Le manuel utilisateur indique 0,7 à 0,8 mm.'),
+  torque('Bougies', '12 N·m, filets à la graisse cuivre', [59, 259], ['248083', '248081', '248080'], 'Le manuel utilisateur indique 15 N·m.'),
+  limit('Écartement des électrodes de bougie', '0,6 à 0,7 mm', [23], ['248083', '248081', '248080'], 'Le manuel utilisateur indique 0,7 à 0,8 mm.'),
   torque('Support de bobine', '10 N·m', [59, 259], ['248080', '248083']),
   torque('Cache d’arbres à cames (couvre-culasse)', '12 N·m, embouts caoutchouc à renouveler', [261], ['248080']),
   torque('Tendeur de chaîne de distribution, fixation', '10 N·m', [263], ['248080']),

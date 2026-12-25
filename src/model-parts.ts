@@ -1,5 +1,6 @@
-// Pièces identifiables des modèles 3D construits par script (scripts/build-*-model.mjs).
+// Pièces identifiables des modèles 3D construits par script (scripts/build-*.mjs).
 // Les clés sont les repères du catalogue ; chaque pièce du GLB porte le sien.
+import { drawnParts } from './drawn-parts.ts';
 import { generalTorques, workshopRecords, type WorkshopRecord } from './workshop-data.ts';
 
 export type ModelPart = {
@@ -14,9 +15,12 @@ export type ModelPart = {
   members?: string[];
   /** Repère visible sur le dessin mais absent de la liste de pièces du catalogue. */
   unlisted?: true;
+  /** Repère de la liste absent du dessin : aucune forme dans le modèle. */
+  undrawn?: true;
 };
 
 export const modelParts: Record<string, Record<string, ModelPart>> = {
+  ...drawnParts,
   '248088': {
     '1': { name: 'Bague de guidage', note: 'Se glisse dans le roulement à aiguilles et porte la cloche.' },
     '2': {
