@@ -238,9 +238,13 @@ function cylinderHead() {
   const outletFlange = new Shape();
   outletFlange.setFromPoints([[-31, 0], [-26, 8], [-14, 18], [0, 23], [14, 18], [26, 8], [31, 0], [26, -8], [14, -18], [0, -23], [-14, -18], [-26, -8]].map(([y, z]) => new Vector2(y, z)));
   outletFlange.holes.push(circle(17.5), hole(2.7, 25, 0), hole(2.7, -25, 0));
+  // Nervures de fonderie autour du corps, colonnes des vis et rebord du plan de joint.
+  const grown = (k) => outline([[-96 - k, -68 - k], [124 + k, -68 - k], [124 + k, 68 + k], [-96 - k, 68 + k]]);
+  const rib = (x0, x1, k) => { const shape = grown(k); shape.holes.push(outline([[-93, -65], [121, -65], [121, 65], [-93, 65]].reverse(), Path)); return extrude(shape, x0, x1, 0.6, 12); };
+  const cast = [rib(20, 23, 4), rib(33, 36, 4), rib(46, 49, 4), rib(90, 100.5, 3.6), ...[-60, -20, 20, 60].flatMap((y) => [1, -1].map((side) => ring(3, 92, 0.01, 6, 1, 20).translate(0, y, side * 65))), ...[1, -1].map((side) => ring(3, 92, 0.01, 6, 1, 20).translate(0, -93, side * 34))];
   return [
     { material: 'aluminium', geometry: merge(
-      extrude(deck, 0, 9, 0.8, 36), extrude(core, 8.6, 50, 0.4, 20), extrude(wall, 49, 96, 0.4, 16), extrude(rim, 95, 101, 0.8, 16), extrude(partition, 49, 96, 0.4),
+      cast, extrude(deck, 0, 9, 0.8, 36), extrude(core, 8.6, 50, 0.4, 20), extrude(wall, 49, 96, 0.4, 16), extrude(rim, 95, 101, 0.8, 16), extrude(partition, 49, 96, 0.4),
       plugs.map(([y, z]) => ring(48, 98, 11, 14, 0.8, 40).translate(0, y, z)), ring(48, 74, 10.2, 15, 0.8, 40), bores, [1, -1].map(bearing), intake, exhaust,
       aim(extrude(outletFlange, -4, 10, 0.8, 32), [0, -1, 0], [36, -94, 14])
     ) },

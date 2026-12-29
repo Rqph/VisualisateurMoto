@@ -1,3 +1,4 @@
+import { bikeModel, bikeZone, engineAssemblies, engineZone } from './bike.ts';
 import { matchesView, modelPath, searchParts, viewTitle, type Part, type PartView } from './catalog.ts';
 import { refreshIcons } from './icons.ts';
 import { maintenanceSchedule } from './maintenance.ts';
@@ -9,7 +10,7 @@ import { modelPart, modelPartRecords, modelParts, unlistedParts } from './model-
 import type { Viewer } from './viewer3d.ts';
 import { workshopRecordsFor, workshopSourceLabel, type WorkshopKind, type WorkshopRecord } from './workshop-data.ts';
 
-type Mode = 'diagram' | 'model' | 'electrical';
+type Mode = 'bike' | 'diagram' | 'model' | 'electrical';
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const electricalDiagram = 'manual/electrical-system.png';
@@ -54,6 +55,10 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
   let viewer: Promise<Viewer> | null = null;
   let shownModel: string | null = null;
   let pickedPart: string | null = null;
+  /** Moto entière : faux tant que rien n'y est désigné, ou après un appui dans le vide. */
+  let zoneShown = false;
+
+  const in3d = () => mode === 'model' || mode === 'bike';
 
   /** Choisit une pièce par son repère, depuis le modèle 3D ou depuis la liste. */
   function pickPart(number: string | null) {
@@ -74,13 +79,65 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
     highlightPicked();
   }
 
+  /** Moto entière : toucher une zone choisit son assemblage. */
+  function pickZone(diagramId: string | null) {
+    zoneShown = diagramId !== null;
+    // Un assemblage interne au moteur reste choisi quand on touche de nouveau le moteur.
+    if (diagramId && diagramId !== bikeZone(selected?.diagramId ?? '')) return onSelect(diagramId);
+    renderPartCard();
+    highlightPicked();
+  }
+
   function highlightPicked() {
+    if (mode === 'bike') {
+      const zone = zoneShown && selected ? bikeZone(selected.diagramId) : null;
+      void viewer?.then((instance) => instance.highlight(zone ? [zone] : [], true)).catch(() => undefined);
+      return;
+    }
     const part = selected && pickedPart ? modelPart(selected.diagramId, pickedPart) : undefined;
     const numbers = part ? (part.members ?? [pickedPart!]) : [];
     void viewer?.then((instance) => instance.highlight(numbers)).catch(() => undefined);
   }
 
+  function renderZoneCard() {
+    partCard.setAttribute('aria-label', 'Assemblage sélectionné');
+    partCard.hidden = !zoneShown || !selected;
+    if (!zoneShown || !selected) {
+      partCard.innerHTML = '';
+      return;
+    }
+    const { diagramId } = selected;
+    const zone = bikeZone(diagramId);
+    const note = !zone
+      ? 'Cette planche n’a pas de place dessinée sur la moto entière.'
+      : zone !== diagramId
+        ? 'Se trouve dans le moteur ou fixé dessus : le moteur est mis en évidence.'
+        : '';
+    const engine = [engineZone, ...engineAssemblies];
+    const siblings = zone === engineZone ? views.filter((view) => view !== selected && engine.includes(view.diagramId)) : [];
+    partCard.innerHTML = `
+      <div>
+        <header><h3>${escapeHtml(viewTitle(selected))}</h3></header>
+        ${note && `<p>${note}</p>`}
+        <div class="zone-actions">
+          <button data-zone-mode="model">Voir ses pièces en 3D</button>
+          <button data-zone-mode="diagram">Dessin</button>
+        </div>
+      </div>
+      ${
+        siblings.length
+          ? `<div class="zone-inside"><h4>Assemblages du moteur</h4>${siblings
+              .map((view) => `<button data-zone-assembly="${escapeHtml(view.diagramId)}">${escapeHtml(viewTitle(view))}</button>`)
+              .join('')}</div>`
+          : ''
+      }
+      <button class="icon-button" data-close-part aria-label="Fermer la fiche de l’assemblage"><i data-lucide="x"></i></button>`;
+    refreshIcons();
+  }
+
   function renderPartCard() {
+    if (mode === 'bike') return renderZoneCard();
+    partCard.setAttribute('aria-label', 'Pièce sélectionnée');
     const part = selected && pickedPart ? modelPart(selected.diagramId, pickedPart) : undefined;
     const references = selected?.parts.filter(({ number }) => number === pickedPart) ?? [];
     const [reference] = references;
@@ -115,30 +172,32 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
   }
 
   async function updateModel() {
-    const active = visible && mode === 'model';
-    if (!active) {
-      if (viewer) (await viewer.catch(() => null))?.setActive(visible && mode === 'model');
+    if (!visible || !in3d()) {
+      if (viewer) (await viewer.catch(() => null))?.setActive(visible && in3d());
       return;
     }
     const target = selected;
-    const path = target && modelPath(target.diagramId);
+    const bike = mode === 'bike';
+    const path = bike ? bikeModel : target && modelPath(target.diagramId);
     if (!target || !path) return;
 
     try {
-      if (shownModel !== path) setStatus('Chargement du modèle…');
-      viewer ??= import('./viewer3d.ts').then(({ createViewer }) => createViewer(viewport, pickPart));
+      if (shownModel !== path) setStatus(bike ? 'Chargement de la moto…' : 'Chargement du modèle…');
+      viewer ??= import('./viewer3d.ts').then(({ createViewer }) => createViewer(viewport, (part) => (mode === 'bike' ? pickZone(part) : pickPart(part))));
       const instance = await viewer;
-      instance.setActive(visible && mode === 'model');
+      instance.setActive(visible && in3d());
+      highlightPicked();
       if (shownModel === path) return;
       shownModel = path;
-      highlightPicked();
       const separable = await instance.show(publicAsset(path));
       if (separable === null) return;
       spreadRange.disabled = !separable;
       setStatus(
-        modelParts[target.diagramId]
-          ? 'Touchez une pièce pour l’identifier. Proportions du dessin, à ne pas utiliser pour prendre une cote'
-          : 'Forme indicative, à ne pas utiliser pour prendre une cote'
+        bike
+          ? 'Touchez la moto pour choisir un assemblage. Implantation ajustée à vue, à ne pas utiliser pour prendre une cote'
+          : modelParts[target.diagramId]
+            ? 'Touchez une pièce pour l’identifier. Proportions du dessin, à ne pas utiliser pour prendre une cote'
+            : 'Forme indicative, à ne pas utiliser pour prendre une cote'
       );
     } catch (error) {
       console.error('Vue 3D indisponible', error);
@@ -162,13 +221,13 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
     if (stageImage.getAttribute('src') !== image) stageImage.src = image;
     stageImage.alt = electrical ? 'Schéma électrique constructeur' : `Vue éclatée : ${title}`;
     stageLink.href = image;
-    stage.classList.toggle('diagram-active', mode !== 'model');
+    stage.classList.toggle('diagram-active', !in3d());
     document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((button) => {
       const current = button.dataset.mode === mode;
       button.classList.toggle('active', current);
       button.setAttribute('aria-pressed', `${current}`);
     });
-    if (mode !== 'model') setStatus('');
+    if (!in3d()) setStatus('');
     void updateModel();
   }
 
@@ -293,13 +352,22 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
   function select(diagramId: string, nextMode: Mode = mode) {
     const view = views.find((candidate) => candidate.diagramId === diagramId);
     if (!view) return;
-    if (view !== selected) pickedPart = null;
+    if (view !== selected) {
+      pickedPart = null;
+      if (selected) zoneShown = true;
+    }
     selected = view;
     mode = nextMode;
     renderPartCard();
     renderList();
     revealSelected();
     renderInspector();
+    renderStage();
+  }
+
+  function setMode(next: Mode) {
+    mode = next;
+    renderPartCard();
     renderStage();
   }
 
@@ -326,25 +394,26 @@ export function createWorkshop(onSelect: (diagramId: string) => void) {
     pickPart(number === pickedPart ? null : number);
     if (!pickedPart) return;
     if (mode !== 'model') {
-      mode = 'model';
-      renderStage();
+      setMode('model');
     }
     // Sur téléphone la liste est sous le modèle : on remonte montrer la pièce demandée.
     const box = stage.getBoundingClientRect();
     if (box.bottom < window.innerHeight / 3) stage.scrollIntoView();
   });
   partCard.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('[data-close-part]')) pickPart(null);
+    const button = (event.target as Element).closest<HTMLButtonElement>('button');
+    if (!button) return;
+    if (button.dataset.zoneAssembly) onSelect(button.dataset.zoneAssembly);
+    else if (button.dataset.zoneMode) setMode(button.dataset.zoneMode as Mode);
+    else if (mode === 'bike') pickZone(null);
+    else pickPart(null);
   });
   searchInput.addEventListener('input', () => {
     renderList();
     renderInspector();
   });
   document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((button) =>
-    button.addEventListener('click', () => {
-      mode = button.dataset.mode as Mode;
-      renderStage();
-    })
+    button.addEventListener('click', () => setMode(button.dataset.mode as Mode))
   );
   spreadRange.addEventListener('input', () => {
     void viewer?.then((instance) => instance.setSpread(Number(spreadRange.value)));

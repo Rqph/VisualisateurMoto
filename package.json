@@ -25,6 +25,7 @@
     "@gltf-transform/functions": "4",
     "@types/three": "^0.166.0",
     "meshoptimizer": "0.22",
+    "sculta-3d": "0.5.1",
     "typescript": "^5.5.3",
     "vite": "^5.3.4"
   }

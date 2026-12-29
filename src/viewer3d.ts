@@ -29,8 +29,8 @@ type Fragment = { node: Object3D; box: Box3; center: Vector3; size: number };
 export type Viewer = {
   /** Affiche un modèle et dit s'il a plusieurs corps à écarter ; `null` si un autre a été demandé entre-temps. */
   show(url: string): Promise<boolean | null>;
-  /** Met en évidence les pièces portant ces repères ; aucune si la liste est vide. */
-  highlight(parts: readonly string[]): void;
+  /** Met en évidence les pièces portant ces repères ; aucune si la liste est vide. `cool` : en bleu, lisible sur les carénages rouges. */
+  highlight(parts: readonly string[], cool?: boolean): void;
   setSpread(amount: number): void;
   resetCamera(): void;
   setActive(active: boolean): void;
@@ -38,7 +38,8 @@ export type Viewer = {
 
 /** Fin de course du curseur d'écartement ; un trajet en plusieurs étapes s'y achève. */
 const maxSpread = 1.5;
-const accent = new Color('#e5313f');
+const warmAccent = new Color('#e5313f');
+const coolAccent = new Color('#35b8f0');
 const viewDirection = new Vector3(0.85, 0.55, 1).normalize();
 
 function disposeModel(model: Object3D) {
@@ -119,6 +120,7 @@ export function createViewer(container: HTMLElement, onPick: (part: string | nul
   let pieces: Piece[] = [];
   let named = false;
   let highlighted: readonly string[] = [];
+  let accent = warmAccent;
   let overlays: { mesh: Mesh; original: Material; lit: Material; ghost: Mesh }[] = [];
   let spread = 0;
   let active = false;
@@ -352,8 +354,9 @@ export function createViewer(container: HTMLElement, onPick: (part: string | nul
       resetCamera();
       return pieces.length > 1;
     },
-    highlight(parts) {
+    highlight(parts, cool = false) {
       highlighted = parts;
+      accent = cool ? coolAccent : warmAccent;
       applyHighlight();
     },
     setSpread(amount) {

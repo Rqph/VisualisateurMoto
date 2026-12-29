@@ -13,8 +13,9 @@ technique 3D.
   réponse cite sa page, aucun texte n'est généré ;
 - journal des interventions, modifiable, avec export et import d'une sauvegarde ;
 - contrôle rapide avant départ ;
-- atelier : dessins constructeur, modèles 3D à écarter, schéma électrique, et
-  pour chaque assemblage les couples, limites d'usure et outils relevés ;
+- atelier : moto entière en 3D à toucher pour choisir un assemblage, dessins
+  constructeur, modèles 3D à écarter, schéma électrique, et pour chaque
+  assemblage les couples, limites d'usure et outils relevés ;
 - consultation hors ligne après une première visite. Un modèle 3D est
   disponible hors ligne une fois ouvert ; le PDF du manuel demande le réseau.
 
@@ -84,3 +85,17 @@ et des cotes d'atelier. Les formes que ces sources ne cotent pas, carénages
 surtout, sont approchées : la fiche de la pièce le dit. Chaque pièce du fichier porte
 son repère du catalogue ; les noms et les valeurs associées sont dans
 `src/model-parts.ts` et `src/drawn-parts.ts`.
+
+Les volumes passent par [Sculta](https://www.npmjs.com/package/sculta-3d), un
+moteur de modélisation solide installé avec les dépendances de développement :
+`scripts/sculta.mjs` unit les volumes emboîtés d'un corps, taille les panneaux et
+vérifie que le résultat est un solide fermé. Chaque script affiche les corps qui
+sont restés en plusieurs volumes. Le profil de l'habillage est relevé dans
+`scripts/bike-body.mjs` sur la vue de côté publiée par Benelli ; les largeurs
+sont estimées. `node scripts/build-models.mjs` reconstruit tout, moto entière
+comprise ; un ou plusieurs mots limitent la liste, par exemple
+`node scripts/build-models.mjs 248098 moto`.
+
+La moto entière réunit ces modèles, allégés, dans un seul fichier :
+`node --experimental-strip-types scripts/build-moto.mjs`, à relancer quand l'un
+d'eux change. Les raccords entre assemblages sont ajustés à vue.

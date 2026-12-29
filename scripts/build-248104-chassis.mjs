@@ -90,8 +90,8 @@ m.add(13, 1, paint('acier', nut(6, 6, 7)), [[1022, 486, 146], [292, 357], up]);
 const cover = (s) => {
   // Rangées de haut en bas ; colonnes orientées pour que la face extérieure regarde vers le côté de la moto.
   const rows = [[690, 560, 690, 6], [640, 520, 700, 20], [580, 512, 668, 26], [510, 498, 624, 22], [440, 500, 606, 20], [370, 496, 604, 22], [300, 500, 592, 14], [236, 520, 570, 4]].reverse();
-  const grid = rows.map(([y, x0, x1, bulge]) => [0, 0.25, 0.6, 1].map((t, i) => [x0 + (x1 - x0) * t, y, s * (146 + bulge * [0, 1, 0.8, 0][i])]));
-  return paint('plastique noir', shell(s > 0 ? grid : grid.map((row) => [...row].reverse()), 3, { steps: 4 }), pose(extrude(sector(12, 30, 0, TAU - 0.001), 0, 8, 1), [0, 0, s], up, [560, 385, s * 160]), side([[500, 690], [560, 700], [600, 640], [540, 620]], s * 146 - 2, s * 146 + 6, { r: 14 }));
+  const grid = rows.map(([y, x0, x1, bulge]) => [0, 0.25, 0.6, 1].map((t, i) => [x0 + (x1 - x0) * t, y, s * (122 + bulge * [0, 1, 0.8, 0][i])]));
+  return paint('plastique noir', shell(s > 0 ? grid : grid.map((row) => [...row].reverse()), 3, { steps: 4 }), pose(extrude(sector(12, 30, 0, TAU - 0.001), 0, 8, 1), [0, 0, s], up, [560, 385, s * 136]), side([[500, 690], [560, 700], [600, 640], [540, 620]], s * 122 - 2, s * 122 + 6, { r: 14 }));
 };
 m.add(35, 2, cover(1), [[], [78, 428]]);
 m.add(34, 2, cover(-1), [[], [150, 432]]);

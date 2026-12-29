@@ -8,8 +8,9 @@ import { Document, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt, weld } from '@gltf-transform/functions';
 import { MeshoptEncoder } from 'meshoptimizer';
-import { CatmullRomCurve3, Curve, ExtrudeGeometry, LatheGeometry, Matrix4, Path, Quaternion, Shape, TubeGeometry, Vector2, Vector3 } from 'three';
+import { BufferGeometry, CatmullRomCurve3, Curve, ExtrudeGeometry, Float32BufferAttribute, LatheGeometry, Matrix4, Path, Quaternion, Shape, TubeGeometry, Vector2, Vector3 } from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { carve, fuse, newTally } from './sculta.mjs';
 
 export const TAU = Math.PI * 2;
 export const degrees = (value) => (value * Math.PI) / 180;
@@ -49,22 +50,54 @@ export const aim = (geometry, direction, [x, y, z]) =>
 /** Vis à six pans creux d'axe X : appui de tête à l'origine, tige vers les X négatifs. */
 export function socketScrew(diameter, length) {
   const r = diameter / 2;
-  const head = new Shape().absarc(0, 0, diameter * 0.78, 0, TAU, false);
-  head.holes.push(polygon(6, diameter * 0.8, new Vector2(), Path));
+  const head = diameter * 0.78;
   const thread = Array.from({ length: Math.floor(length * 0.7) }, (_, index) => [[-length + 1 + index, r * 0.87], [-length + 1.5 + index, r]]).flat();
-  return mergeGeometries([
-    extrude(head, diameter * 0.35, diameter, 0.3, 16),
-    ring(0, diameter * 0.4, 0.01, diameter * 0.78, 0.2, 28),
-    revolve([[-length, 0.01], [-length, r * 0.75], ...thread, [-length * 0.28, r], [0.2, r], [0.2, 0.01]], 20)
-  ]);
+  const body = revolve([[-length, 0.01], [-length, r * 0.75], ...thread, [-length * 0.28, r], [0, r], [0, head - 0.2], [0.2, head], [diameter - 0.3, head], [diameter, head - 0.3], [diameter, 0.01]], 24);
+  return carve(body, extrude(polygon(6, diameter * 0.8), diameter * 0.4, diameter + 2, 0));
+}
+
+/** Tube fermé à ses deux bouts, plein ou creux (`inner`), le long d'une courbe. */
+export function tube(curve, segments, radius, sides, inner = 0) {
+  const positions = [];
+  const normals = [];
+  const wall = (r, way) => {
+    const { position, normal } = new TubeGeometry(curve, segments, r, sides).attributes;
+    const at = (j, i) => {
+      const k = j * (sides + 1) + (i % sides);
+      return [[position.getX(k), position.getY(k), position.getZ(k)], [normal.getX(k) * way, normal.getY(k) * way, normal.getZ(k) * way]];
+    };
+    for (let j = 0; j < segments; j += 1) {
+      for (let i = 0; i < sides; i += 1) {
+        const [a, b, c, d] = [at(j, i), at(j + 1, i), at(j + 1, i + 1), at(j, i + 1)];
+        for (const [p, n] of way > 0 ? [a, b, d, b, c, d] : [a, d, b, b, d, c]) { positions.push(...p); normals.push(...n); }
+      }
+    }
+    return at;
+  };
+  const outside = wall(radius, 1);
+  const inside = inner ? wall(inner, -1) : null;
+  for (const [j, t, way] of [[0, 0, -1], [segments, 1, 1]]) {
+    const normal = curve.getTangentAt(t).multiplyScalar(way).toArray();
+    const center = curve.getPointAt(t).toArray();
+    const cap = (...points) => (way > 0 ? points : points.reverse()).forEach((p) => { positions.push(...p); normals.push(...normal); });
+    for (let i = 0; i < sides; i += 1) {
+      const [p, q] = [outside(j, i)[0], outside(j, i + 1)[0]];
+      if (!inside) { cap(center, q, p); continue; }
+      const [r, s] = [inside(j, i)[0], inside(j, i + 1)[0]];
+      cap(p, r, q);
+      cap(q, r, s);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3));
+  return geometry;
 }
 
 /** Câble ou durite passant par des points donnés. */
 export function hose(points, radius) {
   const curve = new CatmullRomCurve3(points.map((point) => new Vector3(...point)));
-  const geometry = new TubeGeometry(curve, points.length * 14, radius, 10).toNonIndexed();
-  geometry.deleteAttribute('uv');
-  return geometry;
+  return tube(curve, points.length * 14, radius, 10);
 }
 
 /** Volume de révolution autour de X ; le profil fermé est une suite de points [x, rayon]. */
@@ -126,9 +159,7 @@ export function coil(x0, x1, radius, wire, turns, sides = 8) {
       return target.set(x0 + wire + (x1 - x0 - 2 * wire) * eased, radius * Math.cos(TAU * turns * t), radius * Math.sin(TAU * turns * t));
     }
   }
-  const geometry = new TubeGeometry(new Helix(), Math.round(turns * 20), wire, sides).toNonIndexed();
-  geometry.deleteAttribute('uv');
-  return geometry;
+  return tube(new Helix(), Math.round(turns * 20), wire, sides);
 }
 
 /** Copie un volume autour de l'axe, à chaque angle donné. */
@@ -195,7 +226,8 @@ function layOut(groups) {
  * Un assemblage qui ne s'ouvre pas sur un seul axe donne à la place, par groupe,
  * `places: [{ at: position, toward: orientation de l'axe, path: [étapes] }]` : le nœud porte alors `path`, ses déplacements successifs en mm.
  */
-export async function writeAssembly(target, name, materials, groups, { upright = false, yaw = 0 } = {}) {
+export async function writeAssembly(target, name, materials, groups, { upright = false, yaw = 0, solid = true } = {}) {
+  const tally = newTally();
   await MeshoptEncoder.ready;
   const document = new Document();
   const buffer = document.createBuffer();
@@ -214,7 +246,8 @@ export async function writeAssembly(target, name, materials, groups, { upright =
   const meshFor = ({ shape, bodies }) => {
     if (meshes.has(shape)) return meshes.get(shape);
     const mesh = document.createMesh(shape);
-    for (const { material, geometry } of bodies) {
+    for (const { material, geometry: source } of bodies) {
+      const geometry = solid ? fuse(source, `${shape} ${material}`, { tally }) : source;
       const attribute = (key) => document.createAccessor().setBuffer(buffer).setType('VEC3').setArray(new Float32Array(geometry.attributes[key].array));
       mesh.addPrimitive(
         document.createPrimitive().setMaterial(gltfMaterials[material]).setAttribute('POSITION', attribute('position')).setAttribute('NORMAL', attribute('normal'))
@@ -246,7 +279,8 @@ export async function writeAssembly(target, name, materials, groups, { upright =
   await document.transform(weld(), meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 14 }));
   await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder }).write(target, document);
   const pieces = Object.values(seen).reduce((sum, count) => sum + count, 0);
-  console.log(`${target} : ${pieces} pièces, ${Object.keys(seen).length} repères, ${((await stat(target)).size / 1024).toFixed(0)} Kio`);
+  console.log(`${target} : ${pieces} pièces, ${Object.keys(seen).length} repères, ${((await stat(target)).size / 1024).toFixed(0)} Kio${solid ? `, ${tally.solid} corps sur ${tally.bodies} vérifiés solides par Sculta` : ''}`);
+  if (tally.open.length) console.log(`  restés tels quels : ${tally.open.join(', ')}`);
 }
 
 export const merge = (...geometries) => mergeGeometries(geometries.flat(Infinity));

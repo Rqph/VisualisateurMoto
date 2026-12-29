@@ -1004,6 +1004,7 @@ a {
 .stage {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
   color: #dce0de;
@@ -1164,6 +1165,44 @@ a {
 .part-card a svg {
   flex: none;
   width: 15px;
+}
+
+/* Moto entière : actions de l'assemblage touché. */
+.zone-actions,
+.zone-inside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zone-actions {
+  margin-top: 12px;
+}
+
+.zone-inside {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.zone-inside h4 {
+  flex: 1 0 100%;
+  color: var(--steel-on-dark);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.zone-actions button,
+.zone-inside button {
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: #fff;
+  background: var(--graphite-raised);
+  font-size: 0.9375rem;
+}
+
+.zone-actions button:first-child {
+  background: var(--benelli);
 }
 
 /* Valeurs relevées, dans la colonne et dans la fiche. */
@@ -2271,7 +2310,8 @@ dialog::backdrop {
 
   .stage .segmented > * {
     flex: 1 0 auto;
-    padding-inline: 10px;
+    padding-inline: 6px;
+    font-size: 0.9375rem;
   }
 
   .range-control {
@@ -2302,6 +2342,21 @@ dialog::backdrop {
 
   .part-card {
     max-height: 34vh;
+  }
+
+  /* Une seule ligne à faire défiler : la moto garde sa place. */
+  .zone-inside {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: -48px;
+  }
+
+  .zone-inside h4 {
+    display: none;
+  }
+
+  .zone-inside button {
+    flex: none;
   }
 
   .inspector {

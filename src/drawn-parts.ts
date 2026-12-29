@@ -29,7 +29,7 @@ function parts(estimate: string, lines: string, links: Links = {}, { plastic = f
   );
 }
 
-const fairing = 'Forme approchée : contour relevé sur le dessin, galbe et profondeur estimés.';
+const fairing = 'Forme approchée : profil relevé sur la vue de côté de Benelli, largeur et galbe estimés.';
 const drawn = 'Forme et dimensions relevées à vue sur le dessin.';
 const route = 'Trajet estimé d’après le dessin.';
 
@@ -373,7 +373,7 @@ export const drawnParts: Record<string, Record<string, ModelPart>> = {
     18 Vis M6x12
     19 Silentbloc | Le catalogue le nomme « Bush ».
   `),
-  '248097': parts('Forme approchée : la moto n’est vue que d’un côté sur le dessin.', `
+  '248097': parts('Forme approchée : volume déduit de l’habillage, vu de côté.', `
     1 Vis M6x14
     2~ Trappe de bouchon de réservoir
     3 Ressort

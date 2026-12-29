@@ -6,9 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   Box3, BufferGeometry, CatmullRomCurve3, CurvePath, Float32BufferAttribute, LineCurve3, Matrix4, Path, QuadraticBezierCurve3, Quaternion, Shape,
-  TubeGeometry, Vector2, Vector3
+  Vector2, Vector3
 } from 'three';
-import { aim, around, circle, coil, evenly, extrude, finish, finishes, merge, polar, polygon, revolve, ring, sector, socketScrew, TAU, toothed, writeAssembly } from './model-kit.mjs';
+import { aim, around, circle, coil, evenly, extrude, finish, finishes, merge, polar, polygon, revolve, ring, sector, socketScrew, TAU, toothed, tube, writeAssembly } from './model-kit.mjs';
+import { carve, unite } from './sculta.mjs';
 
 const v = (point) => new Vector3(...point);
 
@@ -192,30 +193,7 @@ export function shell(grid, thickness = 2.5, { steps = 5, crease = 45, cut } = {
 }
 
 // ------------------------------------------------------------------ Tubes et durites
-const clean = (geometry) => {
-  const result = geometry.toNonIndexed();
-  result.deleteAttribute('uv');
-  return result;
-};
-const reversed = (geometry) => {
-  const result = geometry.clone();
-  for (const key of ['position', 'normal']) {
-    const { array } = result.attributes[key];
-    for (let i = 0; i < array.length; i += 9) for (let k = 3; k < 6; k += 1) [array[i + k], array[i + k + 3]] = [array[i + k + 3], array[i + k]];
-    if (key === 'normal') for (let i = 0; i < array.length; i += 1) array[i] = -array[i];
-  }
-  return result;
-};
-function along(curve, radius, inner, segments, sides) {
-  const parts = [clean(new TubeGeometry(curve, segments, radius, sides))];
-  if (inner) parts.push(reversed(clean(new TubeGeometry(curve, segments, inner, sides))));
-  for (const t of [0, 1]) {
-    const tangent = curve.getTangentAt(t).multiplyScalar(t ? 1 : -1);
-    const point = curve.getPointAt(t).addScaledVector(tangent, -0.5);
-    parts.push(aim(ring(0, 0.5, inner || 0.01, radius, 0.02, sides), tangent.toArray(), point.toArray()));
-  }
-  return merge(parts);
-}
+const along = (curve, radius, inner, segments, sides) => tube(curve, segments, radius, sides, inner);
 const lengthOf = (points) => points.slice(1).reduce((sum, point, i) => sum + v(point).distanceTo(v(points[i])), 0);
 /** Durite souple passant par les points ; `inner` la rend creuse. */
 export function flexible(points, radius, { inner = 0, sides = 12, step = Math.max(3, radius * 1.2) } = {}) {
@@ -315,12 +293,11 @@ export const springClamp = (radius, width = 7) => merge(
   [-1, 1].map((s) => block(width * 0.6, 7, 1.2, [0, radius + 3.5, s * 2.8], 0.4))
 );
 /** Agrafe filetée de carénage : une lame en U et son écrou. */
-export const clipNut = (d = 5, length = 16, width = 11) => merge(
-  top([[-length / 2, -width / 2], [length / 2, -width / 2], [length / 2, width / 2], [-length / 2, width / 2]], 1.4, 2.4, { r: 1.5, holes: [[0, 0, d * 0.55]] }),
-  top([[-length / 2, -width / 2], [length / 2, -width / 2], [length / 2, width / 2], [-length / 2, width / 2]], -2.4, -1.4, { r: 1.5, holes: [[0, 0, d * 0.55]] }),
-  block(1.2, 4.8, width, [-length / 2, 0, 0], 0.4),
-  sleeve([0, -7, 0], [0, -2, 0], d * 0.42, d * 0.75, 16)
-);
+export const clipNut = (d = 5, length = 16, width = 11) => {
+  const h = length / 2;
+  const blade = side([[-h, -2.4], [h, -2.4], [h, -1.4], [-h + 1.2, -1.4], [-h + 1.2, 1.4], [h, 1.4, 0.5], [h, 2.4, 0.5], [-h, 2.4]], -width / 2, width / 2, { r: 0.4, bevel: 0.2 });
+  return carve(unite(blade, cylinder([0, -7, 0], [0, -1.9, 0], d * 0.75, 20, 0.4)), cylinder([0, -9, 0], [0, 9, 0], d * 0.44, 20, 0));
+};
 /** Silentbloc à gorge : axe X. */
 export const grommet = (hole, outer, height) => revolve([[-height / 2, hole], [-height / 2, outer * 0.92], [-height * 0.38, outer], [-height * 0.16, outer], [-height * 0.13, outer * 0.72], [height * 0.13, outer * 0.72], [height * 0.16, outer], [height * 0.38, outer], [height / 2, outer * 0.92], [height / 2, hole]], 32);
 /** Bague épaulée d'axe X. */

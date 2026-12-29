@@ -54,7 +54,7 @@ m.add(21, 2, paint('acier', springWasher(3.2, 6, 1.6)), ...tabs.map(([y, z], i) 
 m.add(7, 1, paint('acier', hexScrew(6, 12, 7)), ...tabs.map(([y, z], i) => [at(fanX - 29.6, y, z), spots[7][i], back]));
 
 // ------------------------------------------------------------------ Vase d'expansion
-const tank = [1010, 610, 150];
+const tank = [1098, 694, 118];
 const by = (x, y, z) => [tank[0] + x, tank[1] + y, tank[2] + z];
 m.add(13, 3, paint(
   'plastique clair', stack([[-26, -38], [26, -38], [26, 40], [-26, 40]], [[-46, 0.86, 0.8, 0, 8], [-42, 0.95, 0.86, 0, 6], [-6, 1, 0.9, 0, 4], [18, 1, 1], [28, 0.94, 0.94], [34, 0.5, 0.5]], { r: 13 }).translate(...tank),

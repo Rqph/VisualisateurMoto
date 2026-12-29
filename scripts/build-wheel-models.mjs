@@ -8,7 +8,8 @@
 // X = axe de roue, orienté vers la gauche de la moto ; Y monte ; Z va vers l'avant.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Path, Shape, Vector2 } from 'three';
+import { Matrix4, Path, Shape, Vector2 } from 'three';
+import { carve } from './sculta.mjs';
 import {
   aim, around, circle, evenly, extrude, finishes, flangedNut, merge, of, polar, polygon, revolve, ring, rod, route, sector, socketScrew, TAU,
   toothed, writeAssembly
@@ -27,6 +28,10 @@ const bolts = (count, radius, x, way, stage, travel, start = 0) =>
 // ------------------------------------------------------------------ Pneus et jantes
 const mirrored = (half) => [...half, ...half.slice(0, half.at(-1)[0] === 0 ? -1 : undefined).reverse().map(([x, r]) => [-x, r])];
 
+const outlined = (points) => new Shape(points.map(([a, b]) => new Vector2(a, b)));
+/** Symétrie par rapport au plan de la roue. */
+const flipped = (geometry) => geometry.applyMatrix4(new Matrix4().makeRotationY(Math.PI));
+
 function tyre(width, bead, beadRadius, radius) {
   const w = width / 2;
   const h = radius - beadRadius;
@@ -37,7 +42,22 @@ function tyre(width, bead, beadRadius, radius) {
     ...groove(w * 0.6, 0.935, 0.05), ...groove(w * 0.22, 0.99, 0.06), at(0, 1)
   ]);
   const inner = mirrored([at(bead - 9, 0), at(bead - 7, 0.1), at(w * 0.8, 0.45), at(w * 0.79, 0.66), at(w * 0.6, 0.8), at(0, 0.89)]);
-  return of('caoutchouc', revolve([...outer, ...inner.reverse()], 128));
+  const carcass = revolve([...outer, ...inner.reverse()], 128);
+  // Sculpture mixte route et piste : entailles obliques des épaules, décalées d'un flanc à l'autre, et entailles courtes au centre.
+  const [low, high] = [beadRadius + h * 0.8, beadRadius + h];
+  const pitches = Math.round((TAU * radius) / 66);
+  const slot = (from, to, wide, deep, angle, skew) => {
+    const [dx, dr] = [to[0] - from[0], to[1] - from[1]];
+    const long = Math.hypot(dx, dr);
+    return extrude(outlined([[-deep, -wide / 2], [26, -wide * 0.62], [26, wide * 0.62], [-deep, wide / 2]]), 0, long, 0).applyMatrix4(new Matrix4().makeRotationY(skew))
+      .applyMatrix4(new Matrix4().makeRotationZ(Math.atan2(dr, dx))).translate(from[0], from[1], 0).rotateX(angle);
+  };
+  const cuts = evenly(pitches).flatMap((angle) => [1, -1].flatMap((s) => {
+    const turn = angle + (s > 0 ? 0 : TAU / pitches / 2);
+    const cut = [slot([w * 0.3, high - 1.5], [w * 1.02, low + 1], 9, 7, 0, -0.42), slot([w * 0.02, high - 0.5], [w * 0.24, high - 1], 5, 5, 0.1, 0.5)];
+    return cut.map((geometry) => (s > 0 ? geometry : flipped(geometry)).rotateX(turn));
+  }));
+  return of('caoutchouc', carve(carcass, merge(cuts)));
 }
 
 function innerTube(beadRadius, half, height) {

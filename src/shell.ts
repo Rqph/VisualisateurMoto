@@ -92,9 +92,10 @@ export const shell = `
         <div class="stage">
           <div class="toolbar">
             <div class="segmented" role="group" aria-label="Mode d’affichage">
+              <button data-mode="bike">Moto entière</button>
               <button data-mode="diagram">Dessin</button>
               <button data-mode="model">Modèle 3D</button>
-              <button data-mode="electrical">Schéma électrique</button>
+              <button data-mode="electrical" aria-label="Électricité, schéma constructeur">Électricité</button>
             </div>
             <label class="range-control"><span>Écarter les pièces</span><input id="spreadRange" type="range" min="0" max="1.5" value="0" step="0.01" /></label>
             <button id="resetButton" class="icon-button" aria-label="Recentrer la vue" title="Recentrer la vue"><i data-lucide="rotate-ccw"></i></button>
